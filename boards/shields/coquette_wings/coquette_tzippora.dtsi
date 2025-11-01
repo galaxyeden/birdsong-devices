@@ -1,0 +1,19 @@
+/*
+ * Copyright (c) 2025 eden ariel and ember ana
+ * coquette צפורה ZMK devicetree config
+ *
+ * SPDX-License-Identifier: EUPL-1.2
+ */
+
+ / 
+{
+  chosen {
+    zmk,underglow = &led_strip;
+  }
+};
+&coquette_spi {
+  status = "okay";
+};
+&coquette_display {
+  status = "okay";
+};

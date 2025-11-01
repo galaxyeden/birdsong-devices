@@ -1,0 +1,8 @@
+// DTS overlay for Pipar Point running ZMK
+
+// Copyright (c) 2025 eden ariel
+// SPDX-License-Identifier: EUPL-1.2
+// Note the Pipar Point rights and responsibilities belong
+// to @raks321 on Discord, I only made the config
+
+#include <dt-bindings/zmk/matrix_transform.h>

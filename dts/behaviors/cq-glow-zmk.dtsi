@@ -1,0 +1,16 @@
+// Copyright (c) 2025 eden ariel and ember ana
+// zmk integration for coquette fireflies
+// SPDX-License-Identifier: EUPL-1.2
+//
+// note that this is primarily a _test_ behavior to use the lp5814 driver for glow
+// when fireflies is not available (or complete yet)
+
+/ {
+    behaviors {
+        glow: glow { // less than eight chars for zmk requirement
+            compatible = "zmk,behavior-cq-glow";
+            #binding-cells = <2>;
+            display-name = "skji coquette glow zmk integration";
+        };
+    };
+};

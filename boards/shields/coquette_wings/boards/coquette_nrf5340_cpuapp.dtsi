@@ -1,0 +1,59 @@
+/*
+* Copyright (c) 2025 eden ariel and ember ana
+*
+* SPDX-License-Identifier: EUPL-1.2
+*/
+
+/ {
+  chosen {
+    zephyr,display = &coquette_display;
+  };
+  fireflies_argb: fireflies_argb {
+    compatible = "skji,fireflies-led-wrapper";
+    status = "okay";
+    zephyr-device = &led_strip;
+    zephyr-api = "strip";
+    fireflies-start-address = <0x00>;
+  };
+  stemma_wings: stemma_wings{
+    compatible = "stemma-qt-connector";
+    #gpio-cells = <2>;
+    gpio-map-mask = <0xffffffff 0xffffffc0>;
+    gpio-map-pass-thru = <0 0x3f>;
+    gpio-map = <0 0 &coquette_ffc 18 0>,
+    <1 0 &coquette_ffc 0>;
+  };
+  aliases {
+    ffglow = &lp5814;
+  };
+  // remove EXT_POWER when fireflies replaces zmk,underglow
+  EXT_POWER {
+    compatible = "zmk,ext-power-generic";
+    control-gpios = <&gpio0 23 (GPIO_ACTIVE_HIGH)>;
+  };
+};
+&i2s0 {
+  status = "okay";
+};
+&i2c1 {
+  lp5814: lp5814@2c {
+    compatible = "ti,lp5814";
+    status = "okay";
+    reg = <0x2c>;
+    log-scale-en;
+    outputs-fade-en = <0xF>;
+    led-fade-time = <0x2>;
+    startup-brightness = <0x00>;
+    led0-dot-current = <0xB4>;
+    led1-dot-current = <0xB4>;
+    led2-dot-current = <0xB4>;
+    led3-dot-current = <0xB4>;
+  };
+  status = "okay";
+};
+&adc {
+  status = "okay";
+};
+&led_strip {
+  status = "okay";
+};

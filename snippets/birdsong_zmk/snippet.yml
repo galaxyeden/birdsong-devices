@@ -1,0 +1,3 @@
+name: birdsong-zmk
+append:
+  EXTRA_CONF_FILE: birdsong_zmk_common.conf

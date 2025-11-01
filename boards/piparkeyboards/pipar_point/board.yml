@@ -1,0 +1,15 @@
+board:
+  name: pipar_point
+  full_name: pipar-point
+  vendor: piparkeyboards
+  socs:
+   - name: nrf52840
+  revision:
+    format: custom
+    default: 'right'
+    exact: true
+    revisions:
+    - name: 'right'
+    - name: 'left'
+    - name: 'zmkright'
+    - name: 'zmkleft'

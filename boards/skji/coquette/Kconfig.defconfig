@@ -1,0 +1,52 @@
+# skji coquette configuration defaults
+#
+# Copyright (c) 2025 eden ariel and ember ana
+# SPDX-License-Identifier: EUPL-1.2
+
+if BOARD_COQUETTE
+
+if BOARD_COQUETTE_NRF5340_CPUAPP
+
+configdefault BT_DIS_MANUF_NAME_STR
+    default "skji"
+configdefault BT_DIS_MODEL_NUMBER_STR
+    default "coquette"
+configdefault BOOT_BANNER
+    default y if !MCUBOOT
+configdefault BOOT_BANNER_STRING
+    default "coquette by eden ariel and ember ana, build" if !MCUBOOT
+configdefault SHELL_PROMPT_UART
+	default "coquette > " if !MCUBOOT && SHELL
+configdefault USB_DEVICE_MANUFACTURER
+    default "skji"
+configdefault USB_DEVICE_VID
+    default 0x25F1
+configdefault USB_DEVICE_PID
+    default 0x137
+configdefault BT_DIS_PNP_VID
+    default 0x25F1
+configdefault BT_DIS_PNP_PID
+    default 0x137
+configdefault UART_INTERRUPT_DRIVEN
+    default y
+configdefault USB_MAX_POWER
+    default 180
+
+if LVGL
+
+configdefault LV_Z_VDB_SIZE
+	default 100
+configdefault LV_DPI_DEF
+	default 110
+configdefault LV_Z_BITS_PER_PIXEL
+	default 1
+
+choice LV_COLOR_DEPTH
+	default LV_COLOR_DEPTH_1
+endchoice
+
+endif # LVGL
+
+endif # BOARD_COQUETTE_NRF5340_CPUAPP
+
+endif # BOARD_COQUETTE

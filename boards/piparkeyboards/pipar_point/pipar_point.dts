@@ -1,0 +1,236 @@
+/*
+ * Copyright (c) 2025 eden ariel
+ * pipar point birdsong devicetree
+ *
+ * SPDX-License-Identifier: EUPL-1.2
+ * This license identifier does not include the Pipar name and
+ * associated intellectual property, which belong to @raks321 on Discord
+ */
+
+/dts-v1/;
+
+#include <nordic/nrf52840_qiaa.dtsi>
+#include <dt-bindings/led/led.h>
+#include "pipar_point-pinctrl.dtsi"
+
+/ {
+  model = "Pipar Point";
+  compatible = "piparkeyboards,pipar_point";
+  
+  chosen {
+    zephyr,console = &cdc_acm_console_uart;
+    zephyr,shell-uart = &cdc_acm_console_uart;
+    zephyr,code-partition = &slot0_partition;
+    zephyr,boot-mode = &boot_mode0;
+    zephyr,sram = &sram0;
+    zephyr,flash = &flash0;
+  };
+  pipar_matrix: pipar-matrix {
+    compatible = "gpio-kbd-matrix";
+    status = "okay";
+    col-gpios
+    = <&gpio1 9 GPIO_ACTIVE_LOW>
+    , <&gpio1 4 GPIO_ACTIVE_LOW>
+    , <&gpio1 5 GPIO_ACTIVE_LOW>
+    ;
+    row-gpios
+    = <&gpio0 28 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+    , <&gpio0 29 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+    , <&gpio0 30 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+    , <&gpio0 31 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+    , <&gpio0 2 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+    , <&gpio0 3 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+    , <&gpio0 5 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+    ;
+    col-drive-inactive;
+    settle-time-us = <36>;
+    no-ghostkey-check;
+    debounce-down-ms = <1>; // raise this if contact bounce
+    debounce-up-ms = <5>;
+    wakeup-source;
+    poll-period-ms = <1>;
+    stable-poll-period-ms=<4>;
+  };
+  
+  backlight: pwmleds {
+    compatible = "pwm-leds";
+    pwm_led_0 {
+      // PWM at 250Hz to reduce visible and cam flicker
+      pwms = <&pwm0 0 PWM_MSEC(4) PWM_POLARITY_NORMAL>;
+    };
+  };
+  leds {
+		compatible = "gpio-leds";
+		led0: led_0 {
+			gpios = <&gpio1 14 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+			label = "booploader led";
+		};
+		led1: led_1 {
+			gpios = <&gpio1 12 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+			label = "green led";
+		};
+	};
+	dfukeys {
+		status = "disabled";
+    compatible = "gpio-keys";
+    dfukey: dfukey {
+        gpios = <&gpio0 5 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+        label = "mcuboot_enter";
+        zephyr,code = <INPUT_KEY_0>;
+    };
+  };
+  dfukeydrive: dfukeydrive {
+		status = "disabled";
+    compatible = "skji,mcuboot-matrix-drive";
+    gpios = <&gpio0 29 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+  };
+  aliases {
+		led0 = &led0;
+		bootloader-led0 = &led0;
+		mcuboot-led0 = &led0;
+  	led1 = &led1;
+		sw0 = &dfukey;
+  };
+};
+
+&reg1 {
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};
+
+&adc {
+  status = "okay";
+};
+
+&gpiote {
+  status = "okay";
+};
+
+&gpio0 {
+  status = "okay";
+  sense-edge-mask = < 0x7800002C >;
+};
+&gpio1 {
+  status = "okay";
+};
+
+zephyr_udc0: &usbd {
+  status = "okay";
+};
+
+&pwm0 {
+  status = "okay";
+  pinctrl-0 = <&pwm0_default>;
+  pinctrl-1 = <&pwm0_sleep>;
+  pinctrl-names = "default", "sleep";
+};
+
+&i2c0 {
+  compatible = "nordic,nrf-twim";
+  status = "okay";
+  pinctrl-0 = <&i2c0_default>;
+  pinctrl-1 = <&i2c0_sleep>;
+  pinctrl-names = "default", "sleep";
+  
+  npm1300: pmic@6b {
+    compatible = "nordic,npm1300";
+    reg = <0x6b>;
+    
+    npm1300_leds: leds {
+      compatible = "nordic,npm1300-led";
+      nordic,led0-mode = "error";
+      nordic,led1-mode = "charging";
+      nordic,led2-mode = "host";
+    };
+    regulators {
+      compatible = "nordic,npm1300-regulator";
+      
+      buck1: BUCK1 {
+        regulator-boot-off;
+        status = "disabled";
+      };
+      
+      buck2: BUCK2 {  
+        // 3V to allow for white LEDs, lower to save power
+        regulator-min-microvolt = <3000000>;
+        regulator-max-microvolt = <3000000>;
+        regulator-boot-on;
+        regulator-always-on;
+      };  
+      
+      ldo1: LDO1 {
+        status = "disabled";
+      };
+      
+      ldo2: LDO2 {
+        status = "disabled";
+      };
+    };
+    
+    charger: charger {
+      compatible = "nordic,npm1300-charger";
+      term-microvolt = <4200000>;          /* 4.2 V full charge */
+      term-warm-microvolt = <4000000>;     /* 4.0 V if warm (JEITA region) */
+      current-microamp = <500000>;         /* 0.2 C = 500 mA charge current */
+      term-current-percent = <10>;         /* terminate when current ≤ 0.1 C = 250 mA */
+      dischg-limit-microamp = <1000000>;   /* allow 1 A discharge */
+      vbus-limit-microamp = <500000>;      /* USB current limit 500 mA */
+      /* No thermistor (disable NTC) */
+      thermistor-ohms = <0>;
+      thermistor-beta = <0>;
+      charging-enable;
+    };
+  };
+};
+
+&uicr {
+	gpio-as-nreset;
+};
+
+zephyr_udc0: &usbd {
+	compatible = "nordic,nrf-usbd";
+	status = "okay";
+		cdc_acm_console_uart: cdc_acm_console_uart {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
+
+&gpregret1 {
+	status = "okay";
+
+	boot_mode0: boot_mode@0 {
+		compatible = "zephyr,retention";
+		status = "okay";
+		reg = <0x0 0x1>;
+	};
+};
+
+&flash0 {
+  /*
+   * Pipar Point flash partition table 
+   * for nRF52840
+   *
+   * 0x0-0x10000 				mcuboot - 64 KiB
+   * 0x10000-0xf0000 		app - 896 KiB
+   * 0xF0000-0x100000 	settings - 64 KiB
+   */
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		boot_partition: partition@0 {
+			label = "mcuboot";
+			reg = <0x0 0x10000>;
+		};
+
+		slot0_partition: partition@10000 {
+			label = "image-0";
+			reg = <0x10000 0xe4000>;
+		};
+
+		storage_partition: partition@f4000 {
+			label = "storage";
+			reg = <0xf4000 0xc000>;
+		};
+	};
+};

@@ -1,0 +1,13 @@
+# Copyright (c) 2025 eden ariel and ember ana
+# SPDX-License-Identifier: EUPL-1.2
+
+config CHARGER_BQ25186
+	bool "TI BQ25186 battery charger"
+	default y
+	depends on DT_HAS_TI_BQ25186_ENABLED && CHARGER && I2C
+	help
+	  TI BQ25186 battery charger
+config BQ25186_WAKE_ON_INTERRUPT
+	bool "wake system on BQ25186 interrupt"
+	default y
+	depends on CHARGER_BQ25186

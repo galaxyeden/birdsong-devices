@@ -1,0 +1,9 @@
+/*
+ * zephyr,input module for "trackpoint"-like ps/2 devices
+ * intended as keyboard mods
+ * Copyright (c) 2025 eden ariel
+ * 
+ * SPDX-License-Identifier: EUPL-1.2
+ */
+
+#define DT_DRV_COMPAT skji_trackmod

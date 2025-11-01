@@ -1,0 +1,13 @@
+# Copyright (C) 2025 eden ariel and ember ana
+# SPDX-License-Identifier: EUPL-1.2
+
+description: mcuboot button matrix integration for skji coquette
+
+compatible: "skji,mcuboot-matrix-drive"
+
+properties:
+  gpios:
+    type: phandle-array
+    required: true
+    description: |
+      the drive side GPIO for the matrix position to use for the mcuboot key

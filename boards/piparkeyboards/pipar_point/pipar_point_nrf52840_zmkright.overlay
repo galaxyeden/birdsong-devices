@@ -1,0 +1,13 @@
+/*
+ * Copyright (c) 2025 eden ariel
+ * pipar point birdsong ZMK support overlay
+ *
+ * SPDX-License-Identifier: EUPL-1.2
+ * This license identifier does not include the Pipar name, which
+ * belongs to @raks321 on Discord
+ */
+
+#include "pipar_point_zmk_common.dtsi"
+&matrix_transform0 {
+    row-offset = <7>;
+};

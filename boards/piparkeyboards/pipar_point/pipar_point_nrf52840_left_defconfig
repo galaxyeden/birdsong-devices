@@ -1,0 +1,8 @@
+# configuration for Pipar Point left side
+#
+# Copyright (c) 2025 eden ariel
+# SPDX-License-Identifier: EUPL-1.2
+# Note the Pipar Point rights and responsibilities belong
+# to @raks321 on Discord, I only made the config
+
+CONFIG_PIPAR_POINT_LEFT=y

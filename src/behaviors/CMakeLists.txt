@@ -1,0 +1,7 @@
+# Copyright (c) 2025 eden ariel and ember ana
+# SPDX-License-Identifier: EUPL-1.2
+
+if(CONFIG_BIRDSONG_HW_ZMK)
+target_sources_ifdef(CONFIG_LED_LP5814 app PRIVATE zmk_cq_glow_behavior.c)
+target_sources_ifdef(CONFIG_BOARD_COQUETTE_NRF5340_CPUAPP app PRIVATE zmk_cq_hw_cmds_behavior.c)
+endif()
