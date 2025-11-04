@@ -93,15 +93,16 @@ int clktest_callback(const struct shell* shell, size_t argc, char** argv) {
 #endif  // DT_NODE_EXISTS(DT_NODELABEL(clktest))
 
 int birdsong_status_callback(const struct shell* shell, size_t argc, char** argv) {
-  printf("\nyou know the rules, and so do i\n");
+  printf("\nyou know the rules, and so do i,\n");
   printf("trans rights are human rights!\n\n");
   printf("birdsong device info:\n\n");
-  printf("board:          %s\n", CONFIG_BOARD_TARGET);
-  printf("version:        %s\n", BINDESC_GET_STR(app_build_version));
-  printf("built at:       %s\n", BINDESC_GET_STR(build_date_time_string));
+  printf("controller:   %s\n", CONFIG_BIRDSONG_NAME)
+  printf("board:        %s\n", CONFIG_BOARD_TARGET);
+  printf("version:      %s\n", BINDESC_GET_STR(app_build_version));
+  printf("built at:     %s\n", BINDESC_GET_STR(build_date_time_string));
 #if IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
-  printf("bat mv:         %d\n", birdsong_get_battery_mv());
-  printf("bat percent:    %d\n", birdsong_get_battery_percent());
+  printf("bat mv:       %d\n", birdsong_get_battery_mv());
+  printf("bat percent:  %d\n", birdsong_get_battery_percent());
 #endif // IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
   return 0;
 };

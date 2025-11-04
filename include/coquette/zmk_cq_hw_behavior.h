@@ -9,7 +9,3 @@
 #pragma once
 
 #include <charger/bq25186.h>
-
-int cq_enter_ship_mode(void);
-int cq_hard_reset(void);
-

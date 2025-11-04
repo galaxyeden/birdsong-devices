@@ -24,6 +24,10 @@ endif #BT
 
 menu "birdsong hardware features"
 
+config BIRDSONG_NAME
+    string "name of the controller"
+    default "birdsong controller"
+
 config BIRDSONG_HW_CORE
     bool "core hardware settings for all devices and images"
     select FLASH

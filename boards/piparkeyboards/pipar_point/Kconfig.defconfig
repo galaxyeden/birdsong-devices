@@ -27,4 +27,8 @@ configdefault UART_INTERRUPT_DRIVEN
     default y
 configdefault USB_MAX_POWER
     default 250
+configdefault BIRDSONG_NAME
+    default "Pipar Point left" if PIPAR_POINT_LEFT
+    default "Pipar Point right" if PIPAR_POINT_RIGHT
+    default "Pipar Point"
 endif # BOARD_PIPAR_POINT
