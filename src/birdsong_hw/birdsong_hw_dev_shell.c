@@ -1,10 +1,11 @@
 /*
- * coquette dev shell menu
+ * birdsong hardware dev shell menu
  * Copyright (c) 2025 eden ariel and ember ana
  * exception - Rick Astley lyrics included as artistic quotation
  * SPDX-License-Identifier: EUPL-1.2
  */
-#include <coquette_dev_shell.h>
+#include <birdsong_hw_dev_shell.h>
+#include <birdsong_hw_pwrmgmt.h>
 
 #include <math.h>
 #include <stdio.h>
@@ -12,6 +13,7 @@
 
 #include <nrfx_clock.h>
 
+#include <zephyr/bindesc.h>
 #include <zephyr/devicetree.h>
 #include <zephyr/drivers/adc.h>
 #include <zephyr/drivers/gpio.h>
@@ -43,6 +45,7 @@ static int rickroll(const struct shell* shell, size_t argc, char** argv) {
   return 0;
 };
 
+#if IS_ENABLED(CONFIG_CLOCK_CONTROL_NRF)
 static int hfclk64Callback(const struct shell* shell, size_t argc,
                            char** argv) {
   nrfx_clock_divider_set(NRF_CLOCK_DOMAIN_HFCLK, NRF_CLOCK_HFCLK_DIV_2);
@@ -56,26 +59,7 @@ static int hfclk128Callback(const struct shell* shell, size_t argc,
   printf("here we go... hang on tight!\n");
   return 0;
 };
-
-#if DT_NODE_EXISTS(DT_ALIAS(chgpwr))
-#if DT_NODE_EXISTS(DT_ALIAS(chgstat))
-
-static const struct gpio_dt_spec chgpwrgood =
-    GPIO_DT_SPEC_GET(DT_ALIAS(chgpwr), gpios);
-static const struct gpio_dt_spec chgstatus =
-    GPIO_DT_SPEC_GET(DT_ALIAS(chgstat), gpios);
-
-#endif  // DT_NODE_EXISTS(DT_ALIAS(chgstat))
-#endif  // DT_NODE_EXISTS(DT_ALIAS(chgpwr))
-
-#if DT_NODE_EXISTS(DT_NODELABEL(bq25186))
-
-static const struct gpio_dt_spec chgpwrgood =
-    GPIO_DT_SPEC_GET(DT_NODELABEL(bq25186), power_good_gpios);
-static const struct gpio_dt_spec chgstatus =
-    GPIO_DT_SPEC_GET(DT_NODELABEL(bq25186), stat_interrupt_gpios);
-
-#endif  // DT_NODE_EXISTS(DT_NODELABEL(bq25186))
+#endif // IS_ENABLED(CONFIG_CLOCK_CONTROL_NRF)
 
 #if DT_NODE_EXISTS(DT_NODELABEL(clktest))
 
@@ -108,34 +92,51 @@ int clktest_callback(const struct shell* shell, size_t argc, char** argv) {
 
 #endif  // DT_NODE_EXISTS(DT_NODELABEL(clktest))
 
-int batStatusCallback(const struct shell* shell, size_t argc, char** argv) {
-  int ret;
+int birdsong_status_callback(const struct shell* shell, size_t argc, char** argv) {
   printf("\nyou know the rules, and so do i\n");
   printf("trans rights are human rights!\n\n");
-  if (!gpio_is_ready_dt(&chgpwrgood)) {
-    printf("oh no, chgpwrgood failed stage one\n");
-    return 0;
-  }
-  if (!gpio_is_ready_dt(&chgstatus)) {
-    printf("oh no, chgstatus failed stage one\n");
-    return 0;
-  }
-  ret = gpio_pin_configure_dt(&chgpwrgood, GPIO_INPUT);
-  if (ret < 0) {
-    printf("oh no, chgpwrgood failed stage two\n");
-    return 0;
-  }
-  ret = gpio_pin_configure_dt(&chgstatus, GPIO_INPUT);
-  if (ret < 0) {
-    printf("oh no, chgstatus failed stage two\n");
-    return 0;
-  }
-  int chgpg = gpio_pin_get_dt(&chgpwrgood);
-  int chgst = gpio_pin_get_dt(&chgstatus);
-  printf("charger power good is %d\n", chgpg);
-  printf("charger status is %d\n", chgst);
+  printf("birdsong device info:\n\n");
+  printf("board:          %s\n", CONFIG_BOARD_TARGET);
+  printf("version:        %s\n", BINDESC_GET_STR(app_build_version));
+  printf("built at:       %s\n", BINDESC_GET_STR(build_date_time_string));
+#if IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
+  printf("bat mv:         %d\n", birdsong_get_battery_mv());
+  printf("bat percent:    %d\n", birdsong_get_battery_percent());
+#endif // IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
   return 0;
 };
+
+#if IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
+int poweroff_callback(const struct shell* shell, size_t argc, char** argv) {
+  int ret;
+  printf("\neepy time, nini 🥱\n");
+  ret = birdsong_pwroff();
+  if(ret < 0) {
+    printf("ahh, can't eepy, err %d\n", ret);
+  };
+  return 0;
+};
+
+int reboop_callback(const struct shell* shell, size_t argc, char** argv) {
+  int ret;
+  printf("\nrebooping you! 🥺\n");
+  ret = birdsong_reboop();
+  if(ret < 0) {
+    printf("no reboop?, err %d\n", ret);
+  };
+  return 0;
+};
+
+int booploader_callback(const struct shell* shell, size_t argc, char** argv) {
+  int ret;
+  printf("\nupgrade time??? 🥺🥺🥺\n");
+  ret = birdsong_booploader();
+  if(ret < 0) {
+    printf("no upgrade 😭, err %d\n", ret);
+  };
+  return 0;
+};
+#endif // IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
 
 #if DT_NODE_EXISTS(DT_ALIAS(ffglow))
 
@@ -291,19 +292,28 @@ static int firefliesSync() {
 #endif
 
 SHELL_STATIC_SUBCMD_SET_CREATE(
-    cqDev, SHELL_CMD(info, NULL, "about coquette", rickroll),
-    SHELL_CMD(status, NULL, "device status", batStatusCallback),
+    cqDev, SHELL_CMD(info, NULL, "about birdsong", rickroll),
+    SHELL_CMD(status, NULL, "device status", birdsong_status_callback),
+#if IS_ENABLED(CONFIG_CLOCK_CONTROL_NRF)
     SHELL_CMD(snail, NULL, "set hf clock to 64 MHz", hfclk64Callback),
+    SHELL_CMD(cheetah, NULL, "set hf clock to 128 MHz", hfclk128Callback),
+#endif // IS_ENABLED(CONFIG_CLOCK_CONTROL_NRF)
 #if DT_NODE_EXISTS(DT_NODELABEL(clktest))
     SHELL_CMD_ARG(clktest, NULL, "toggle pin at tick interval, 0 to stop",
                   clktest_callback, 2, 0),
 #endif  // DT_NODE_EXISTS(DT_NODELABEL(clktest))
-    SHELL_CMD(cheetah, NULL, "set hf clock to 128 MHz", hfclk128Callback),
 #if DT_NODE_EXISTS(DT_ALIAS(ffglow))
     SHELL_CMD_ARG(glow, NULL, "glow at brightness setting", glowCallback, 2, 0),
     SHELL_CMD(glow_stat, NULL, "glow status", glowStatus),
     SHELL_CMD(glow_fireflies, NULL, "fireflies – animation test pattern",
               firefliesSync),
 #endif  // DT_NODE_EXISTS(DT_ALIAS(ffglow))
+#if IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
+    SHELL_CMD(poweroff, NULL, "power off", poweroff_callback),
+    SHELL_CMD(reboop, NULL, "reboop",
+              reboop_callback),
+    SHELL_CMD(booploader, NULL, "booploader",
+              booploader_callback),
+#endif // IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
     SHELL_SUBCMD_SET_END);
-SHELL_CMD_REGISTER(cq, &cqDev, "coquette dev info", NULL);
+SHELL_CMD_REGISTER(birds, &cqDev, "birdsong devtools", NULL);

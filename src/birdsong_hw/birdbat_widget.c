@@ -5,12 +5,12 @@
 
 #include <zephyr/logging/log.h>
 
-#include <coquette_pwrmgmt.h>
+#include <birdsong_hw_pwrmgmt.h>
 #include <birdbat_widget.h>
 
 LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
 
-extern struct cq_pwr_stats* cq_pwr;
+extern struct birdsong_pwr_stats* bird_pwr;
 
 extern const lv_image_dsc_t heart_empty;
 extern const lv_image_dsc_t heart_1_4;
@@ -24,7 +24,7 @@ extern const lv_image_dsc_t heart_warn;
 static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
 
 static void update_battery_icon(lv_obj_t* birdbat) {
-  switch (cq_pwr->indicator) {
+  switch (bird_pwr->indicator) {
     case BATTERY_EMPTY:
       lv_img_set_src(birdbat, &heart_warn);
       break;

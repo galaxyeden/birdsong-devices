@@ -14,6 +14,8 @@
 
 #define SHIP_CMD 0
 #define RST_CMD  1
+#define BOOP_CMD 2
 
 #define SHIP     SHIP_CMD 0
 #define RST      RST_CMD 0
+#define BOOP     BOOP_CMD 0

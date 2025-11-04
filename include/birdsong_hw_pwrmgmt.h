@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2025 eden ariel and ember ana
- * coquette power management
- * zmk integration
+ * power management for birdsong hardware using
+ * non-birdsong apps
  *
  * SPDX-License-Identifier: EUPL-1.2
  */
@@ -12,9 +12,11 @@
 #include <zephyr/drivers/sensor.h>
 
 int mv_to_lion_percent(int mv);
-int cq_pwroff(void);
-int cq_reboop(void);
-// int cq_booploader(void);
+int birdsong_pwroff(void);
+int birdsong_reboop(void);
+int birdsong_booploader(void);
+int birdsong_get_battery_mv(void);
+int birdsong_get_battery_percent(void);
 
 enum birdsong_pwr_indicator {
   BATTERY_EMPTY,
@@ -28,7 +30,7 @@ enum birdsong_pwr_indicator {
   PWR_INDICATOR_COUNT,
 };
 
-struct cq_pwr_stats {
+struct birdsong_pwr_stats {
   uint64_t                    last_bas_update;
   enum birdsong_pwr_indicator indicator;
   struct sensor_value         bat_voltage;

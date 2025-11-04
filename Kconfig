@@ -48,14 +48,18 @@ config BIRDSONG_HW_APP_SUPPORT
     select INPUT
     select MULTITHREADING
     select PM_DEVICE
-    select SETTINGS if !MCUBOOT
+    select SETTINGS
     select ZMS
     imply ADC
     imply BOOTLOADER_MCUBOOT
     imply BT
     imply BT_BAS if BT
+    imply BT_BAS_BLS if BT
     imply BT_CONN if BT
     imply BT_CTLR_PHY_2M if BT
+    imply BT_DIS if BT
+    imply BT_PERIPHERAL if BT
+    imply BT_SETTINGS if BT
     imply CONSOLE
     imply FIREFLIES
     imply HWINFO
@@ -64,7 +68,9 @@ config BIRDSONG_HW_APP_SUPPORT
     imply INPUT_KBD_MATRIX_16_BIT_ROW if INPUT
     imply PM_DEVICE_RUNTIME if BIRDSONG_PM
     imply PM_DEVICE_POWER_DOMAIN
+    imply POWEROFF if HAS_POWEROFF
     imply PWM
+    imply SENSOR
     imply STDOUT_CONSOLE
     imply UART_CONSOLE
     imply UART_INTERRUPT_DRIVEN
@@ -145,4 +151,5 @@ endmenu # "birdsong hardware features"
 rsource "Kconfig.defconfig"
 rsource "drivers/Kconfig"
 rsource "src/coquette/Kconfig"
+rsource "src/birdsong_hw/Kconfig"
 rsource "boards/shields/coquette_wings/Kconfig.shield"

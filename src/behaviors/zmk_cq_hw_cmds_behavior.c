@@ -32,7 +32,7 @@
 #include <zmk/event_manager.h>
 #include <zmk/usb.h>
 
-#include <coquette_pwrmgmt.h>
+#include <birdsong_hw_pwrmgmt.h>
 #include <coquette/zmk_cq_hw_behavior.h>
 #include <dt-bindings/cq_hw_zmk_cmds.h>
 
@@ -51,6 +51,11 @@ static const struct behavior_parameter_value_metadata no_arg_values[] = {
      .display_name = "hard reset",
      .type         = BEHAVIOR_PARAMETER_VALUE_TYPE_VALUE,
      .value        = RST_CMD,
+     },
+    {
+     .display_name = "booploader",
+     .type         = BEHAVIOR_PARAMETER_VALUE_TYPE_VALUE,
+     .value        = BOOP_CMD,
      },
 };
 
@@ -72,9 +77,11 @@ static int on_keymap_binding_pressed(struct zmk_behavior_binding*      binding,
                                      struct zmk_behavior_binding_event event) {
   switch (binding->param1) {
     case SHIP_CMD:
-      return cq_pwroff();
+      return birdsong_pwroff();
     case RST_CMD:
-      return cq_reboop();
+      return birdsong_reboop();
+    case BOOP_CMD:
+      return birdsong_booploader();
     default:
       return -ENOTSUP;
   }

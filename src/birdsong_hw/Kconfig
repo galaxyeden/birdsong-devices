@@ -1,0 +1,59 @@
+# Copyright (c) 2025 eden ariel and ember ana
+# SPDX-License-Identifier: EUPL-1.2
+
+if BOARD_COQUETTE
+
+menu "birdsong hardware features"
+
+config BIRDSONG_HW_PWRMGMT
+    bool "coquette power management subsys"
+    depends on !MCUBOOT && BOARD_COQUETTE_NRF5340_CPUAPP && !BIRDSONG_PM
+		select ADC
+		select BT
+    select BT_BAS
+    select BT_BAS_BLS
+		select BT_DIS
+		select SENSOR
+    default y
+config BIRDSONG_HW_BAT_WIDGET
+    bool "battery widget for LVGL"
+    select LV_USE_IMAGE
+    depends on LVGL && BIRDSONG_HW_PWRMGMT
+    default y
+
+endmenu # "birdsong hardware features"
+
+menu "development"
+
+config BIRDSONG_HW_DEV_SHELL
+	bool "enable coquette development shell"
+  select BINDESC
+  select BINDESC_APP_BUILD_VERSION
+  select BINDESC_BUILD_DATE_TIME_STRING
+  select BINDESC_DEFINE
+  select BINDESC_DEFINE_BUILD_TIME
+  select BINDESC_DEFINE_VERSION
+	select CBPRINTF_FP_SUPPORT
+	select CONSOLE
+	select SHELL
+	select ADC_SHELL if ADC
+	select CHARGER_SHELL if CHARGER
+	select GPIO_SHELL if GPIO
+	select I2C_SHELL if I2C
+	select INPUT_SHELL if INPUT
+	select LED_SHELL if LED
+	select PM_DEVICE_SHELL
+	select SENSOR_SHELL if SENSOR
+	select SETTINGS_SHELL if SETTINGS
+	imply LV_Z_SHELL if LVGL
+	imply SHELL_TAB
+	imply SHELL_TAB_AUTOCOMPLETION
+	imply UART_CONSOLE
+	depends on CBPRINTF_COMPLETE && BOARD_COQUETTE_NRF5340_CPUAPP && !MCUBOOT
+    default y
+	help
+	  enable usb shell for development and add-ons
+
+endmenu # "development"
+
+endif # BOARD_COQUETTE

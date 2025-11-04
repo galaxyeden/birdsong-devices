@@ -3,6 +3,7 @@
 
 add_subdirectory(coquette)
 add_subdirectory(booploader)
+add_subdirectory(birdsong_hw)
 
 if(CONFIG_BIRDSONG_HW_ZMK)
 add_subdirectory(behaviors)
