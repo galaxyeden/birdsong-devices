@@ -12,7 +12,6 @@
 
 #include <nrfx_clock.h>
 
-#include <charger/bq25186.h>
 #include <zephyr/bluetooth/services/bas.h>
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>
@@ -36,6 +35,7 @@
 
 #include <birdbat_widget.h>
 #include <birdsong_hw_pwrmgmt.h>
+#include <charger/bq25186.h>
 
 LOG_MODULE_REGISTER(skji, CONFIG_APP_LOG_LEVEL);
 
@@ -84,58 +84,6 @@ int mv_to_lion_percent(int mv) {
   };
   purr = purr > 100 ? 100 : (purr < 0 ? 0 : purr);
   return purr;
-};
-
-static int birdsong_update_battery() {
-#if DT_HAS_CHOSEN(skji_battery)
-  int ret;
-  ret = sensor_sample_fetch(skji_battery);
-  if (ret < 0) {
-    LOG_ERR("failed to sample battery sensor %d", ret);
-  };
-  ret = sensor_channel_get(skji_battery, SENSOR_CHAN_VOLTAGE,
-                           &bird_pwr->bat_voltage);
-  if (ret < 0) {
-    LOG_ERR("failed to get battery voltage %d", ret);
-  };
-  ret                   = bt_bas_get_battery_level();
-  bird_pwr->mv          = sensor_value_to_milli(&bird_pwr->bat_voltage);
-  bird_pwr->bat_percent = mv_to_lion_percent(bird_pwr->mv);
-  if (ret != bird_pwr->bat_percent) {
-    bt_bas_set_battery_level(bird_pwr->bat_percent);
-  };
-  if (bird_pwr->bat_percent > 90 && !bird_pwr->pg) {
-    bird_pwr->indicator = BATTERY_4_4;
-  } else if (bird_pwr->bat_percent > 69 && !bird_pwr->pg) {
-    bird_pwr->indicator = BATTERY_3_4;
-  } else if (bird_pwr->bat_percent > 36 && !bird_pwr->pg) {
-    bird_pwr->indicator = BATTERY_2_4;
-  } else if (bird_pwr->bat_percent > 18 && !bird_pwr->pg) {
-    bird_pwr->indicator = BATTERY_1_4;
-  } else if (!bird_pwr->pg) {
-    bird_pwr->indicator = BATTERY_EMPTY;
-  };
-  return 0;
-#endif  // DT_HAS_CHOSEN(skji_battery)
-  return -ENOTSUP;
-};
-
-int birdsong_get_battery_mv() {
-  int ret;
-  ret = birdsong_update_battery();
-  if (ret < 0) {
-    return -ENOTSUP;
-  };
-  return bird_pwr->mv;
-};
-
-int birdsong_get_battery_percent() {
-  int ret;
-  ret = birdsong_update_battery();
-  if (ret < 0) {
-    return -ENOTSUP;
-  };
-  return bird_pwr->bat_percent;
 };
 
 int birdsong_pwroff() {
@@ -239,7 +187,34 @@ void birdsong_update_bas_handler(struct k_work* work) {
     bt_bas_bls_set_wired_external_power_source(
         BT_BAS_BLS_WIRED_POWER_NOT_CONNECTED);
   };
-
+#if DT_HAS_CHOSEN(skji_battery)
+  ret = sensor_sample_fetch(skji_battery);
+  if (ret < 0) {
+    LOG_ERR("failed to sample battery sensor %d", ret);
+  };
+  ret = sensor_channel_get(skji_battery, SENSOR_CHAN_VOLTAGE,
+                           &bird_pwr->bat_voltage);
+  if (ret < 0) {
+    LOG_ERR("failed to get battery voltage %d", ret);
+  };
+  ret                   = bt_bas_get_battery_level();
+  bird_pwr->mv          = sensor_value_to_milli(&bird_pwr->bat_voltage);
+  bird_pwr->bat_percent = mv_to_lion_percent(bird_pwr->mv);
+  if (ret != bird_pwr->bat_percent) {
+    bt_bas_set_battery_level(bird_pwr->bat_percent);
+  };
+  if (bird_pwr->bat_percent > 90 && !bird_pwr->pg) {
+    bird_pwr->indicator = BATTERY_4_4;
+  } else if (bird_pwr->bat_percent > 69 && !bird_pwr->pg) {
+    bird_pwr->indicator = BATTERY_3_4;
+  } else if (bird_pwr->bat_percent > 36 && !bird_pwr->pg) {
+    bird_pwr->indicator = BATTERY_2_4;
+  } else if (bird_pwr->bat_percent > 18 && !bird_pwr->pg) {
+    bird_pwr->indicator = BATTERY_1_4;
+  } else if (!bird_pwr->pg) {
+    bird_pwr->indicator = BATTERY_EMPTY;
+  };
+#endif  // DT_HAS_CHOSEN(skji_battery)
 #if IS_ENABLED(CONFIG_BIRDSONG_HW_BAT_WIDGET)
   birdbat_update_icon_callback();
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_HW_BAT_WIDGET)
@@ -292,12 +267,11 @@ INPUT_CALLBACK_DEFINE(cqbtns, bird_pwr_callback, NULL);
 
 static int birdsong_pwrmgmt_init(void) {
 #if DT_HAS_CHOSEN(skji_battery)
-  k_msleep(18);
   if (!device_is_ready(skji_battery)) {
-    LOG_ERR("battery voltage failed to become ready");
+    LOG_ERR("battery voltage divider is not ready");
   };
 #endif  // DT_HAS_CHOSEN(skji_battery)
-  k_timer_start(&birdbat_checkin, K_MSEC(1300), K_SECONDS(18));
+  k_timer_start(&birdbat_checkin, K_MSEC(360), K_SECONDS(18));
   return 0;
 };
 

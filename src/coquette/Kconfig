@@ -1,2 +1,5 @@
 # Copyright (c) 2025 eden ariel and ember ana
 # SPDX-License-Identifier: EUPL-1.2
+
+config COQUETTE_GLOW_CMDS
+	def_bool BOARD_COQUETTE && LED_LP5814 && BIRDSONG_HW_SHELL

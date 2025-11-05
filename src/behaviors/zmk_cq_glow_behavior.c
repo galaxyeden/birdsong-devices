@@ -12,7 +12,6 @@
 
 #include <zephyr/device.h>
 #include <zephyr/drivers/gpio.h>
-#include <zephyr/drivers/i2c.h>
 #include <zephyr/drivers/led.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
@@ -42,7 +41,14 @@ struct cq_glow_state glow_state = {
 
 struct cq_glow_state* glow_st = &glow_state;
 
-const struct device* cqglow = DEVICE_DT_GET(DT_ALIAS(ffglow));
+#if DT_NODE_EXISTS(DT_ALIAS(ffglow))
+static const struct device* cqglow = DEVICE_DT_GET(DT_ALIAS(ffglow));
+#elif DT_HAS_COMPAT_STATUS_OKAY(ti_lp5814);
+static const struct device* cqglow =
+    DEVICE_DT_GET(DT_COMPAT_GET_ANY_STATUS_OKAY(ti_lp5814));
+#else
+#error "coquette glow commands require a compatible lp5814 driver"
+#endif  // DT_NODE_EXISTS(DT_ALIAS(ffglow))
 
 int direct_loader_immediate_value(const char* name, size_t len,
                                   settings_read_cb read_cb, void* cb_arg,

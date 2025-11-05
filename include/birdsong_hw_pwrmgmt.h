@@ -11,13 +11,6 @@
 
 #include <zephyr/drivers/sensor.h>
 
-int mv_to_lion_percent(int mv);
-int birdsong_pwroff(void);
-int birdsong_reboop(void);
-int birdsong_booploader(void);
-int birdsong_get_battery_mv(void);
-int birdsong_get_battery_percent(void);
-
 enum birdsong_pwr_indicator {
   BATTERY_EMPTY,
   BATTERY_1_4,
@@ -39,4 +32,10 @@ struct birdsong_pwr_stats {
   bool                        pg;
 };
 
+int mv_to_lion_percent(int mv);
+int birdsong_pwroff(void);
+int birdsong_reboop(void);
+int birdsong_booploader(void);
+int birdsong_get_battery_mv(void);
+int birdsong_get_battery_percent(void);
 int birdsong_pwrmgmt_start_bas(void);
