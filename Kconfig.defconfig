@@ -57,6 +57,14 @@ endchoice # SETTINGS_BACKEND
 
 if !MCUBOOT
 choice MCUBOOT_BOOTLOADER_MODE
-  default MCUBOOT_BOOTLOADER_MODE_SINGLE_APP
+    default MCUBOOT_BOOTLOADER_MODE_SINGLE_APP
 endchoice # MCUBOOT_BOOTLOADER_MODE
 endif # !MCUBOOT
+
+if BIRDSONG_HW_SHELL
+configdefault SHELL_CMD_ROOT
+    default "birdsong"
+endif # BIRDSONG_HW_SHELL
+
+configdefault BOOT_BANNER_STRING
+    default "birdsong controller, Zephyr" if !MCUBOOT

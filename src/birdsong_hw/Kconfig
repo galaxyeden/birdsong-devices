@@ -1,22 +1,12 @@
 # Copyright (c) 2025 eden ariel and ember ana
 # SPDX-License-Identifier: EUPL-1.2
 
-menu "birdsong hardware features"
+menu "birdsong extra features"
 
-config BIRDSONG_HW_PWRMGMT
-    bool "birdsong hw power management subsys"
-    depends on !MCUBOOT && !BIRDSONG_PM && !BIRDSONG_NET
-		select ADC
-		select BT
-    select BT_BAS
-    select BT_BAS_BLS
-		select BT_DIS
-		select SENSOR
-    default y
 config BIRDSONG_HW_BAT_WIDGET
     bool "battery widget for LVGL"
     select LV_USE_IMAGE
-    depends on LVGL && BIRDSONG_HW_PWRMGMT
+    depends on LVGL && BIRDSONG_PWR_MANAGED
     default y
 
-endmenu # "birdsong hardware features"
+endmenu # "birdsong extra features"

@@ -16,13 +16,28 @@ config BIRDSONG_BOOPLOADER
     imply MCUBOOT_STORAGE_MINIMAL_SCRAMBLE
     imply USB_DEVICE_STACK
 
+config BIRDSONG_PWR_MANAGED
+    def_bool BIRDSONG_HW_PWRMGMT || BIRDSONG_PM
+
 if BT
 choice BT_STACK_SELECTION
     default BT_HCI
 endchoice # BT_STACK_SELECTION
 endif #BT
 
+choice RNG_GENERATOR_CHOICE
+    default XOSHIRO_RANDOM_GENERATOR
+endchoice
+
 menu "birdsong hardware features"
+
+config RUNNING_APP_NAME
+    string "name of the app"
+    default "birdsong" if BIRDSONG
+    default "zmk" if BIRDSONG_HW_ZMK
+    default "mcuboot" if MCUBOOT
+    default "birdsong-net" if BIRDSONG_NET
+    default "unknown :("
 
 config BIRDSONG_NAME
     string "name of the controller"
@@ -84,6 +99,17 @@ config BIRDSONG_HW_APP_SUPPORT
     default y if BIRDSONG || BIRDSONG_HW_ZMK
     default n
 
+config BIRDSONG_HW_PWRMGMT
+    bool "birdsong hw power management subsys"
+    depends on !MCUBOOT && !BIRDSONG_PM && !BIRDSONG_NET
+	select ADC
+	select BT
+    select BT_BAS
+    select BT_BAS_BLS
+	select BT_DIS
+	select SENSOR
+    default y
+
 config BIRDSONG_HW_SHELL
 	bool "enable coquette development shell"
     select BINDESC
@@ -95,7 +121,11 @@ config BIRDSONG_HW_SHELL
 	select CBPRINTF_FP_SUPPORT
 	select CONSOLE
 	select SHELL
+    select SHELL_CMDS
+    select SHELL_CMDS_SELECT
+    imply BIRDSONG_SHELL
     imply DEVICE_SHELL
+    imply DEVICE_SHELL_INIT_CMD
     imply DEVMEM_SHELL
     imply I2C_SHELL if I2C
     imply INPUT_SHELL if INPUT
@@ -113,6 +143,11 @@ config BIRDSONG_HW_SHELL
     default n
 	help
 	  enable dev shell
+
+config BIRDSONG_SHELL_COLOR
+    bool "colorize the birdsong shell"
+    depends on BIRDSONG_SHELL || BIRDSONG_HW_SHELL
+    default y
 
 config BIRDSONG_SHELL_EXTRAS
     bool "extras for birdsong shell"
@@ -159,6 +194,10 @@ config BIRDSONG_HW_ZMK
     imply ZMK_RGB_UNDERGLOW_EXT_POWER if ZMK_RGB_UNDERGLOW
     imply ZMK_SLEEP
     default n
+
+config BIRDSONG_SHELL_INIT_PRI
+    int "init priority for the birdsong shell"
+    default 96
 
 endmenu # "birdsong hardware features"
 

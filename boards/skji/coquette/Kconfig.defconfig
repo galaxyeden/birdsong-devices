@@ -14,7 +14,7 @@ configdefault BT_DIS_MODEL_NUMBER_STR
 configdefault BOOT_BANNER
     default y if !MCUBOOT
 configdefault BOOT_BANNER_STRING
-    default "coquette by eden ariel and ember ana, build" if !MCUBOOT
+    default "coquette by eden ariel and ember ana, Zephyr" if !MCUBOOT
 configdefault SHELL_PROMPT_UART
 	default "coquette > " if !MCUBOOT && SHELL
 configdefault USB_DEVICE_MANUFACTURER

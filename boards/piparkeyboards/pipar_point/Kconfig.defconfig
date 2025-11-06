@@ -10,7 +10,7 @@ configdefault BT_DIS_MODEL_NUMBER_STR
 configdefault BOOT_BANNER
     default y if !MCUBOOT
 configdefault BOOT_BANNER_STRING
-    default "Pipar Point by Pipar Keyboards, build" if !MCUBOOT
+    default "Pipar Point by Pipar Keyboards, Zephyr" if !MCUBOOT
 configdefault SHELL_PROMPT_UART
     default "pipar > " if !MCUBOOT && SHELL
 configdefault USB_DEVICE_MANUFACTURER

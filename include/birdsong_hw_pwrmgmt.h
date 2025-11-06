@@ -27,7 +27,7 @@ struct birdsong_pwr_stats {
   uint64_t                    last_bas_update;
   enum birdsong_pwr_indicator indicator;
   struct sensor_value         bat_voltage;
-  uint64_t                    mv;
+  uint32_t                    mv;
   uint8_t                     bat_percent;
   bool                        pg;
 };
