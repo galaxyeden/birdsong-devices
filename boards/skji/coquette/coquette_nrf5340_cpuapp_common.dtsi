@@ -10,12 +10,19 @@
 / {
 
 	chosen {
+		skji,birdsong-ble-shell = &bt_nus_console_uart;
+		skji,fireflies-argb = &led_strip;
+		skji,fireflies-argb-pwr = &argb_power;
 		zephyr,console = &cdc_acm_console_uart;
 		zephyr,shell-uart = &cdc_acm_console_uart;
 		zephyr,bt-hci = &bt_hci_ipc0;
-		skji,fireflies-argb = &led_strip;
-		skji,fireflies-argb-pwr = &argb_power;
 		zephyr,display = &coquette_display;
+	};
+
+	bt_nus_console_uart: bt_nus_console_uart {
+		compatible = "zephyr,nus-uart";
+		rx-fifo-size = <1024>;
+		tx-fifo-size = <1024>;
 	};
 
 	argb_power: argb_power {

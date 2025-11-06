@@ -32,7 +32,11 @@
 #include <birdsong_hw_pwrmgmt.h>
 #include <coquette/coquette_glow_cmds.h>
 
+#if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED) || IS_ENABLED(CONFIG_BIRDSONG)
 LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
+#else
+LOG_MODULE_REGISTER(skji, CONFIG_APP_LOG_LEVEL);
+#endif // IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED) || IS_ENABLED(CONFIG_BIRDSONG)
 
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
 extern struct birdsong_pwr_stats* bird_pwr;
@@ -168,7 +172,7 @@ static int print_birdsong_cmd_list(void) {
   printf("\n");
   printf("%s       🬭🬭 🬖🬋🬢 🬭🬭               %s🬖🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬢%s\n",
          TERM_COLOR(45), TERM_COLOR(141), TERM_CLR_STYLE);
-  printf("%s      🬔  🬧   🬔  🬧              %s▌ %sbirdsong device%s ▐%s\n",
+  printf("%s      🬔  🬧🬀 🬁🬔  🬧              %s▌ %sbirdsong device%s ▐%s\n",
          TERM_COLOR(45), TERM_COLOR(141), TERM_COLOR(49), TERM_COLOR(141),
          TERM_CLR_STYLE);
   printf("%s      ▌  ▐   ▌  ▐              %s▌ %scontrol menu%s    ▐%s\n",
@@ -180,22 +184,22 @@ static int print_birdsong_cmd_list(void) {
          TERM_COLOR(207), TERM_CLR_STYLE);
   printf("%s🬞🬅🬂🬂🬢 ▌  ▐   ▌  ▐ 🬖🬂🬂🬈🬏    %s- about          - glow%s\n",
          TERM_COLOR(45), TERM_COLOR(196), TERM_CLR_STYLE);
-  printf("%s▐    ▚🬈🬢🬖🬅🬢🬭🬖🬈🬢🬖🬅▞    ▌    %s- status         - fireflies%s\n",
+  printf("%s🬁🬢   ▚🬈🬢🬖🬅🬢🬭🬖🬈🬢🬖🬅▞   🬖🬀    %s- status         - fireflies%s\n",
          TERM_COLOR(45), TERM_COLOR(208), TERM_CLR_STYLE);
-  printf("%s 🬈🬢                 🬖🬅     %s- booploader     - kitty%s\n",
+  printf("%s  🬂🬢               🬖🬂      %s- booploader     - kitty%s\n",
          TERM_COLOR(45), TERM_COLOR(226), TERM_CLR_STYLE);
-  printf("%s   ▚  %s    ▄▄▄    %s  ▞       %s- reboop         - cheetah%s\n",
+  printf("%s   ▐      %s🬭🬭🬭%s      ▌       %s- reboop         - cheetah%s\n",
          TERM_COLOR(45), TERM_COLOR(255), TERM_COLOR(45), TERM_COLOR(118),
          TERM_CLR_STYLE);
-  printf("%s   ▐  %s▄▟▀▀   ▀▀▙▄%s  ▌       %s- pwroff         - clktest%s\n",
+  printf("%s   ▐   %s🬭🬋🬂   🬂🬋🬭%s   ▌       %s- pwroff         - clktest%s\n",
          TERM_COLOR(45), TERM_COLOR(255), TERM_COLOR(45), TERM_COLOR(33),
          TERM_CLR_STYLE);
-  printf("%s   ▐ %s▟    %s🬵▇🬱    %s▙ %s▌       %s- zephyr         - home%s\n", TERM_COLOR(45),
+  printf("%s   ▐ %s🬞🬅   %s🬵▇🬱%s   🬈🬏%s ▌       %s- zephyr         - home%s\n", TERM_COLOR(45),
          TERM_COLOR(255), TERM_COLOR(37), TERM_COLOR(255), TERM_COLOR(45),
          TERM_COLOR(93), TERM_CLR_STYLE);
-  printf("%s   ▐ %s▝▄▄  %s🬁🬎🬀 %s ▄▄▘ %s▌%s\n", TERM_COLOR(45), TERM_COLOR(255),
+  printf("%s   ▐  %s🬈🬭  %s🬁🬎🬀%s  🬭🬅%s  ▌%s\n", TERM_COLOR(45), TERM_COLOR(255),
          TERM_COLOR(37), TERM_COLOR(255), TERM_COLOR(45), TERM_CLR_STYLE);
-  printf("%s    🬈🬏  %s▀▀▄▄▄▀▀ %s 🬞🬅        %srunning app: %s%s%s\n",
+  printf("%s    🬈🬏  %s🬂🬋🬭🬭🬭🬋🬂 %s 🬞🬅        %srunning app: %s%s%s\n",
          TERM_COLOR(45), TERM_COLOR(255), TERM_COLOR(45), TERM_COLOR(129),
          TERM_COLOR(9), CONFIG_RUNNING_APP_NAME, TERM_CLR_STYLE);
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
