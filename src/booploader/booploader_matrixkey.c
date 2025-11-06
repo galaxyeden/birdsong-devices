@@ -27,7 +27,7 @@ int dfukeydrive_on() {
   };
   ret = gpio_pin_configure_dt(&dfukeydrive, GPIO_OUTPUT_ACTIVE);
   if (ret < 0) {
-    return 0;
+    return ret;
   };
   return 0;
 };

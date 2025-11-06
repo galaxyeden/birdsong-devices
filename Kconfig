@@ -139,8 +139,7 @@ config BIRDSONG_HW_SHELL
 	imply SHELL_TAB
 	imply SHELL_TAB_AUTOCOMPLETION
 	depends on CBPRINTF_COMPLETE && !MCUBOOT
-    default y if BIRDSONG || BIRDSONG_HW_ZMK
-    default n
+    default y
 	help
 	  enable dev shell
 
@@ -149,7 +148,7 @@ config BIRDSONG_SHELL_COLOR
     depends on BIRDSONG_SHELL || BIRDSONG_HW_SHELL
     default y
 
-config BIRDSONG_SHELL_EXTRAS
+config BIRDSONG_HW_SHELL_EXTRAS
     bool "extras for birdsong shell"
     imply ADC_SHELL if ADC
 	imply CHARGER_SHELL if CHARGER
@@ -165,7 +164,7 @@ config BIRDSONG_SHELL_EXTRAS
     imply UART_SHELL if SERIAL
     imply USBD_SHELL if USB_DEVICE_STACK_NEXT
     depends on !MCUBOOT && BIRDSONG_HW_SHELL
-    default n
+    default y
 
 config BIRDSONG_BOOPLOADER_MATRIXKEY
     bool "birdsong mcuboot matrix key integration"

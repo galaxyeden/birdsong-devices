@@ -9,4 +9,10 @@ config BIRDSONG_HW_BAT_WIDGET
     depends on LVGL && BIRDSONG_PWR_MANAGED
     default y
 
+config BIRDSONG_SHELL_CLOCK
+    bool "control clock in birdsong hw shell"
+    depends on BIRDSONG_HW_SHELL
+    default y if BOARD_COQUETTE
+    default n
+
 endmenu # "birdsong extra features"
