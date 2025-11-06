@@ -48,18 +48,20 @@ static int zephyr_shell_callback(const struct shell* shell, size_t argc,
 // yes we need a rickroll
 static int rickroll(const struct shell* shell, size_t argc, char** argv) {
   printf(
-      "\nWe\'re no strangers to love\n"
+      "\n%sWe\'re no strangers to love\n"
       "You know the rules and so do I\n"
       "A full commitment\'s what I\'m thinkin\' of\n"
-      "\nYou wouldn\'t get this from any other guy\n"
+      "\n%sYou wouldn\'t get this from any other guy\n"
       "I just wanna tell you how I\'m feeling\n"
-      "\nGotta make you understand\n\n"
-      "Never gonna give you up,\n"
+      "\n%sGotta make you understand\n\n"
+      "%sNever gonna give you up,\n"
       "  never gonna let you down\n"
       "Never gonna run around and desert you\n"
       "Never gonna make you cry,\n"
       "  never gonna say goodbye\n"
-      "Never gonna tell a lie and hurt you\n\n");
+      "Never gonna tell a lie and hurt you%s\n\n",
+      TERM_COLOR(12), TERM_COLOR(13), TERM_COLOR(12), TERM_COLOR(13),
+      TERM_CLR_STYLE);
   return 0;
 };
 
@@ -71,7 +73,8 @@ static int hfclk64Callback(const struct shell* shell, size_t argc,
          TERM_COLOR(28), TERM_CLR_STYLE);
   return 0;
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_SHELL_CLOCK)
-  printf("%sbirdsong doesn't control time!%s\n", TERM_COLOR(196), TERM_CLR_STYLE);
+  printf("%sbirdsong doesn't control time!%s\n", TERM_COLOR(196),
+         TERM_CLR_STYLE);
   return 0;
 };
 
@@ -163,7 +166,7 @@ int birdsong_status_callback(const struct shell* shell, size_t argc,
 static int print_birdsong_cmd_list(void) {
   k_msleep(18);
   printf("\n");
-  printf("%s       ▃▃ ▞▀▚ ▃▃               %s🬖🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬢%s\n",
+  printf("%s       ▃▃ ▞▀▚ ▃▃               %s🬖🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬢%s\n",
          TERM_COLOR(45), TERM_COLOR(141), TERM_CLR_STYLE);
   printf("%s      ▞  ▜   ▛  ▚              %s▌ %sbirdsong device%s ▐%s\n",
          TERM_COLOR(45), TERM_COLOR(141), TERM_COLOR(49), TERM_COLOR(141),
@@ -171,9 +174,9 @@ static int print_birdsong_cmd_list(void) {
   printf("%s      ▌  ▐   ▌  ▐              %s▌ %scontrol menu%s    ▐%s\n",
          TERM_COLOR(45), TERM_COLOR(141), TERM_COLOR(49), TERM_COLOR(141),
          TERM_CLR_STYLE);
-  printf("%s      ▌  ▐   ▌  ▐              %s🬈🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬅%s\n",
+  printf("%s      ▌  ▐   ▌  ▐              %s🬈🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬅%s\n",
          TERM_COLOR(45), TERM_COLOR(141), TERM_CLR_STYLE);
-  printf("%s      ▌  ▐   ▌  ▐          %scommand list:%s\n", TERM_COLOR(45),
+  printf("%s      ▌  ▐   ▌  ▐          %scommand list:%s\n", TERM_COLOR(207),
          TERM_COLOR(204), TERM_CLR_STYLE);
   printf("%s▗▞▀▀▄ ▌  ▐   ▌  ▐ ▄▀▀▚▖    %s- about          - glow%s\n",
          TERM_COLOR(45), TERM_COLOR(196), TERM_CLR_STYLE);
@@ -189,7 +192,7 @@ static int print_birdsong_cmd_list(void) {
          TERM_CLR_STYLE);
   printf("%s   ▐ %s▟    %s▗▇▖   %s ▙ %s▌       %s- zephyr%s\n", TERM_COLOR(45),
          TERM_COLOR(255), TERM_COLOR(37), TERM_COLOR(255), TERM_COLOR(45),
-         TERM_COLOR(33), TERM_CLR_STYLE);
+         TERM_COLOR(93), TERM_CLR_STYLE);
   printf("%s   ▐ %s▝▄▄  %s ▀ %s  ▄▄▘ %s▌%s\n", TERM_COLOR(45), TERM_COLOR(255),
          TERM_COLOR(37), TERM_COLOR(255), TERM_COLOR(45), TERM_CLR_STYLE);
   printf("%s    ▚▄  %s▀▀▄▄▄▀▀ %s ▄▞        %srunning app: %s%s%s\n",
