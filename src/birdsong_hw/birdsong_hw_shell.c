@@ -148,10 +148,10 @@ int birdsong_status_callback(const struct shell* shell, size_t argc,
   printf("%sbuilt at:     %s%s%s\n", TERM_COLOR(177), TERM_COLOR(81),
          BINDESC_GET_STR(build_date_time_string), TERM_CLR_STYLE);
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
-  printf("%sbat mv:       %s%d%s\n", TERM_COLOR(177), TERM_COLOR(225),
-         bird_pwr->mv, TERM_CLR_STYLE);
-  printf("%sbat percent:  %s%d%s\n", TERM_COLOR(177), TERM_COLOR(208),
-         bird_pwr->bat_percent, TERM_CLR_STYLE);
+  printf("%sbat voltage:  %s%d%s%s\n", TERM_COLOR(177), TERM_COLOR(225),
+         bird_pwr->mv, " mV", TERM_CLR_STYLE);
+  printf("%sbat level:    %s%d%s%s\n", TERM_COLOR(177), TERM_COLOR(208),
+         bird_pwr->bat_percent, "%", TERM_CLR_STYLE);
   k_usleep(86);
   printf("%spower good?:  %s%s%s\n", TERM_COLOR(177), TERM_COLOR(198),
          bird_pwr->pg ? "yes" : "no", TERM_CLR_STYLE);
@@ -176,8 +176,8 @@ static int print_birdsong_cmd_list(void) {
          TERM_CLR_STYLE);
   printf("%s      ▌  ▐   ▌  ▐              %s🬈🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬅%s\n",
          TERM_COLOR(45), TERM_COLOR(141), TERM_CLR_STYLE);
-  printf("%s      ▌  ▐   ▌  ▐          %scommand list:%s\n", TERM_COLOR(207),
-         TERM_COLOR(204), TERM_CLR_STYLE);
+  printf("%s      ▌  ▐   ▌  ▐          %scommand list:%s\n", TERM_COLOR(45),
+         TERM_COLOR(207), TERM_CLR_STYLE);
   printf("%s▗▞▀▀▄ ▌  ▐   ▌  ▐ ▄▀▀▚▖    %s- about          - glow%s\n",
          TERM_COLOR(45), TERM_COLOR(196), TERM_CLR_STYLE);
   printf("%s▐    ▚▚▄▄▝▄▀▄▘▄▄▞▞    ▌    %s- status         - fireflies%s\n",
@@ -200,17 +200,17 @@ static int print_birdsong_cmd_list(void) {
          TERM_COLOR(9), CONFIG_RUNNING_APP_NAME, TERM_CLR_STYLE);
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
   printf(
-      "%s      ▀▚▄▄▄▄▄▄▄▞▀        %sbattery lvl: %d  %spower good?: %s%s\n\n",
-      TERM_COLOR(45), TERM_COLOR(84), bird_pwr->mv, TERM_COLOR(209),
+      "%s      ▀▚▄▄▄▄▄▄▄▞▀     %sbattery lvl: %d%s  %spower good?: %s%s\n\n",
+      TERM_COLOR(45), TERM_COLOR(84), bird_pwr->mv, "mV", TERM_COLOR(209),
       bird_pwr->pg ? "yes" : "no", TERM_CLR_STYLE);
 #else
   printf("%s      ▀▚▄▄▄▄▄▄▄▞▀ %s\n\n", TERM_COLOR(45), TERM_CLR_STYLE);
 #endif  //  IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
   printf("  %s©2025 eden ariel, ember ana, and rest of the birdsong team%s\n\n",
          TERM_COLOR(13), TERM_CLR_STYLE);
-  printf("               🥺 %s%scodeberg.org/birdsong%s 🥺\n\n", TERM_ITALICS,
+  printf("                🥺 %s%scodeberg.org/birdsong%s 🥺\n\n", TERM_ITALICS,
          TERM_COLOR(50), TERM_CLR_STYLE);
-  printf("        %s~~~~trans rights %sare %shuman rights!!!~~~~%s\n",
+  printf("          %s~~~~trans rights %sare %shuman rights!!!~~~~%s\n",
          TERM_COLOR(13), TERM_COLOR(255), TERM_COLOR(12), TERM_CLR_STYLE);
   return 0;
 };
