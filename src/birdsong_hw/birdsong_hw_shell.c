@@ -166,9 +166,9 @@ int birdsong_status_callback(const struct shell* shell, size_t argc,
 static int print_birdsong_cmd_list(void) {
   k_msleep(18);
   printf("\n");
-  printf("%s       ▃▃ ▞▀▚ ▃▃               %s🬖🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬢%s\n",
+  printf("%s       🬭🬭 🬖🬋🬢 🬭🬭               %s🬖🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬋🬢%s\n",
          TERM_COLOR(45), TERM_COLOR(141), TERM_CLR_STYLE);
-  printf("%s      ▞  ▜   ▛  ▚              %s▌ %sbirdsong device%s ▐%s\n",
+  printf("%s      🬔  🬧   🬔  🬧              %s▌ %sbirdsong device%s ▐%s\n",
          TERM_COLOR(45), TERM_COLOR(141), TERM_COLOR(49), TERM_COLOR(141),
          TERM_CLR_STYLE);
   printf("%s      ▌  ▐   ▌  ▐              %s▌ %scontrol menu%s    ▐%s\n",
@@ -178,11 +178,11 @@ static int print_birdsong_cmd_list(void) {
          TERM_COLOR(45), TERM_COLOR(141), TERM_CLR_STYLE);
   printf("%s      ▌  ▐   ▌  ▐          %scommand list:%s\n", TERM_COLOR(45),
          TERM_COLOR(207), TERM_CLR_STYLE);
-  printf("%s▗▞▀▀▄ ▌  ▐   ▌  ▐ ▄▀▀▚▖    %s- about          - glow%s\n",
+  printf("%s🬞🬅🬂🬂🬢 ▌  ▐   ▌  ▐ 🬖🬂🬂🬈🬏    %s- about          - glow%s\n",
          TERM_COLOR(45), TERM_COLOR(196), TERM_CLR_STYLE);
-  printf("%s▐    ▚▚▄▄▝▄▀▄▘▄▄▞▞    ▌    %s- status         - fireflies%s\n",
+  printf("%s▐    ▚🬈🬢🬖🬅🬢🬭🬖🬈🬢🬖🬅▞    ▌    %s- status         - fireflies%s\n",
          TERM_COLOR(45), TERM_COLOR(208), TERM_CLR_STYLE);
-  printf("%s ▀▙                 ▟▀     %s- booploader     - kitty%s\n",
+  printf("%s 🬈🬢                 🬖🬅     %s- booploader     - kitty%s\n",
          TERM_COLOR(45), TERM_COLOR(226), TERM_CLR_STYLE);
   printf("%s   ▚  %s    ▄▄▄    %s  ▞       %s- reboop         - cheetah%s\n",
          TERM_COLOR(45), TERM_COLOR(255), TERM_COLOR(45), TERM_COLOR(118),
@@ -190,21 +190,20 @@ static int print_birdsong_cmd_list(void) {
   printf("%s   ▐  %s▄▟▀▀   ▀▀▙▄%s  ▌       %s- pwroff         - clktest%s\n",
          TERM_COLOR(45), TERM_COLOR(255), TERM_COLOR(45), TERM_COLOR(33),
          TERM_CLR_STYLE);
-  printf("%s   ▐ %s▟    %s▗▇▖   %s ▙ %s▌       %s- zephyr%s\n", TERM_COLOR(45),
+  printf("%s   ▐ %s▟    %s🬵▇🬱    %s▙ %s▌       %s- zephyr         - home%s\n", TERM_COLOR(45),
          TERM_COLOR(255), TERM_COLOR(37), TERM_COLOR(255), TERM_COLOR(45),
          TERM_COLOR(93), TERM_CLR_STYLE);
-  printf("%s   ▐ %s▝▄▄  %s ▀ %s  ▄▄▘ %s▌%s\n", TERM_COLOR(45), TERM_COLOR(255),
+  printf("%s   ▐ %s▝▄▄  %s🬁🬎🬀 %s ▄▄▘ %s▌%s\n", TERM_COLOR(45), TERM_COLOR(255),
          TERM_COLOR(37), TERM_COLOR(255), TERM_COLOR(45), TERM_CLR_STYLE);
-  printf("%s    ▚▄  %s▀▀▄▄▄▀▀ %s ▄▞        %srunning app: %s%s%s\n",
+  printf("%s    🬈🬏  %s▀▀▄▄▄▀▀ %s 🬞🬅        %srunning app: %s%s%s\n",
          TERM_COLOR(45), TERM_COLOR(255), TERM_COLOR(45), TERM_COLOR(129),
          TERM_COLOR(9), CONFIG_RUNNING_APP_NAME, TERM_CLR_STYLE);
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
-  printf(
-      "%s      ▀▚▄▄▄▄▄▄▄▞▀     %sbattery lvl: %d%s  %spower good?: %s%s\n\n",
-      TERM_COLOR(45), TERM_COLOR(84), bird_pwr->mv, "mV", TERM_COLOR(209),
-      bird_pwr->pg ? "yes" : "no", TERM_CLR_STYLE);
+  printf("%s     🬁🬈🬋🬭🬭🬭🬭🬭🬭🬭🬋🬅🬀    %sbattery lvl: %d%s  %spower good?: %s%s\n\n",
+         TERM_COLOR(45), TERM_COLOR(84), bird_pwr->mv, "mV", TERM_COLOR(209),
+         bird_pwr->pg ? "yes" : "no", TERM_CLR_STYLE);
 #else
-  printf("%s      ▀▚▄▄▄▄▄▄▄▞▀ %s\n\n", TERM_COLOR(45), TERM_CLR_STYLE);
+  printf("%s      🬂🬋🬭🬭🬭🬭🬭🬭🬭🬋🬂 %s\n\n", TERM_COLOR(45), TERM_CLR_STYLE);
 #endif  //  IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
   printf("  %s©2025 eden ariel, ember ana, and rest of the birdsong team%s\n\n",
          TERM_COLOR(13), TERM_CLR_STYLE);
@@ -217,7 +216,8 @@ static int print_birdsong_cmd_list(void) {
 
 // init function to switch to birdsong commands
 static int birdsong_hw_shell_init(void) {
-  printf("\n              %s~~~🥺 welcome to birdsong 🥺~~~%s\n",
+#if !IS_ENABLED(CONFIG_BIRDSONG)
+  printf("\n              %s~~~🦚 welcome to birdsong 🦚~~~%s\n",
          TERM_COLOR(13), TERM_CLR_STYLE);
   printf("       %shardware control shell, run `help` for commands%s\n",
          TERM_COLOR(171), TERM_CLR_STYLE);
@@ -226,6 +226,7 @@ static int birdsong_hw_shell_init(void) {
   printf("         %s~~~~trans rights %sare %shuman rights!!!~~~~%s\n",
          TERM_COLOR(13), TERM_COLOR(255), TERM_COLOR(12), TERM_CLR_STYLE);
   shell_set_root_cmd("birdsong");
+#endif // !IS_ENABLED(CONFIG_BIRDSONG)
   return 0;
 };
 
@@ -233,29 +234,54 @@ static int birdsong_devtools_shell_set(const struct shell* shell, size_t argc,
                                        char** argv) {
   int ret;
   ret = print_birdsong_cmd_list();
+#if IS_ENABLED(CONFIG_BIRDSONG)
+  shell_set_root_cmd("birdsong_device");
+#else
   shell_set_root_cmd("birdsong");
+#endif  // IS_ENABLED(CONFIG_BIRDSONG)
   return ret;
 };
 
-#if IS_ENABLED(CONFIG_COQUETTE_GLOW_CMDS)
+static int birdsong_app_shell_callback(const struct shell* shell, size_t argc,
+                                       char** argv) {
+  int ret;
+  ret = print_birdsong_cmd_list();
+#if IS_ENABLED(CONFIG_BIRDSONG)
+  printf("%stime to play together?%s\n", TERM_COLOR(207), TERM_CLR_STYLE);
+  shell_set_root_cmd("birdsong");
+#else
+  printf("%stime to look at the Zephyr shell together?%s\n", TERM_COLOR(69),
+         TERM_CLR_STYLE);
+  shell_set_root_cmd(NULL);
+#endif  // IS_ENABLED(CONFIG_BIRDSONG)
+  return ret;
+};
+
 static int glow_callback(const struct shell* shell, size_t argc, char** argv) {
+#if IS_ENABLED(CONFIG_COQUETTE_GLOW_CMDS)
   int ret;
   ret = cq_glow_set(strtol(argv[1], NULL, 16));
   if (ret < 0) {
     printf("glow set command failed, err %d", ret);
   };
+#else
+  printf("\nwhere are the fireflies?\n");
+#endif  // IS_ENABLED(CONFIG_COQUETTE_GLOW_CMDS)
   return 0;
 };
 static int glow_fireflies_callback(const struct shell* shell, size_t argc,
                                    char** argv) {
+#if IS_ENABLED(CONFIG_COQUETTE_GLOW_CMDS)
   int ret;
   ret = fireflies_test_sync();
   if (ret < 0) {
     printf("fireflies command failed, err %d", ret);
   };
+#else
+  printf("\nwhere are the fireflies?\n");
+#endif  // IS_ENABLED(CONFIG_COQUETTE_GLOW_CMDS)
   return 0;
 };
-#endif  // IS_ENABLED(CONFIG_COQUETTE_GLOW_CMDS)
 
 int poweroff_callback(const struct shell* shell, size_t argc, char** argv) {
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
@@ -313,18 +339,23 @@ SHELL_STATIC_SUBCMD_SET_CREATE(
     SHELL_CMD(cheetah, NULL, "turbo clock speed", hfclk128Callback),
     SHELL_CMD_ARG(clktest, NULL, "toggle pin at tick interval, 0 to stop",
                   clktest_callback, 2, 0),
-#if IS_ENABLED(CONFIG_COQUETTE_GLOW_CMDS)
     SHELL_CMD_ARG(glow, NULL, "glow at brightness setting", glow_callback, 2,
                   0),
     SHELL_CMD(fireflies, NULL, "fireflies sync animation",
               glow_fireflies_callback),
-#endif  // IS_ENABLED(CONFIG_COQUETTE_GLOW_CMDS)
     SHELL_CMD(pwroff, NULL, "power off", poweroff_callback),
     SHELL_CMD(reboop, NULL, "reboop", reboop_callback),
     SHELL_CMD(booploader, NULL, "booploader", booploader_callback),
     SHELL_CMD(zephyr, NULL, "return to Zephyr shell", zephyr_shell_callback),
+    SHELL_CMD(home, NULL, "return to Zephyr shell",
+              birdsong_app_shell_callback),
     SHELL_SUBCMD_SET_END);
+#if IS_ENABLED(CONFIG_BIRDSONG)
+SHELL_CMD_REGISTER(birdsong_device, &birdsDev, "birdsong hardware devtools",
+                   birdsong_devtools_shell_set);
+#else
 SHELL_CMD_REGISTER(birdsong, &birdsDev, "birdsong hardware devtools",
                    birdsong_devtools_shell_set);
+#endif  // IS_ENABLED(CONFIG_BIRDSONG)
 
 SYS_INIT(birdsong_hw_shell_init, APPLICATION, CONFIG_BIRDSONG_SHELL_INIT_PRI);
