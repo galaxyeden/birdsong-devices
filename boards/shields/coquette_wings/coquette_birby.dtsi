@@ -7,7 +7,8 @@
 
 /{
   chosen {
-
+    skji,birdsong-keeb-matrix = &keeb_matrix;
+    skji,fireflies-glow = &lp5814;
   };
   fireflies_uv: fireflies_uv {
     compatible = "skji,fireflies-led-controller";

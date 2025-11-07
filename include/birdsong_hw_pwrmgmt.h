@@ -30,9 +30,11 @@ struct birdsong_pwr_stats {
   uint32_t                    mv;
   uint8_t                     bat_percent;
   bool                        pg;
+  bool                        eepy;
 };
 
 int mv_to_lion_percent(int mv);
+int birdsong_awake(void);
 int birdsong_pwroff(void);
 int birdsong_reboop(void);
 int birdsong_booploader(void);

@@ -9,6 +9,7 @@
 {
   chosen {
     zmk,underglow = &led_strip;
+    skji,birdsong-keeb-matrix = &keeb_matrix;
   }
 };
 &coquette_spi {
