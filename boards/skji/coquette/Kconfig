@@ -2,9 +2,6 @@
 # (c) 2025 eden ariel and ember ana
 # SPDX-License-Identifier: EUPL-1.2
 
-source "$(KCONFIG_BOARD_DIR)/Kconfig.coquette"
-source "$(KCONFIG_BOARD_DIR)/Kconfig.defconfig"
-
 if BOARD_COQUETTE
 
 config DOMAIN_CPUNET_BOARD

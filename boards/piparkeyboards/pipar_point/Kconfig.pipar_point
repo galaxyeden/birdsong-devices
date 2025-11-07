@@ -5,11 +5,3 @@
 config BOARD_PIPAR_POINT
   select SOC_NRF52840_QIAA
   select ARM_MPU
-  select REGULATOR if !MCUBOOT
-  select SENSOR if !MCUBOOT
-  imply BIRDSONG_HW_APP_SUPPORT if !MCUBOOT
-  imply BIRDSONG_HW_SHELL if !MCUBOOT
-  imply PWM if !MCUBOOT
-  imply LED
-  imply LED_PWM if !MCUBOOT
-  imply BT_LLL_VENDOR_NORDIC if BT
