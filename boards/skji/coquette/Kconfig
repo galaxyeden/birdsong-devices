@@ -26,6 +26,7 @@ config COQUETTE_APP_SUPPORT
 	select ADC if !MCUBOOT
 	select ARM_MPU
 	select ARM_TRUSTZONE_M
+	select BT if !MCUBOOT
 	select CHARGER if !MCUBOOT
 	select HW_STACK_PROTECTION
 	select I2C if !MCUBOOT
@@ -33,7 +34,6 @@ config COQUETTE_APP_SUPPORT
 	select PM_DEVICE if !MCUBOOT
   imply BIRDSONG_HW_SHELL
   imply BIRDSONG_SHELL_EXTRAS
-	imply BT if !MCUBOOT
 	imply CONSOLE
 	imply COQUETTE_PWRMGMT if !MCUBOOT
 	imply FLASH
@@ -46,6 +46,12 @@ config COQUETTE_APP_SUPPORT
 	imply PM_DEVICE_POWER_DOMAIN
 	imply SENSOR if !MCUBOOT
 	imply UART_LINE_CTRL
+
+config COQUETTE_NUS
+	bool "enable nordic ble"
+	select BT_ZEPHYR_NUS if !MCUBOOT && SHELL
+	select BT_ZEPHYR_NUS_AUTO_START_BLUETOOTH if !MCUBOOT && SHELL
+	default n
 
 config COQUETTE_MARIPOSA
     bool "mariposa board hw"

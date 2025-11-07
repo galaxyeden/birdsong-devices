@@ -195,16 +195,6 @@ config BIRDSONG_SHELL_INIT_PRI
     int "init priority for the birdsong shell"
     default 96
 
-config BIRDSONG_SHELL_BLE_PASSTHROUGH
-    bool "passthrough shell to BLE"
-    select BT
-    select BT_PERIPHERAL
-    select BT_ZEPHYR_NUS
-    select RING_BUFFER
-    select UART_BT
-    depends on !MCUBOOT
-    default n
-
 endmenu # "birdsong hardware features"
 
 rsource "Kconfig.defconfig"

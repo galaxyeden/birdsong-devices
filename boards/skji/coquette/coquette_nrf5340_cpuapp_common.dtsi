@@ -10,7 +10,6 @@
 / {
 
 	chosen {
-		skji,birdsong-ble-shell = &bt_nus_console_uart;
 		skji,fireflies-argb = &led_strip;
 		skji,fireflies-argb-pwr = &argb_power;
 		zephyr,console = &cdc_acm_console_uart;
@@ -19,11 +18,11 @@
 		zephyr,display = &coquette_display;
 	};
 
-	bt_nus_console_uart: bt_nus_console_uart {
-		compatible = "zephyr,nus-uart";
-		rx-fifo-size = <1024>;
-		tx-fifo-size = <1024>;
-	};
+	// bt_nus_console_uart: bt_nus_console_uart {
+	// 	compatible = "zephyr,nus-uart";
+	// 	rx-fifo-size = <1024>;
+	// 	tx-fifo-size = <1024>;
+	// };
 
 	argb_power: argb_power {
 		status = "okay";
@@ -67,6 +66,11 @@
     compatible = "skji,mcuboot-matrix-drive";
     gpios = <&coquette_ffc 17 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
   };
+	// uart-bridge {
+	// 	status = "okay";
+	// 	compatible = "zephyr,uart-bridge";
+	// 	peers = <&cdc_acm_console_uart &bt_nus_console_uart>;
+	// };
 };
 
 &vregmain {
