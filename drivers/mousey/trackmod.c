@@ -7,3 +7,14 @@
  */
 
 #define DT_DRV_COMPAT skji_trackmod
+
+
+
+
+
+
+static int skji_trackmod_init(void) {
+
+};
+
+DT_INST_FOREACH_STATUS_OKAY(TRACKMOD_DEFINE)

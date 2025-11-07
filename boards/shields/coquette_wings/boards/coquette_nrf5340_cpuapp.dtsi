@@ -26,15 +26,8 @@
   aliases {
     ffglow = &lp5814;
   };
-  // remove EXT_POWER when fireflies replaces zmk,underglow
-  // EXT_POWER {
-  //   compatible = "zmk,ext-power-generic";
-  //   control-gpios = <&gpio0 23 (GPIO_ACTIVE_HIGH)>;
-  // };
 };
-&i2s0 {
-  status = "okay";
-};
+
 &i2c1 {
   lp5814: lp5814@2c {
     compatible = "ti,lp5814";

@@ -48,6 +48,9 @@ static const struct device* chgi2c =
     DEVICE_DT_GET(DT_PARENT(DT_CHOSEN(skji_charger)));
 #define CHARGER_IS_BQ25186 true
 extern struct bq25186_device_status* chg_stat;
+#else
+static const struct device* const chgdev =
+DEVICE_DT_GET(DT_CHOSEN(skji_charger));
 #endif  // DT_NODE_HAS_COMPAT(DT_CHOSEN(skji_charger), ti_bq25186)
 #endif  // DT_NODE_HAS_STATUS_OKAY(DT_CHOSEN(skji_charger))
 #else
@@ -95,12 +98,16 @@ int birdsong_pwroff() {
                             BQ25186_SHIP_RST_EN_RST_SHIP_MSK, 0x40);
   if (ret < 0) {
     return ret;
-  }
-  return 0;
+  };
+  k_msleep(360);
 #endif  // CHARGER_IS_BQ25186
 #if IS_ENABLED(CONFIG_POWEROFF)
   sys_poweroff();
+  return 0;
 #endif  // IS_ENABLED(CONFIG_POWEROFF)
+#if CHARGER_IS_BQ25186
+  return 0;
+#endif  // CHARGER_IS_BQ25186
   return -ENOTSUP;
 };
 
@@ -118,12 +125,13 @@ int birdsong_reboop() {
   ret = i2c_reg_update_byte(chgi2c, 0x6a, BQ25186_SHIP_RST,
                             BQ25186_SHIP_RST_EN_RST_SHIP_MSK, 0x60);
   if (ret < 0) {
+    sys_reboot(SYS_REBOOT_COLD);
     return ret;
   }
   return 0;
 #endif  // CHARGER_IS_BQ25186
   sys_reboot(SYS_REBOOT_COLD);
-  return -ENOTSUP;
+  return 0;
 };
 
 int birdsong_booploader() {
@@ -134,6 +142,7 @@ int birdsong_booploader() {
     LOG_ERR("failed to set bootloader retention mode, err %d", ret);
   };
   sys_reboot(SYS_REBOOT_WARM);
+  return 0;
 #endif  // IS_ENABLED(CONFIG_RETENTION_BOOT_MODE)
   return -ENOTSUP;
 }
@@ -143,7 +152,6 @@ void birdsong_update_bas_handler(struct k_work* work) {
 
   bird_pwr->last_bas_update = k_uptime_get();
 #if DT_HAS_CHOSEN(skji_charger)
-#endif  // DT_HAS_CHOSEN(skji_charger)
 #if CHARGER_IS_BQ25186
   ret = i2c_reg_read_byte(chgi2c, BQ25186_I2C_ADDR, BQ25186_STAT0,
                           &chg_stat->last_int_stat0);
@@ -179,7 +187,8 @@ void birdsong_update_bas_handler(struct k_work* work) {
         BT_BAS_BLS_CHARGE_STATE_DISCHARGING_ACTIVE);
     bt_bas_bls_set_battery_charge_type(BT_BAS_BLS_CHARGE_TYPE_UNKNOWN);
   };
-#endif  // #CHARGER_IS_BQ25186
+#endif  // CHARGER_IS_BQ25186
+#endif  // DT_HAS_CHOSEN(skji_charger)
   if (bird_pwr->pg) {
     bt_bas_bls_set_wired_external_power_source(
         BT_BAS_BLS_WIRED_POWER_CONNECTED);
@@ -261,7 +270,7 @@ static void bird_pwr_callback(struct input_event* evt, void* user_data) {
 
 #if CHARGER_IS_BQ25186
 INPUT_CALLBACK_DEFINE(chgdev, bird_pwr_callback, NULL);
-#else
+#elif IS_ENABLED(CONFIG_BOARD_COQUETTE)
 INPUT_CALLBACK_DEFINE(cqbtns, bird_pwr_callback, NULL);
 #endif  // CHARGER_IS_BQ25186
 

@@ -36,7 +36,8 @@
 LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
 #else
 LOG_MODULE_REGISTER(skji, CONFIG_APP_LOG_LEVEL);
-#endif // IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED) || IS_ENABLED(CONFIG_BIRDSONG)
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED) ||
+        // IS_ENABLED(CONFIG_BIRDSONG)
 
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
 extern struct birdsong_pwr_stats* bird_pwr;
@@ -52,11 +53,11 @@ static int zephyr_shell_callback(const struct shell* shell, size_t argc,
 // yes we need a rickroll
 static int rickroll(const struct shell* shell, size_t argc, char** argv) {
   printf(
-      "\n%sWe\'re no strangers to love\n"
-      "You know the rules and so do I\n"
+      "\n%sWe\'re no strangers to love\n\n"
+      "%sYou know the rules and so do I\n"
       "A full commitment\'s what I\'m thinkin\' of\n"
-      "\n%sYou wouldn\'t get this from any other guy\n"
-      "I just wanna tell you how I\'m feeling\n"
+      "\n%sYou wouldn\'t get this from any other guy\n\n"
+      "%sI just wanna tell you how I\'m feeling\n"
       "\n%sGotta make you understand\n\n"
       "%sNever gonna give you up,\n"
       "  never gonna let you down\n"
@@ -64,8 +65,8 @@ static int rickroll(const struct shell* shell, size_t argc, char** argv) {
       "Never gonna make you cry,\n"
       "  never gonna say goodbye\n"
       "Never gonna tell a lie and hurt you%s\n\n",
-      TERM_COLOR(12), TERM_COLOR(13), TERM_COLOR(12), TERM_COLOR(13),
-      TERM_CLR_STYLE);
+      TERM_COLOR(39), TERM_COLOR(213), TERM_COLOR(39), TERM_COLOR(213),
+      TERM_COLOR(39), TERM_COLOR(213), TERM_CLR_STYLE);
   return 0;
 };
 
@@ -137,8 +138,8 @@ int birdsong_status_callback(const struct shell* shell, size_t argc,
                              char** argv) {
   printf("\n%syou know the rules, and so do i,%s\n", TERM_COLOR(45),
          TERM_CLR_STYLE);
-  printf("%strans rights %sare %shuman rights!%s\n\n", TERM_COLOR(13),
-         TERM_COLOR(255), TERM_COLOR(12), TERM_CLR_STYLE);
+  printf("%strans rights %sare %shuman rights!%s\n\n", TERM_COLOR(213),
+         TERM_COLOR(255), TERM_COLOR(39), TERM_CLR_STYLE);
   printf("%sbirdsong device info:%s\n\n", TERM_COLOR(229), TERM_CLR_STYLE);
   k_usleep(86);
   printf("%sname:         %s%s%s\n", TERM_COLOR(177), TERM_COLOR(212),
@@ -194,9 +195,9 @@ static int print_birdsong_cmd_list(void) {
   printf("%s   ▐   %s🬭🬋🬂   🬂🬋🬭%s   ▌       %s- pwroff         - clktest%s\n",
          TERM_COLOR(45), TERM_COLOR(255), TERM_COLOR(45), TERM_COLOR(33),
          TERM_CLR_STYLE);
-  printf("%s   ▐ %s🬞🬅   %s🬵▇🬱%s   🬈🬏%s ▌       %s- zephyr         - home%s\n", TERM_COLOR(45),
-         TERM_COLOR(255), TERM_COLOR(37), TERM_COLOR(255), TERM_COLOR(45),
-         TERM_COLOR(93), TERM_CLR_STYLE);
+  printf("%s   ▐ %s🬞🬅   %s🬵▇🬱%s   🬈🬏%s ▌       %s- zephyr         - home%s\n",
+         TERM_COLOR(45), TERM_COLOR(255), TERM_COLOR(37), TERM_COLOR(255),
+         TERM_COLOR(45), TERM_COLOR(93), TERM_CLR_STYLE);
   printf("%s   ▐  %s🬈🬭  %s🬁🬎🬀%s  🬭🬅%s  ▌%s\n", TERM_COLOR(45), TERM_COLOR(255),
          TERM_COLOR(37), TERM_COLOR(255), TERM_COLOR(45), TERM_CLR_STYLE);
   printf("%s    🬈🬏  %s🬂🬋🬭🬭🬭🬋🬂 %s 🬞🬅        %srunning app: %s%s%s\n",
@@ -210,11 +211,11 @@ static int print_birdsong_cmd_list(void) {
   printf("%s      🬂🬋🬭🬭🬭🬭🬭🬭🬭🬋🬂 %s\n\n", TERM_COLOR(45), TERM_CLR_STYLE);
 #endif  //  IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
   printf("  %s©2025 eden ariel, ember ana, and rest of the birdsong team%s\n\n",
-         TERM_COLOR(13), TERM_CLR_STYLE);
+         TERM_COLOR(213), TERM_CLR_STYLE);
   printf("                🥺 %s%scodeberg.org/birdsong%s 🥺\n\n", TERM_ITALICS,
          TERM_COLOR(50), TERM_CLR_STYLE);
   printf("          %s~~~~trans rights %sare %shuman rights!!!~~~~%s\n",
-         TERM_COLOR(13), TERM_COLOR(255), TERM_COLOR(12), TERM_CLR_STYLE);
+         TERM_COLOR(213), TERM_COLOR(255), TERM_COLOR(39), TERM_CLR_STYLE);
   return 0;
 };
 
@@ -222,15 +223,15 @@ static int print_birdsong_cmd_list(void) {
 static int birdsong_hw_shell_init(void) {
 #if !IS_ENABLED(CONFIG_BIRDSONG)
   printf("\n              %s~~~🦚 welcome to birdsong 🦚~~~%s\n",
-         TERM_COLOR(13), TERM_CLR_STYLE);
+         TERM_COLOR(213), TERM_CLR_STYLE);
   printf("       %shardware control shell, run `help` for commands%s\n",
          TERM_COLOR(171), TERM_CLR_STYLE);
   printf("  %s©2025 eden ariel, ember ana, and rest of the birdsong team%s\n",
          TERM_COLOR(85), TERM_CLR_STYLE);
   printf("         %s~~~~trans rights %sare %shuman rights!!!~~~~%s\n",
-         TERM_COLOR(13), TERM_COLOR(255), TERM_COLOR(12), TERM_CLR_STYLE);
+         TERM_COLOR(213), TERM_COLOR(255), TERM_COLOR(39), TERM_CLR_STYLE);
   shell_set_root_cmd("birdsong");
-#endif // !IS_ENABLED(CONFIG_BIRDSONG)
+#endif  // !IS_ENABLED(CONFIG_BIRDSONG)
   return 0;
 };
 
@@ -305,11 +306,11 @@ int poweroff_callback(const struct shell* shell, size_t argc, char** argv) {
 int reboop_callback(const struct shell* shell, size_t argc, char** argv) {
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
   int ret;
-  printf("\nrebooping you! 🥺\n");
+  printf("\n%srebooping you!%s 🥺\n", TERM_COLOR(141), TERM_CLR_STYLE);
   k_msleep(36);
   ret = birdsong_reboop();
   if (ret < 0) {
-    printf("no reboop?, err %d\n", ret);
+    printf("%sno reboop?, err %d%s\n", TERM_COLOR(196), ret, TERM_CLR_STYLE);
   };
   return 0;
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
@@ -321,7 +322,7 @@ int booploader_callback(const struct shell* shell, size_t argc, char** argv) {
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
 #if IS_ENABLED(CONFIG_RETENTION_BOOT_MODE)
   int ret;
-  printf("\nupgrade time??? 🥺🥺🥺\n");
+  printf("%s\nupgrade time??? 🥺🥺🥺%s\n", TERM_COLOR(203), TERM_CLR_STYLE);
   k_msleep(36);
   ret = birdsong_booploader();
   if (ret < 0) {
@@ -332,7 +333,8 @@ int booploader_callback(const struct shell* shell, size_t argc, char** argv) {
   printf("\nretention boot mode isn't enabled\n");
   return 0;
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
-  printf("\nimpossible! birdsong pwrmgmt disabled\n");
+  printf("\n%simpossible! birdsong pwrmgmt disabled%s\n", TERM_COLOR(196),
+         TERM_CLR_STYLE);
   return 0;
 };
 

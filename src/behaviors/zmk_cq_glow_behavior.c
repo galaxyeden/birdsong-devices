@@ -203,18 +203,10 @@ K_TIMER_DEFINE(glow_save_time, cq_glow_save_timer_handler, NULL);
 int cq_glow_set_bri(uint8_t bri) {
   int ret;
   if (bri <= 0x0) {
-    ret = pm_device_action_run(cqglow, PM_DEVICE_ACTION_SUSPEND);
-    if ((ret != -EALREADY) && (ret < 0)) {
-      LOG_ERR("pm suspend failed, err: %d", ret);
-      return 0;
-    };
+    pm_device_runtime_put(cqglow);
     return 0;
   } else {
-    ret = pm_device_action_run(cqglow, PM_DEVICE_ACTION_RESUME);
-    if ((ret != -EALREADY) && (ret < 0)) {
-      LOG_ERR("pm resume failed, err: %d", ret);
-      return 0;
-    };
+    pm_device_runtime_get(cqglow);
     for (int i = 0; i < 4; i++) {
       ret = led_set_brightness(cqglow, i, bri);
       if (ret < 0) {
@@ -234,15 +226,10 @@ int cq_glow_on() {
 };
 
 int cq_glow_off() {
-  int ret;
   glow_st->en = false;
-  ret         = pm_device_action_run(cqglow, PM_DEVICE_ACTION_SUSPEND);
-  if ((ret != -EALREADY) && (ret < 0)) {
-    LOG_ERR("pm suspend failed, err: %d", ret);
-    return ret;
-  };
+  pm_device_runtime_put(cqglow);;
   k_timer_start(&glow_save_time, K_MSEC(18000), K_NO_WAIT);
-  return ret;
+  return 0;
 };
 
 int cq_glow_enable_tog() {

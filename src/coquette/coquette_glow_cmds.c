@@ -52,23 +52,13 @@ static uint8_t firefliesfour[9]  = {0x74, 0x01, 0x18, 0x82, 0xbb,
                                     0x39, 0x18, 0x22, 0x22};
 
 int cq_glow_enable() {
-  int ret;
-  ret = pm_device_action_run(cqglow, PM_DEVICE_ACTION_RESUME);
-  if ((ret != -EALREADY) && (ret < 0)) {
-    printf("pm resume failed, err: %d\n", ret);
-    return ret;
-  }
+  pm_device_runtime_get(cqglow);;
   printf("🧚🧚🧚good morning cuties!!!🧚🧚🧚\n");
   return 0;
 };
 
 int cq_glow_disable() {
-  int ret;
-  ret = pm_device_action_run(cqglow, PM_DEVICE_ACTION_SUSPEND);
-  if ((ret != -EALREADY) && (ret < 0)) {
-    printf("pm suspend failed, err: %d\n", ret);
-    return ret;
-  }
+  pm_device_runtime_put(cqglow);
   printf("no fireflies? 🥺\n");
   return 0;
 };
