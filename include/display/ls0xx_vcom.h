@@ -1,9 +1,11 @@
 /*
  * Copyright (c) 2020 Rohit Gujarathi
+ * Copyright (c) 2025 eden ariel
  * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  */
+// clang-format Language: C
 
 /* Supports LS012B7DD01, LS013B7DH03, LS013B7DH05
  * LS027B7DH01A, LS032B7DD02, LS044Q7DH01
@@ -13,6 +15,12 @@
  * -> high/1 means white, low/0 means black
  * -> Display expects LSB first
  */
+
+#pragma once
+
+#include <stdint.h>
+#include <stdbool.h>
+#include <zephyr/kernel.h>
 
 #define LS0XX_PANEL_WIDTH  DT_INST_PROP(0, width)
 #define LS0XX_PANEL_HEIGHT DT_INST_PROP(0, height)
@@ -46,3 +54,9 @@
 struct ls0xx_data {
 	bool vcom_state;
 };
+
+#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+struct ls0xx_birdsong {
+	uint16_t vcom_int_app;
+};
+#endif // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)

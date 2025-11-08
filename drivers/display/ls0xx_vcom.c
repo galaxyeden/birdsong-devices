@@ -4,13 +4,13 @@
  * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
- * 
+ *
  * This is a modified version of the Sharp ls0xx driver, to add serial VCOM
- * inversion - the goal is to get these changes upstream in Zephyr via 
+ * inversion - the goal is to get these changes upstream in Zephyr via
  * zephyrproject-rtos/zephyr #96396
- * 
- * This version is also compatible with Zephyr 4.1 while upstream work is targeting
- * 4.3.
+ *
+ * This version is also compatible with Zephyr 4.1 while upstream work is
+ * targeting 4.3.
  */
 
 #define DT_DRV_COMPAT sharp_ls0xx_vcom
@@ -46,6 +46,13 @@ struct ls0xx_config {
 #endif
   int serial_vcom_int;
 };
+
+#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+struct ls0xx_birdsong ls0xx_birdsong = {
+    .vcom_int_app = DT_INST_PROP_OR(0, serial_vcom_interval, LS0XX_MAX_VCOM_MSEC),
+};
+struct ls0xx_birdsong* mem_disp_birds = &ls0xx_birdsong;
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
 
 /* This semaphore is used to prevent display refreshes from being
  * interrupted by commands mid-refresh
@@ -119,7 +126,11 @@ static void ls0xx_vcom_toggle(void* a, void* b, void* c) {
     k_sleep(K_TICKS(LS0XX_BUS_RETURN_DELAY_TICKS));
     k_sem_give(&ls0xx_bus_sem);
     spi_release_dt(&config->bus);
+#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+    k_msleep(mem_display_birds->vcom_int_app);
+#else
     k_msleep(config->serial_vcom_int);
+#endif // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
 #endif /* DT_INST_NODE_HAS_PROP(0, extcomin_gpios) */
   }
 }

@@ -37,6 +37,7 @@
 #include <birdbat_widget.h>
 #include <birdsong_hw_pwrmgmt.h>
 #include <charger/bq25186.h>
+#include <display/ls0xx_vcom.h>
 
 LOG_MODULE_REGISTER(skji, CONFIG_APP_LOG_LEVEL);
 
@@ -87,10 +88,10 @@ struct birdsong_pwr_stats  birdsong_pwr_stats = {.last_bas_update = 0,
 struct birdsong_pwr_stats* bird_pwr           = &birdsong_pwr_stats;
 
 void birdsong_eepy_handler(struct k_work* work) {
+  int ret = 0;
 #if CHARGER_IS_BQ25186
   k_sleep(K_MSEC(4));
   i2c_configure(chgi2c, I2C_SPEED_SET(I2C_SPEED_STANDARD));
-  int ret;
   ret = i2c_reg_update_byte(chgi2c, 0x6a, BQ25186_SHIP_RST,
                             BQ25186_SHIP_RST_EN_RST_SHIP_MSK, 0x40);
   if (ret < 0) {
@@ -98,6 +99,12 @@ void birdsong_eepy_handler(struct k_work* work) {
   };
   k_msleep(360);
 #endif
+#if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+  ret = birdsong_display_sleep();
+  if (ret < 0) {
+    LOG_WRN("display failed to go eepy time, err %d", ret);
+  };
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
 #if IS_ENABLED(CONFIG_BT)
   bt_disable();
 #endif  // IS_ENABLED(CONFIG_BT)
@@ -329,7 +336,7 @@ INPUT_CALLBACK_DEFINE(cqbtns, bird_pwr_callback, NULL);
 static int birdsong_pwrmgmt_init(void) {
 #if CHARGER_IS_BQ25186
   k_work_submit(&birdsong_morning_work);
-#endif // CHARGER_IS_BQ25186
+#endif  // CHARGER_IS_BQ25186
 #if DT_HAS_CHOSEN(skji_battery)
   if (!device_is_ready(skji_battery)) {
     LOG_ERR("battery voltage divider is not ready");

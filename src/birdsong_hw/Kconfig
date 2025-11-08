@@ -3,12 +3,6 @@
 
 menu "birdsong extra features"
 
-config BIRDSONG_HW_BAT_WIDGET
-    bool "battery widget for LVGL"
-    select LV_USE_IMAGE
-    depends on LVGL && BIRDSONG_PWR_MANAGED
-    default y
-
 config BIRDSONG_SHELL_CLOCK
     bool "control clock in birdsong hw shell"
     depends on BIRDSONG_HW_SHELL

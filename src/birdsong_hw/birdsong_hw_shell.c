@@ -281,6 +281,29 @@ static int glow_fireflies_callback(const struct shell* shell, size_t argc,
                                    char** argv) {
 #if IS_ENABLED(CONFIG_COQUETTE_GLOW_CMDS)
   int ret;
+  // note menu doesn't work, only for testing
+  printf("%s 𜹶    %s🬦🬂🬢 🬖🬂🬓   %s𜹴   𜹶 %sfireflies ~ glowy rgb for birdsong! %s𜹩%s\n", TERM_COLOR(118), TERM_COLOR(93), TERM_COLOR(118), TERM_COLOR(207), TERM_COLOR(118),
+         TERM_CLR_STYLE);
+  printf("%s       🬀🬉🬦🬀🬁%s\n", TERM_COLOR(93),
+         TERM_CLR_STYLE);
+  printf("%s  🬦🬂🬋🬏  %s🬞🬋🬏%s  🬞🬋🬂🬓        %scontrol menu:%s\n", TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(51),
+         TERM_CLR_STYLE);
+  printf("%s  ▌  🬁🬢 %s▌𜹓▐%s 🬖🬀  ▐%s\n", TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_CLR_STYLE);
+  printf("%s  🬉🬏   🬈%s🬉🬭🬄%s🬅   🬞🬄        %sdance      %s~ light up the night sky!%s\n", TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(207), TERM_COLOR(221),
+         TERM_CLR_STYLE);
+  printf("%s   🬈🬭   %s🬘 🬣%s   🬭🬅 %s𜹙       %snext       %s~ next dance%s\n", TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(118), TERM_COLOR(207), TERM_COLOR(221),
+         TERM_CLR_STYLE);
+  printf("%s 𜹩%s   🬂🬢🬏%s▌ ▐%s🬞🬖🬂           %sback       %s~ previous dance%s\n", TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(207), TERM_COLOR(221),
+         TERM_CLR_STYLE);
+  printf("%s    🬖🬅🬀🬁%s🬣 🬘%s🬀🬁🬈🬢     %s𜹩    %sbri [val]  %s~ set brightness%s\n", TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(118), TERM_COLOR(207), TERM_COLOR(221),
+         TERM_CLR_STYLE);
+  printf("%s𜹶  %s🬔    %s🬁🬹🬀%s    🬧         %sdosado     %s~ swap control to/from app%s\n", TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(207), TERM_COLOR(221),
+         TERM_CLR_STYLE);
+  printf("%s  🬉🬏  🬭🬅 %s🬞%s 🬈🬭  🬞🬄        %sstats      %s~ fireflies status%s\n", TERM_COLOR(165), TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(207), TERM_COLOR(221),
+         TERM_CLR_STYLE);
+  printf("%s   🬁🬂🬂    %s🬇 🬞%s🬂🬂🬀%s𜹠 𜹔%s\n\n", TERM_COLOR(165), TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(118),
+         TERM_CLR_STYLE);
+  printf("%scodeberg.org/birdsong %s~~~ trans rights %sare %shuman rights! ~~~%s\n", TERM_COLOR(49), TERM_COLOR(81), TERM_COLOR(255), TERM_COLOR(213), TERM_CLR_STYLE);
   ret = fireflies_test_sync();
   if (ret < 0) {
     printf("fireflies command failed, err %d", ret);
