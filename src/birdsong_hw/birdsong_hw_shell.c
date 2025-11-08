@@ -31,13 +31,9 @@
 
 #include <birdsong_hw_pwrmgmt.h>
 #include <coquette/coquette_glow_cmds.h>
+#include <display/ls0xx_vcom.h>
 
-#if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED) || IS_ENABLED(CONFIG_BIRDSONG)
 LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
-#else
-LOG_MODULE_REGISTER(skji, CONFIG_APP_LOG_LEVEL);
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED) ||
-        // IS_ENABLED(CONFIG_BIRDSONG)
 
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
 extern struct birdsong_pwr_stats* bird_pwr;
@@ -72,29 +68,45 @@ static int rickroll(const struct shell* shell, size_t argc, char** argv) {
   return 0;
 };
 
-static int hfclk64Callback(const struct shell* shell, size_t argc,
-                           char** argv) {
-#if IS_ENABLED(CONFIG_BIRDSONG_SHELL_CLOCK)
-  nrfx_clock_divider_set(NRF_CLOCK_DOMAIN_HFCLK, NRF_CLOCK_HFCLK_DIV_2);
-  printf("%sslow down and smell the roses, there's no hurry%s\n",
-         TERM_COLOR(197), TERM_CLR_STYLE);
+#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+extern struct ls0xx_birdsong* mem_disp_birds;
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+static int vcom_callback(const struct shell* shell, size_t argc, char** argv) {
+#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+  int vcom                        = strtol(argv[1], NULL, 10);
+  mem_disp_birds->vcom_int_app = vcom > 1000 ? 1000 : vcom <= 0 ? 1 : vcom;
+  printf("%sls0xx vcom inversion every %dms set!%s\n", TERM_COLOR(49),
+         mem_disp_birds->vcom_int_app, TERM_CLR_STYLE);
   return 0;
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_SHELL_CLOCK)
-  printf("%sbirdsong doesn't control time!%s\n", TERM_COLOR(196),
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+  printf("%sbirdsong doesn't control your display!%s\n", TERM_COLOR(196),
          TERM_CLR_STYLE);
-  return 0;
+  return -ENOTSUP;
 };
 
-static int hfclk128Callback(const struct shell* shell, size_t argc,
-                            char** argv) {
+static int clock_speed_callback(const struct shell* shell, size_t argc,
+                                char** argv) {
 #if IS_ENABLED(CONFIG_BIRDSONG_SHELL_CLOCK)
-  nrfx_clock_divider_set(NRF_CLOCK_DOMAIN_HFCLK, NRF_CLOCK_HFCLK_DIV_1);
-  printf("%shere we go... hang on tight!\n%s", TERM_COLOR(165), TERM_CLR_STYLE);
-  return 0;
+  int spd = strtol(argv[1], NULL, 10);
+  if (spd == 128) {
+    nrfx_clock_divider_set(NRF_CLOCK_DOMAIN_HFCLK, NRF_CLOCK_HFCLK_DIV_1);
+    printf("%shere we go... hang on tight... now 128 MHz!\n%s", TERM_COLOR(165),
+           TERM_CLR_STYLE);
+    return 0;
+  } else if (spd == 64) {
+    nrfx_clock_divider_set(NRF_CLOCK_DOMAIN_HFCLK, NRF_CLOCK_HFCLK_DIV_2);
+    printf("%sslow down and smell the roses, there's no hurry at 64 MHz %s\n",
+           TERM_COLOR(197), TERM_CLR_STYLE);
+    return 0;
+  } else {
+    printf("%snRF5340 CPUAPP core can run only at 64 or 128 MHz, sorry!\n%s",
+           TERM_COLOR(196), TERM_CLR_STYLE);
+    return -EINVAL;
+  };
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_SHELL_CLOCK)
   printf("%sbirdsong doesn't control time!\n%s", TERM_COLOR(196),
          TERM_CLR_STYLE);
-  return 0;
+  return -ENOTSUP;
 };
 
 #if DT_NODE_EXISTS(DT_NODELABEL(clktest))
@@ -190,9 +202,9 @@ static int print_birdsong_cmd_list(void) {
          TERM_COLOR(45), TERM_COLOR(196), TERM_CLR_STYLE);
   printf("%s🬁🬢   ▚🬈🬢🬖🬅🬢🬭🬖🬈🬢🬖🬅▞   🬖🬀    %s- status         - fireflies%s\n",
          TERM_COLOR(45), TERM_COLOR(208), TERM_CLR_STYLE);
-  printf("%s  🬂🬢               🬖🬂      %s- booploader     - kitty%s\n",
+  printf("%s  🬂🬢               🬖🬂      %s- booploader     - vcom%s\n",
          TERM_COLOR(45), TERM_COLOR(226), TERM_CLR_STYLE);
-  printf("%s   ▐      %s🬭🬭🬭%s      ▌       %s- reboop         - cheetah%s\n",
+  printf("%s   ▐      %s🬭🬭🬭%s      ▌       %s- reboop         - clkspd%s\n",
          TERM_COLOR(45), TERM_COLOR(255), TERM_COLOR(45), TERM_COLOR(118),
          TERM_CLR_STYLE);
   printf("%s   ▐   %s🬭🬋🬂   🬂🬋🬭%s   ▌       %s- pwroff         - clktest%s\n",
@@ -282,28 +294,63 @@ static int glow_fireflies_callback(const struct shell* shell, size_t argc,
 #if IS_ENABLED(CONFIG_COQUETTE_GLOW_CMDS)
   int ret;
   // note menu doesn't work, only for testing
-  printf("%s 𜹶    %s🬦🬂🬢 🬖🬂🬓   %s𜹴   𜹶 %sfireflies ~ glowy rgb for birdsong! %s𜹩%s\n", TERM_COLOR(118), TERM_COLOR(93), TERM_COLOR(118), TERM_COLOR(207), TERM_COLOR(118),
+  printf(
+      "%s 𜹶    %s🬦🬂🬢 🬖🬂🬓   %s𜹴   𜹶 %sfireflies ~ "
+      "glowy "
+      "rgb "
+      "for "
+      "birdsong! %s𜹩%s\n",
+      TERM_COLOR(118), TERM_COLOR(93), TERM_COLOR(118), TERM_COLOR(207),
+      TERM_COLOR(118), TERM_CLR_STYLE);
+  printf("%s       🬀🬉🬦🬀🬁%s\n", TERM_COLOR(93), TERM_CLR_STYLE);
+  printf("%s  🬦🬂🬋🬏  %s🬞🬋🬏%s  🬞🬋🬂🬓        %scontrol menu:%s\n", TERM_COLOR(165),
+         TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(51), TERM_CLR_STYLE);
+  printf("%s  ▌  🬁🬢 %s▌𜹓▐%s 🬖🬀  ▐%s\n", TERM_COLOR(165),
+         TERM_COLOR(48), TERM_COLOR(165), TERM_CLR_STYLE);
+  printf(
+      "%s  🬉🬏   🬈%s🬉🬭🬄%s🬅   🬞🬄        %sdance      %s~ light up the night "
+      "sky!%s\n",
+      TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(207),
+      TERM_COLOR(221), TERM_CLR_STYLE);
+  printf(
+      "%s   🬈🬭   %s🬘 🬣%s   🬭🬅 %s𜹙       %snext       %s~ "
+      "next "
+      "dance%s\n",
+      TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(118),
+      TERM_COLOR(207), TERM_COLOR(221), TERM_CLR_STYLE);
+  printf(
+      "%s 𜹩%s   🬂🬢🬏%s▌ ▐%s🬞🬖🬂           %sback       "
+      "%s~ "
+      "previous "
+      "dance%s\n",
+      TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165),
+      TERM_COLOR(207), TERM_COLOR(221), TERM_CLR_STYLE);
+  printf(
+      "%s    🬖🬅🬀🬁%s🬣 🬘%s🬀🬁🬈🬢     %s𜹩    %sbri [val] "
+      " "
+      "%s~ "
+      "set "
+      "brightness%s\n",
+      TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(118),
+      TERM_COLOR(207), TERM_COLOR(221), TERM_CLR_STYLE);
+  printf(
+      "%s𜹶  %s🬔    %s🬁🬹🬀%s    🬧         %sdosado     %s~ "
+      "swap "
+      "control "
+      "to/from app%s\n",
+      TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165),
+      TERM_COLOR(207), TERM_COLOR(221), TERM_CLR_STYLE);
+  printf("%s  🬉🬏  🬭🬅 %s🬞%s 🬈🬭  🬞🬄        %sstats      %s~ fireflies status%s\n",
+         TERM_COLOR(165), TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(207),
+         TERM_COLOR(221), TERM_CLR_STYLE);
+  printf("%s   🬁🬂🬂    %s🬇 🬞%s🬂🬂🬀%s𜹠 𜹔%s\n\n",
+         TERM_COLOR(165), TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(118),
          TERM_CLR_STYLE);
-  printf("%s       🬀🬉🬦🬀🬁%s\n", TERM_COLOR(93),
-         TERM_CLR_STYLE);
-  printf("%s  🬦🬂🬋🬏  %s🬞🬋🬏%s  🬞🬋🬂🬓        %scontrol menu:%s\n", TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(51),
-         TERM_CLR_STYLE);
-  printf("%s  ▌  🬁🬢 %s▌𜹓▐%s 🬖🬀  ▐%s\n", TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_CLR_STYLE);
-  printf("%s  🬉🬏   🬈%s🬉🬭🬄%s🬅   🬞🬄        %sdance      %s~ light up the night sky!%s\n", TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(207), TERM_COLOR(221),
-         TERM_CLR_STYLE);
-  printf("%s   🬈🬭   %s🬘 🬣%s   🬭🬅 %s𜹙       %snext       %s~ next dance%s\n", TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(118), TERM_COLOR(207), TERM_COLOR(221),
-         TERM_CLR_STYLE);
-  printf("%s 𜹩%s   🬂🬢🬏%s▌ ▐%s🬞🬖🬂           %sback       %s~ previous dance%s\n", TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(207), TERM_COLOR(221),
-         TERM_CLR_STYLE);
-  printf("%s    🬖🬅🬀🬁%s🬣 🬘%s🬀🬁🬈🬢     %s𜹩    %sbri [val]  %s~ set brightness%s\n", TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(118), TERM_COLOR(207), TERM_COLOR(221),
-         TERM_CLR_STYLE);
-  printf("%s𜹶  %s🬔    %s🬁🬹🬀%s    🬧         %sdosado     %s~ swap control to/from app%s\n", TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165), TERM_COLOR(207), TERM_COLOR(221),
-         TERM_CLR_STYLE);
-  printf("%s  🬉🬏  🬭🬅 %s🬞%s 🬈🬭  🬞🬄        %sstats      %s~ fireflies status%s\n", TERM_COLOR(165), TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(207), TERM_COLOR(221),
-         TERM_CLR_STYLE);
-  printf("%s   🬁🬂🬂    %s🬇 🬞%s🬂🬂🬀%s𜹠 𜹔%s\n\n", TERM_COLOR(165), TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(118),
-         TERM_CLR_STYLE);
-  printf("%scodeberg.org/birdsong %s~~~ trans rights %sare %shuman rights! ~~~%s\n", TERM_COLOR(49), TERM_COLOR(81), TERM_COLOR(255), TERM_COLOR(213), TERM_CLR_STYLE);
+  printf(
+      "%scodeberg.org/birdsong %s~~~ trans rights %sare %shuman rights! "
+      "~~~%s\n",
+      TERM_COLOR(49), TERM_COLOR(81), TERM_COLOR(255), TERM_COLOR(213),
+      TERM_CLR_STYLE);
   ret = fireflies_test_sync();
   if (ret < 0) {
     printf("fireflies command failed, err %d", ret);
@@ -367,8 +414,8 @@ int booploader_callback(const struct shell* shell, size_t argc, char** argv) {
 SHELL_STATIC_SUBCMD_SET_CREATE(
     birdsDev, SHELL_CMD(about, NULL, "about birdsong", rickroll),
     SHELL_CMD(status, NULL, "device status", birdsong_status_callback),
-    SHELL_CMD(kitty, NULL, "base clock speed", hfclk64Callback),
-    SHELL_CMD(cheetah, NULL, "turbo clock speed", hfclk128Callback),
+    SHELL_CMD_ARG(vcom, NULL, "set vcom interval", vcom_callback, 2, 0),
+    SHELL_CMD_ARG(clkspd, NULL, "set hfclk speed", clock_speed_callback, 2, 0),
     SHELL_CMD_ARG(clktest, NULL, "toggle pin at tick interval, 0 to stop",
                   clktest_callback, 2, 0),
     SHELL_CMD_ARG(glow, NULL, "glow at brightness setting", glow_callback, 2,

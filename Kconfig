@@ -147,6 +147,11 @@ config BIRDSONG_SHELL_COLOR
     depends on BIRDSONG_SHELL || BIRDSONG_HW_SHELL
     default y
 
+config BIRDSONG_LS0XX_DYNAMIC_VCOM
+  bool "dynamically adjust ls0xx VCOM inversion rate"
+  depends on DISPLAY_LS0XX_VCOM
+  default y
+
 config BIRDSONG_HW_SHELL_EXTRAS
     bool "extras for birdsong shell"
     imply ADC_SHELL if ADC
@@ -206,5 +211,6 @@ endmenu # "birdsong hardware features"
 rsource "Kconfig.defconfig"
 rsource "drivers/Kconfig"
 rsource "src/coquette/Kconfig"
+rsource "src/birdsong_display/Kconfig"
 rsource "src/birdsong_hw/Kconfig"
 rsource "boards/shields/coquette_wings/Kconfig.shield"

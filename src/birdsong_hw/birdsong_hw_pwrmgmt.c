@@ -39,7 +39,7 @@
 #include <charger/bq25186.h>
 #include <display/ls0xx_vcom.h>
 
-LOG_MODULE_REGISTER(skji, CONFIG_APP_LOG_LEVEL);
+LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
 
 #if DT_HAS_CHOSEN(skji_charger)
 #if DT_NODE_HAS_STATUS_OKAY(DT_CHOSEN(skji_charger))

@@ -9,13 +9,13 @@ config BIRDSONG_DISPLAY
   depends on !MCUBOOT && BIRDSONG_API
   default n
 
-if BIRDSONG_DISPLAY
-
 config BIRDSONG_DISPLAY_BATTERY
   bool "display battery status widget"
   select LV_USE_IMAGE
-  depends on BIRDSONG_PWR_MANAGED
-  default y
+  depends on BIRDSONG_PWR_MANAGED && LVGL
+  default y if BIRDSONG_DISPLAY || ZMK_DISPLAY
+
+if BIRDSONG_DISPLAY
 
 config BIRDSONG_DISPLAY_LAYER
   bool "display active layer"
@@ -30,11 +30,6 @@ config BIRDSONG_DISPLAY_CONNECTIVITY
 config BIRDSONG_DISPLAY_SCREENSAVER
   bool "display screensaver instead of sleeping"
   depends on BIRDSONG_PWR_MANAGED
-  default y
-
-config BIRDSONG_LS0XX_DYNAMIC_VCOM
-  bool "dynamically adjust ls0xx VCOM inversion rate"
-  depends on DISPLAY_LS0XX_VCOM
   default y
 
 config BIRDSONG_DISPLAY_ZMK

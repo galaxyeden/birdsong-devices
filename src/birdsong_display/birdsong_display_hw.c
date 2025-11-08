@@ -11,8 +11,8 @@ LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
 
 #if IS_ENABLED(CONFIG_BIRDSONG)
 #include <birdsong.h>
-#elif IS_ENABLED(CONFIG_BIRDSONG_DISPLAY_ZMK)
-#include <birdsong/birdsong_display_zmk.h>
+#elif IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_API)
+#include <birdsong/birdsong_independent_api.h>
 #else
 #define BIRDSONG_DISPLAY_DEMO_ONLY true
 #endif  // IS_ENABLED(CONFIG_BIRDSONG)
@@ -26,3 +26,11 @@ void birdsong_display_set_vcom_ms(int ms) {
   return 0;
 };
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+
+extern struct k_msgq display_msgq;
+
+int birdsong_display_init() {
+  
+};
+
+SYS_INIT(birdsong_display_init, APPLICATION, CONFIG_APPLICATION_INIT_PRIORITY);

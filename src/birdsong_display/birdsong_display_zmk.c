@@ -7,12 +7,20 @@
 
 #include <birdsong/birdsong_display_zmk.h>
 
-#include <lvgl.h>
-
-#include <zephyr/kernel.h>
-
 struct birdsong_status birdsong_status = {
   .current_layer = 0,
   .output_indicator = 0,
 };
 struct birdsong_status* birds_status = &birdsong_status;
+
+static int birdsong_zmk_listener(const zmk_event_t *zmkevent) {
+
+};
+
+ZMK_LISTENER(birdsong_zmk_listener, birdsong_zmk_update_callback);
+
+ZMK_SUBSCRIPTION(birdsong_zmk_listener, zmk_layer_state_changed);
+ZMK_SUBSCRIPTION(birdsong_zmk_listener, zmk_endpoint_changed);
+#if IS_ENABLED(CONFIG_ZMK_BLE)
+ZMK_SUBSCRIPTION(birdsong_zmk_listener, zmk_ble_active_profile_changed);
+#endif // # IS_ENABLED(CONFIG_ZMK_BLE)
