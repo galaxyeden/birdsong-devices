@@ -206,7 +206,9 @@ int cq_glow_set_bri(uint8_t bri) {
     pm_device_runtime_put(cqglow);
     return 0;
   } else {
-    pm_device_runtime_get(cqglow);
+      if (pm_device_runtime_usage(cqglow) < 1) {
+        pm_device_runtime_get(cqglow);
+      };
     for (int i = 0; i < 4; i++) {
       ret = led_set_brightness(cqglow, i, bri);
       if (ret < 0) {

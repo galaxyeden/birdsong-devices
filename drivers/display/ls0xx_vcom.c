@@ -127,7 +127,7 @@ static void ls0xx_vcom_toggle(void* a, void* b, void* c) {
     k_sem_give(&ls0xx_bus_sem);
     spi_release_dt(&config->bus);
 #if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
-    k_msleep(mem_disp_birds->vcom_int_app);
+    k_msleep(mem_disp_birds->vcom_int_app >= 1000 ? 1000 : mem_disp_birds->vcom_int_app);
 #else
     k_msleep(config->serial_vcom_int);
 #endif // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)

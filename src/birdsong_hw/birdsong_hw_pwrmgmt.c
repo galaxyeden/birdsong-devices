@@ -290,9 +290,9 @@ void birdsong_update_bas_handler(struct k_work* work) {
     bird_pwr->indicator = BATTERY_EMPTY;
   };
 #endif  // DT_HAS_CHOSEN(skji_battery)
-#if IS_ENABLED(CONFIG_BIRDSONG_HW_BAT_WIDGET)
+#if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY_BATTERY)
   birdbat_update_icon_callback();
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_HW_BAT_WIDGET)
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY_BATTERY)
 };
 
 K_WORK_DEFINE(birdsong_update_bas, birdsong_update_bas_handler);

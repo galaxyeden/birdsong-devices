@@ -61,7 +61,6 @@ int birdsong_send_display_update(enum birdsong_display_ctrl_cmd command) {
 int birdsong_set_display_vcom(int ms) {
 #if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
   int vcom = ms > 1000 ? 1000 : ms <= 0 ? 1 : ms;
-  ;
   birds_disp_set->vcom_interval = vcom;
   mem_disp_birds->vcom_int_app  = vcom;
 #if IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_SETTINGS)
