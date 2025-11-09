@@ -79,6 +79,10 @@ static const struct device* keeb =
     DEVICE_DT_GET(DT_CHOSEN(skji_birdsong_keeb_matrix));
 #endif  // DT_HAS_CHOSEN(skji_birdsong_keeb_matrix)
 
+#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+extern struct ls0xx_birdsong* mem_disp_birds;
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+
 struct birdsong_pwr_stats  birdsong_pwr_stats = {.last_bas_update = 0,
                                                  .indicator   = BATTERY_EMPTY,
                                                  .bat_percent = 0,
@@ -117,6 +121,9 @@ void birdsong_eepy_handler(struct k_work* work) {
 #if DT_HAS_CHOSEN(skji_birdsong_keeb_matrix)
   pm_device_runtime_put(keeb);
 #endif  // DT_HAS_CHOSEN(skji_birdsong_keeb_matrix)
+#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+  mem_disp_birds->vcom_int_app = 125;
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
 };
 
 void birdsong_morning_handler(struct k_work* work) {
