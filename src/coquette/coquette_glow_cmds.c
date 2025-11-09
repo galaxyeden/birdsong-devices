@@ -52,7 +52,9 @@ static uint8_t firefliesfour[9]  = {0x74, 0x01, 0x18, 0x82, 0xbb,
                                     0x39, 0x18, 0x22, 0x22};
 
 int cq_glow_enable() {
-  pm_device_runtime_get(cqglow);;
+  if (pm_device_runtime_usage(cqglow) < 1) {
+    pm_device_runtime_get(cqglow);
+  };
   printf("🧚🧚🧚good morning cuties!!!🧚🧚🧚\n");
   return 0;
 };
