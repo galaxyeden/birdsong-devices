@@ -9,4 +9,9 @@ config BIRDSONG_SHELL_CLOCK
     default y if BOARD_COQUETTE
     default n
 
+config BIRDSONG_INDEPENDENT_SETTINGS
+    bool "app-independent settings storage"
+    depends on SETTINGS && BIRDSONG_INDEPENDENT_API
+    default y
+
 endmenu # "birdsong extra features"

@@ -10,6 +10,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <zephyr/sys/util.h>
 
 #define HID_IND_NUM_BIT                  BIT(0)
 #define HID_IND_CAPS_BIT                 BIT(1)
@@ -51,4 +52,12 @@ struct birdsong_display_message {
   uint8_t command;
 };
 
+struct birdsong_display_settings {
+#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+  uint16_t vcom_interval;
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+};
+
 int birdsong_send_display_update(enum birdsong_display_ctrl_cmd command);
+
+int birdsong_set_display_vcom(int ms);

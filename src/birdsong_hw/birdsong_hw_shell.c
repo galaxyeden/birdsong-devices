@@ -31,7 +31,13 @@
 
 #include <birdsong_hw_pwrmgmt.h>
 #include <coquette/coquette_glow_cmds.h>
-#include <display/ls0xx_vcom.h>
+
+#if IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_API)
+#include <birdsong/birdsong_independent_api.h>
+#else
+BUILD_ASSERT(IS_ENABLED(CONFIG_BIRDSONG), "no birdsong api source");
+#include <birdsong.h>
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_API)
 
 LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
 
@@ -68,20 +74,17 @@ static int rickroll(const struct shell* shell, size_t argc, char** argv) {
   return 0;
 };
 
-#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
-extern struct ls0xx_birdsong* mem_disp_birds;
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
 static int vcom_callback(const struct shell* shell, size_t argc, char** argv) {
-#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
-  int vcom                        = strtol(argv[1], NULL, 10);
-  mem_disp_birds->vcom_int_app = vcom > 1000 ? 1000 : vcom <= 0 ? 1 : vcom;
+  int vcom = strtol(argv[1], NULL, 10);
+  int ret  = birdsong_set_display_vcom(vcom);
+  if (ret < 0) {
+    printf("%sbirdsong doesn't control your display!%s\n", TERM_COLOR(196),
+           TERM_CLR_STYLE);
+    return -ENOTSUP;
+  };
   printf("%sls0xx vcom inversion every %dms set!%s\n", TERM_COLOR(49),
-         mem_disp_birds->vcom_int_app, TERM_CLR_STYLE);
+         vcom, TERM_CLR_STYLE);
   return 0;
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
-  printf("%sbirdsong doesn't control your display!%s\n", TERM_COLOR(196),
-         TERM_CLR_STYLE);
-  return -ENOTSUP;
 };
 
 static int clock_speed_callback(const struct shell* shell, size_t argc,
@@ -326,7 +329,8 @@ static int glow_fireflies_callback(const struct shell* shell, size_t argc,
       TERM_COLOR(118), TERM_COLOR(165), TERM_COLOR(48), TERM_COLOR(165),
       TERM_COLOR(207), TERM_COLOR(221), TERM_CLR_STYLE);
   printf(
-      "%s    🬖🬅🬀🬁%s🬣 🬘%s🬀🬁🬈🬢     %s𜹩    %sbri [val] "
+      "%s    🬖🬅🬀🬁%s🬣 🬘%s🬀🬁🬈🬢     %s𜹩    %sbri "
+      "[val] "
       " "
       "%s~ "
       "set "

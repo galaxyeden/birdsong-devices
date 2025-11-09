@@ -6,4 +6,5 @@ target_sources_ifdef(CONFIG_BIRDSONG_HW_SHELL app PRIVATE birdsong_hw_shell.c)
 target_sources_ifdef(CONFIG_BIRDSONG_HW_PWRMGMT app PRIVATE birdsong_hw_pwrmgmt.c)
 target_sources_ifdef(CONFIG_BIRDSONG_HW_PWRMGMT app PRIVATE birdsong_hw_pwrmgmt.c)
 target_sources_ifdef(CONFIG_BIRDSONG_INDEPENDENT_API app PRIVATE birdsong_independent_api.c)
+target_sources_ifdef(CONFIG_BIRDSONG_INDEPENDENT_SETTINGS app PRIVATE birdsong_independent_settings.c)
 
