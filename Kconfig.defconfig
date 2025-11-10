@@ -3,6 +3,12 @@
 
 # SPDX-License-Identifier: EUPL-1.2
 
+
+if INPUT_THREAD_PRIORITY_OVERRIDE
+configdefault INPUT_THREAD_PRIORITY
+	default 4
+endif
+
 if LVGL
 
 configdefault LV_Z_FLUSH_THREAD_PRIORITY
