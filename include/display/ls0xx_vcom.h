@@ -37,6 +37,7 @@
 #define LS0XX_BIT_WRITECMD              0x01
 #define LS0XX_BIT_VCOM                  0x02
 #define LS0XX_BIT_CLEAR                 0x04
+#define LS0XX_VCOM_PRI                  CONFIG_LS0XX_VCOM_THREAD_PRIO
 
 /* These timings are based on:
  * - Allowing a max of one second for VCOM inversion

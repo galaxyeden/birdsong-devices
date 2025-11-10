@@ -296,7 +296,7 @@ static int ls0xx_init(const struct device* dev) {
   k_tid_t vcom_toggle_tid = k_thread_create(
       &vcom_toggle_thread, vcom_toggle_stack,
       K_THREAD_STACK_SIZEOF(vcom_toggle_stack), ls0xx_vcom_toggle, (void*)dev,
-      NULL, NULL, 13, 0, K_NO_WAIT);
+      NULL, NULL, LS0XX_VCOM_PRI, 0, K_NO_WAIT);
   k_thread_name_set(vcom_toggle_tid, "ls0xx_vcom");
 #endif /* USE_VCOM_THREAD */
 
