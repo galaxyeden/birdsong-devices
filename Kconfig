@@ -47,7 +47,7 @@ config BIRDSONG_HW_CORE
     bool "core hardware settings for all devices and images"
     select FLASH
     select FLASH_MAP
-	select FLASH_PAGE_LAYOUT
+    select FLASH_PAGE_LAYOUT
     imply RETAINED_MEM
     imply RETENTION
     imply RETENTION_BOOT_MODE
@@ -102,25 +102,25 @@ config BIRDSONG_HW_APP_SUPPORT
 config BIRDSONG_HW_PWRMGMT
     bool "birdsong hw power management subsys"
     depends on !MCUBOOT && !BIRDSONG_PM && !BIRDSONG_NET
-	select ADC
-	select BT
+    select ADC
+    select BT
     select BT_BAS
     select BT_BAS_BLS
-	select BT_DIS
-	select SENSOR
+    select BT_DIS
+    select SENSOR
     default y
 
 config BIRDSONG_HW_SHELL
-	bool "enable coquette development shell"
+    bool "enable coquette development shell"
     select BINDESC
     select BINDESC_APP_BUILD_VERSION
     select BINDESC_BUILD_DATE_TIME_STRING
     select BINDESC_DEFINE
     select BINDESC_DEFINE_BUILD_TIME
     select BINDESC_DEFINE_VERSION
-	select CBPRINTF_FP_SUPPORT
-	select CONSOLE
-	select SHELL
+    select CBPRINTF_FP_SUPPORT
+    select CONSOLE
+    select SHELL
     select SHELL_CMDS
     select SHELL_CMDS_SELECT
     imply BIRDSONG_SHELL
@@ -136,9 +136,9 @@ config BIRDSONG_HW_SHELL
     imply PM_DEVICE_SHELL if PM_DEVICE
     imply SENSOR_SHELL if SENSOR
     imply SETTINGS_SHELL if SETTINGS
-	imply SHELL_TAB
-	imply SHELL_TAB_AUTOCOMPLETION
-	depends on CBPRINTF_COMPLETE && !MCUBOOT
+    imply SHELL_TAB
+    imply SHELL_TAB_AUTOCOMPLETION
+    depends on CBPRINTF_COMPLETE && !MCUBOOT
     default y
 	help
 	  enable dev shell
@@ -149,20 +149,20 @@ config BIRDSONG_SHELL_COLOR
     default y
 
 config BIRDSONG_LS0XX_DYNAMIC_VCOM
-  bool "dynamically adjust ls0xx VCOM inversion rate"
-  depends on DISPLAY_LS0XX_VCOM
-  default y
+    bool "dynamically adjust ls0xx VCOM inversion rate"
+    depends on DISPLAY_LS0XX_VCOM
+    default y
 
 config BIRDSONG_HW_SHELL_EXTRAS
     bool "extras for birdsong shell"
     imply ADC_SHELL if ADC
-	imply CHARGER_SHELL if CHARGER
+    imply CHARGER_SHELL if CHARGER
     imply CLOCK_CONTROL_NRF_SHELL if CLOCK_CONTROL_NRF
     imply DATE_SHELL
     imply BT_SHELL if BT
     imply BT_GATT_DYNAMIC_DB if BT
     imply HWINFO_SHELL if HWINFO
-	imply LV_Z_SHELL if LVGL
+    imply LV_Z_SHELL if LVGL
     imply PWM_SHELL if PWM
     imply REGULATOR_SHELL if REGULATOR
     imply SPI_SHELL if SPI
