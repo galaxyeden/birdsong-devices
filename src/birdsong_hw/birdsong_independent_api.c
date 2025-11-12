@@ -21,20 +21,18 @@
 
 #include <birdsong/birdsong_independent_api.h>
 #include <birdsong/independent_settings.h>
-#include <display/ls0xx_vcom.h>
+#include <display/ls0xx_birdsong.h>
 
 LOG_MODULE_REGISTER(skji, CONFIG_APP_LOG_LEVEL);
-
-#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
-extern struct ls0xx_birdsong* mem_disp_birds;
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
 
 #if IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_SETTINGS)
 extern struct k_timer bird_sketch_save_time;
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_SETTINGS)
 
 struct birdsong_display_settings birds_display_set = {
+#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
     .vcom_interval = 0,
+#endif // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
 };
 
 struct birdsong_display_settings* birds_disp_set = &birds_display_set;
@@ -60,9 +58,10 @@ int birdsong_send_display_update(enum birdsong_display_ctrl_cmd command) {
 
 int birdsong_set_display_vcom(int ms) {
 #if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
-  int vcom = ms > 1000 ? 1000 : ms <= 0 ? 1 : ms;
+  int vcom = ms > LS0XX_MAX_VCOM_MSEC ? LS0XX_MAX_VCOM_MSEC : ms <= 0 ? 1 : ms;
+  int ret;
+  ret = ls0xx_set_vcom_interval(vcom);
   birds_disp_set->vcom_interval = vcom;
-  mem_disp_birds->vcom_int_app  = vcom;
 #if IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_SETTINGS)
   k_timer_start(&bird_sketch_save_time, K_MSEC(36000), K_NO_WAIT);
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_SETTINGS)

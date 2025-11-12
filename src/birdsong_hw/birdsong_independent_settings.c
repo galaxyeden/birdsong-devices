@@ -13,7 +13,7 @@
 #include <birdsong/birdsong_independent_api.h>
 #include <birdsong/independent_settings.h>
 
-#include <display/ls0xx_vcom.h>
+#include <display/ls0xx_birdsong.h>
 
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>
@@ -28,10 +28,6 @@ LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
 
 extern struct birdsong_display_settings  birds_display_set;
 extern struct birdsong_display_settings* birds_disp_set;
-
-#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
-extern struct ls0xx_birdsong* mem_disp_birds;
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
 
 static int direct_value_loader(const char* name, size_t len,
                                settings_read_cb read_cb, void* cb_arg,
@@ -115,8 +111,10 @@ static int birds_ind_settings_init() {
   int ret;
   ret = bird_sketch_load();
 #if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
-  if (birds_disp_set->vcom_interval > 0) {
-    mem_disp_birds->vcom_int_app = birds_disp_set->vcom_interval;
+  int vcom = birds_disp_set->vcom_interval;
+  if (vcom > 0) {
+    vcom = vcom > LS0XX_MAX_VCOM_MSEC ? LS0XX_MAX_VCOM_MSEC : vcom; 
+    ret = ls0xx_set_vcom_interval(vcom);
   }
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
   return ret;

@@ -2,4 +2,4 @@
 #
 # SPDX-License-Identifier: EUPL-1.2
 
-source "$(ZEPHYR_BIRDSONG_DEVICES_MODULE_DIR)/drivers/display/Kconfig.ls0xxvcom"
+source "$(ZEPHYR_BIRDSONG_DEVICES_MODULE_DIR)/drivers/display/Kconfig.ls0xxbirdsong"

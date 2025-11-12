@@ -150,7 +150,7 @@ config BIRDSONG_SHELL_COLOR
 
 config BIRDSONG_LS0XX_DYNAMIC_VCOM
     bool "dynamically adjust ls0xx VCOM inversion rate"
-    depends on DISPLAY_LS0XX_VCOM
+    depends on DISPLAY_LS0XX_BIRDSONG
     default y
 
 config BIRDSONG_HW_SHELL_EXTRAS

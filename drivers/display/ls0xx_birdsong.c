@@ -13,22 +13,21 @@
  * targeting 4.3.
  */
 
-#define DT_DRV_COMPAT sharp_ls0xx_vcom
+#define DT_DRV_COMPAT sharp_ls0xx_birdsong
 
 #include <zephyr/logging/log.h>
-LOG_MODULE_REGISTER(ls0xx, CONFIG_DISPLAY_LOG_LEVEL);
+LOG_MODULE_REGISTER(skji, CONFIG_DISPLAY_LOG_LEVEL);
 
 #include <errno.h>
 #include <string.h>
 
-#include <zephyr/device.h>
 #include <zephyr/drivers/display.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/spi.h>
 #include <zephyr/init.h>
 #include <zephyr/sys/byteorder.h>
 
-#include "display/ls0xx_vcom.h"
+#include "display/ls0xx_birdsong.h"
 
 #if DT_INST_PROP(0, serial_vcom_inversion) || \
     DT_INST_NODE_HAS_PROP(0, extcomin_gpios)
@@ -47,12 +46,24 @@ struct ls0xx_config {
   int serial_vcom_int;
 };
 
-#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
 struct ls0xx_birdsong ls0xx_birdsong = {
     .vcom_int_app = DT_INST_PROP_OR(0, serial_vcom_interval, LS0XX_MAX_VCOM_MSEC),
 };
 struct ls0xx_birdsong* mem_disp_birds = &ls0xx_birdsong;
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+
+int ls0xx_set_vcom_ext_powered() {
+  return 0;    
+};
+int ls0xx_set_vcom_battery() {
+  return 0;    
+};
+int ls0xx_set_vcom_idle() {
+  return 0;    
+};
+int ls0xx_set_vcom_interval(int vcom) {
+  return 0;    
+};
+
 
 /* This semaphore is used to prevent display refreshes from being
  * interrupted by commands mid-refresh
@@ -319,8 +330,7 @@ static const struct ls0xx_config ls0xx_config = {
     .extcomin_gpio = GPIO_DT_SPEC_INST_GET(0, extcomin_gpios),
 #endif
 #if DT_INST_PROP(0, serial_vcom_inversion)
-    .serial_vcom_int =
-        DT_INST_PROP_OR(0, serial_vcom_interval, LS0XX_MAX_VCOM_MSEC),
+    .serial_vcom_int = CONFIG_LS0XX_VCOM_INTERVAL_EXT_POWERED,
 #endif /* DT_INST_PROP(0, serial_vcom_inversion) */
 };
 static DEVICE_API(display, ls0xx_driver_api) = {

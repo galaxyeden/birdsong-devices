@@ -1,0 +1,41 @@
+# Copyright (c) 2025 eden ariel and ember ana
+# SPDX-License-Identifier: EUPL-1.2
+
+config DISPLAY_LS0XX_BIRDSONG
+	bool "sharp memory display with serial vcom support"
+	default y
+	depends on DT_HAS_SHARP_LS0XX_BIRDSONG_ENABLED && !MCUBOOT
+	help
+	  modified sharp memory display driver to add serial vcom support
+
+if DISPLAY_LS0XX_BIRDSONG
+
+config LS0XX_VCOM_THREAD_PRI
+  int "priority for VCOM inversion thread"
+  range 3 15
+  default 13
+  help
+    set thread priority for VCOM inversion thread
+
+config LS0XX_VCOM_INTERVAL_EXT_POWERED
+  int "VCOM inversion interval in ms to use when powered"
+  range 1 1000
+  default 14
+  help
+    used for when device is plugged in to provide flicker-free screen
+
+config LS0XX_VCOM_INTERVAL_BATTERY
+  int "VCOM inversion interval in ms to use when on battery"
+  range 1 1000
+  default 42
+  help
+    used for when device is on battery, allows mild flicker to save power
+
+config LS0XX_VCOM_INTERVAL_IDLE
+  int "VCOM inversion interval to use for idle/sleep screen"
+  range 1 1000
+  default 125
+  help
+    used to prevent screen damage while minimizing current draw, substantial flicker ok
+
+endif # DISPLAY_LS0XX_BIRDSONG

@@ -1,6 +1,9 @@
 /*
  * Copyright (c) 2020 Rohit Gujarathi
  * Copyright (c) 2025 eden ariel
+ *
+ * ls0xx driver customized for birdsong
+ *
  * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
@@ -20,6 +23,8 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+
+#include <zephyr/device.h>
 #include <zephyr/kernel.h>
 
 #define LS0XX_PANEL_WIDTH  DT_INST_PROP(0, width)
@@ -37,7 +42,7 @@
 #define LS0XX_BIT_WRITECMD              0x01
 #define LS0XX_BIT_VCOM                  0x02
 #define LS0XX_BIT_CLEAR                 0x04
-#define LS0XX_VCOM_PRI                  CONFIG_LS0XX_VCOM_THREAD_PRIO
+#define LS0XX_VCOM_PRI                  CONFIG_LS0XX_VCOM_THREAD_PRI
 
 /* These timings are based on:
  * - Allowing a max of one second for VCOM inversion
@@ -56,8 +61,11 @@ struct ls0xx_data {
 	bool vcom_state;
 };
 
-#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
 struct ls0xx_birdsong {
 	uint16_t vcom_int_app;
 };
-#endif // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
+
+int ls0xx_set_vcom_ext_powered(void);
+int ls0xx_set_vcom_battery(void);
+int ls0xx_set_vcom_idle(void);
+int ls0xx_set_vcom_interval(int vcom);
