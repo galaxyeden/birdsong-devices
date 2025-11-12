@@ -1,0 +1,17 @@
+
+/* Copyright (c) 2025 eden ariel and ember ana
+ *
+ * SPDX-License-Identifier: EUPL-1.2
+ *
+ * hardware commands for coquette
+ */
+
+/ {
+    behaviors {
+        firefly: firefly { // less than eight chars for zmk requirement
+            compatible = "zmk,behavior-birdsong-fireflies-zmk";
+            #binding-cells = <2>;
+            display-name = "birdsong fireflies api zmk integration";
+    };
+  };
+};

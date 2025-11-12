@@ -138,7 +138,7 @@ config BIRDSONG_HW_SHELL
     imply SETTINGS_SHELL if SETTINGS
     imply SHELL_TAB
     imply SHELL_TAB_AUTOCOMPLETION
-    depends on CBPRINTF_COMPLETE && !MCUBOOT
+    depends on CBPRINTF_COMPLETE && !MCUBOOT && !BIRDSONG_NET
     default y
 	help
 	  enable dev shell

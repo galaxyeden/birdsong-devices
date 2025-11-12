@@ -6,6 +6,8 @@ config BIRDSONG_DISPLAY
   select DISPLAY
   select LVGL
   select LV_USE_IMAGE
+  imply LV_FONT_MONTSERRAT_24
+  imply LV_FONT_MONTSERRAT_48
   depends on !MCUBOOT && BIRDSONG_API && !ZMK_DISPLAY
   default n
 

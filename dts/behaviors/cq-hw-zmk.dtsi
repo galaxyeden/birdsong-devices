@@ -1,8 +1,9 @@
-// Copyright (c) 2025 eden ariel and ember ana
-// zmk integration for coquette fireflies
-// SPDX-License-Identifier: EUPL-1.2
-//
-// hardware commands for coquette
+/* Copyright (c) 2025 eden ariel and ember ana
+ *
+ * SPDX-License-Identifier: EUPL-1.2
+ *
+ * hardware commands for coquette
+ */
 
 / {
     behaviors {
