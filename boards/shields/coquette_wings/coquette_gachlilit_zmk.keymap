@@ -20,9 +20,9 @@
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <118>;
-            quick-tap-ms = <204>;
-            require-prior-idle-ms = <204>;
+            tapping-term-ms = <122>;
+            quick-tap-ms = <186>;
+            require-prior-idle-ms = <218>;
             flavor = "tap-preferred";
         };
 
@@ -31,8 +31,8 @@
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <118>;
-            quick-tap-ms = <204>;
+            tapping-term-ms = <122>;
+            quick-tap-ms = <186>;
             require-prior-idle-ms = <248>;
             flavor = "balanced";
         };
@@ -42,7 +42,7 @@
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <118>;
+            tapping-term-ms = <122>;
             flavor = "balanced";
         };
 
@@ -51,7 +51,7 @@
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <118>;
+            tapping-term-ms = <122>;
             flavor = "balanced";
             require-prior-idle-ms = <0>;
             quick-tap-ms = <0>;
@@ -62,7 +62,7 @@
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <118>;
+            tapping-term-ms = <122>;
             quick-tap-ms = <204>;
             require-prior-idle-ms = <318>;
             flavor = "tap-preferred";
@@ -73,8 +73,8 @@
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <118>;
-            require-prior-idle-ms = <186>;
+            tapping-term-ms = <122>;
+            require-prior-idle-ms = <218>;
             flavor = "balanced";
             quick-tap-ms = <186>;
         };
@@ -84,7 +84,7 @@
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <118>;
+            tapping-term-ms = <122>;
         };
     };
 

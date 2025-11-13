@@ -52,15 +52,19 @@ struct ls0xx_birdsong ls0xx_birdsong = {
 struct ls0xx_birdsong* mem_disp_birds = &ls0xx_birdsong;
 
 int ls0xx_set_vcom_ext_powered() {
+  mem_disp_birds->vcom_int_app = CONFIG_LS0XX_VCOM_INTERVAL_EXT_POWERED;
   return 0;    
 };
 int ls0xx_set_vcom_battery() {
+  mem_disp_birds->vcom_int_app = CONFIG_LS0XX_VCOM_INTERVAL_BATTERY;
   return 0;    
 };
 int ls0xx_set_vcom_idle() {
+  mem_disp_birds->vcom_int_app = CONFIG_LS0XX_VCOM_INTERVAL_IDLE;
   return 0;    
 };
 int ls0xx_set_vcom_interval(int vcom) {
+  mem_disp_birds->vcom_int_app = vcom < 1 ? 1 : vcom > 1000 ? 1000 : vcom;
   return 0;    
 };
 
@@ -138,7 +142,7 @@ static void ls0xx_vcom_toggle(void* a, void* b, void* c) {
     k_sem_give(&ls0xx_bus_sem);
     spi_release_dt(&config->bus);
 #if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
-    k_msleep(mem_disp_birds->vcom_int_app >= 1000 ? 1000 : mem_disp_birds->vcom_int_app);
+    k_msleep(mem_disp_birds->vcom_int_app);
 #else
     k_msleep(config->serial_vcom_int);
 #endif // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
