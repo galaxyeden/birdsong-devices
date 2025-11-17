@@ -7,9 +7,9 @@
  * BQ25186 Datasheet: https://www.ti.com/lit/gpn/bq25186
  */
 
-#define DT_DRV_COMPAT ti_bq25186
+#define DT_DRV_COMPAT ti_bq25186_birdsong
 
-#include <charger/bq25186.h>
+#include <charger/bq25186_birdsong.h>
 
 LOG_MODULE_REGISTER(bq25186, CONFIG_CHARGER_LOG_LEVEL);
 

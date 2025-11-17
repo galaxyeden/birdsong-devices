@@ -2,4 +2,4 @@
 # SPDX-License-Identifier: EUPL-1.2
 
 zephyr_library_amend()
-zephyr_library_sources_ifdef(CONFIG_CHARGER_BQ25186 bq25186.c)
+zephyr_library_sources_ifdef(CONFIG_CHARGER_BQ25186_BIRDSONG bq25186_birdsong.c)

@@ -8,7 +8,7 @@ description: |
   The device has a single child node for the charger. For example:
 
   bq25186@6a {
-    compatible = "ti,bq25186";
+    compatible = "ti,bq25186-birdsong";
     reg = <0x6a>;
 
     constant-charge-current-max-microamp = <500000>;

@@ -36,7 +36,7 @@
 
 #include <birdbat_widget.h>
 #include <birdsong_hw_pwrmgmt.h>
-#include <charger/bq25186.h>
+#include <charger/bq25186_birdsong.h>
 #include <display/ls0xx_birdsong.h>
 
 LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
@@ -45,7 +45,7 @@ LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
 #if DT_NODE_HAS_STATUS_OKAY(DT_CHOSEN(skji_charger))
 static const struct device* const chgdev =
     DEVICE_DT_GET(DT_CHOSEN(skji_charger));
-#if DT_NODE_HAS_COMPAT(DT_CHOSEN(skji_charger), ti_bq25186)
+#if DT_NODE_HAS_COMPAT(DT_CHOSEN(skji_charger), ti_bq25186_birdsong)
 static const struct device* chgi2c =
     DEVICE_DT_GET(DT_PARENT(DT_CHOSEN(skji_charger)));
 #define CHARGER_IS_BQ25186 true
@@ -53,7 +53,7 @@ extern struct bq25186_device_status* chg_stat;
 #else
 static const struct device* const chgdev =
     DEVICE_DT_GET(DT_CHOSEN(skji_charger));
-#endif  // DT_NODE_HAS_COMPAT(DT_CHOSEN(skji_charger), ti_bq25186)
+#endif  // DT_NODE_HAS_COMPAT(DT_CHOSEN(skji_charger), ti_bq25186_birdsong)
 #endif  // DT_NODE_HAS_STATUS_OKAY(DT_CHOSEN(skji_charger))
 #else
 static const struct device* const cqbtns = DEVICE_DT_GET(DT_NODELABEL(buttons));
