@@ -9,4 +9,4 @@
 
 #pragma once
 
-#include <charger/bq25186.h>
+#include <charger/bq25186_birdsong.h>

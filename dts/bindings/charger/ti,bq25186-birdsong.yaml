@@ -16,7 +16,7 @@ description: |
 
   Note that not all functionality is enabled
 
-compatible: "ti,bq25186"
+compatible: "ti,bq25186-birdsong"
 
 include: [battery.yaml, i2c-device.yaml]
 

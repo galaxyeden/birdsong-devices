@@ -4,7 +4,7 @@
 config CHARGER_BQ25186_BIRDSONG
 	bool "TI BQ25186 battery charger"
 	default y
-	depends on DT_HAS_TI_BQ25186_ENABLED && CHARGER && I2C
+	depends on DT_HAS_TI_BQ25186_BIRDSONG_ENABLED && CHARGER && I2C
 	help
 	  TI BQ25186 battery charger
 config BQ25186_BIRDSONG_WAKE_ON_INTERRUPT
