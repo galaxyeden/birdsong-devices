@@ -113,7 +113,7 @@ coquette_spi: &spi4 {
 	pinctrl-names = "default", "sleep";
 	cs-gpios = <&gpio0 11 GPIO_ACTIVE_HIGH>;
 	coquette_display: ls0xx@0 {
-		compatible = "sharp,ls0xx-birdsong";
+		compatible = "sharp,ls0xx-birdsong"; //ls0xx-birdsong
 		spi-max-frequency = <8000000>;
 		reg = <0>;
 		width = <144>;

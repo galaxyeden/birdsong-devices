@@ -17,6 +17,12 @@ config BIRDSONG_DISPLAY_BATTERY
   depends on BIRDSONG_PWR_MANAGED && LVGL
   default y
 
+if LS0XX
+config LS0XX_VCOM_THREAD_PRIO
+    int "vcom inversion thread priority"
+    default 13
+endif
+
 if BIRDSONG_DISPLAY
 
 config BIRDSONG_DISPLAY_LAYER

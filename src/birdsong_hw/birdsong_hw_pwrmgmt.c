@@ -39,7 +39,7 @@
 #include <charger/bq25186_birdsong.h>
 #include <display/ls0xx_birdsong.h>
 
-LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
+LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
 #if DT_HAS_CHOSEN(skji_charger)
 #if DT_NODE_HAS_STATUS_OKAY(DT_CHOSEN(skji_charger))
@@ -337,6 +337,9 @@ INPUT_CALLBACK_DEFINE(cqbtns, bird_pwr_callback, NULL);
 #endif  // CHARGER_IS_BQ25186
 
 static int birdsong_pwrmgmt_init(void) {
+#if DT_HAS_CHOSEN(skji_fireflies_argb_pwr)
+  pm_device_runtime_put(argb_pwr);
+#endif  // DT_HAS_CHOSEN(skji_fireflies_argb_pwr)
 #if CHARGER_IS_BQ25186
   k_work_submit(&birdsong_morning_work);
 #endif  // CHARGER_IS_BQ25186

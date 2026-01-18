@@ -23,7 +23,7 @@
 #include <birdsong/independent_settings.h>
 #include <display/ls0xx_birdsong.h>
 
-LOG_MODULE_REGISTER(skji, CONFIG_APP_LOG_LEVEL);
+LOG_MODULE_REGISTER(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
 #if IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_SETTINGS)
 extern struct k_timer bird_sketch_save_time;

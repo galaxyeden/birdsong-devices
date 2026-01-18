@@ -24,7 +24,7 @@
 #include <zephyr/sys/printk.h>
 #include <zephyr/sys/util.h>
 
-LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
+LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
 extern struct birdsong_display_settings  birds_display_set;
 extern struct birdsong_display_settings* birds_disp_set;

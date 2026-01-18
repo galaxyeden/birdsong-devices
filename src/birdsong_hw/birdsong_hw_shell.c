@@ -39,7 +39,7 @@ BUILD_ASSERT(IS_ENABLED(CONFIG_BIRDSONG), "no birdsong api source");
 #include <birdsong.h>
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_API)
 
-LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
+LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
 extern struct birdsong_pwr_stats* bird_pwr;
@@ -166,10 +166,10 @@ int birdsong_status_callback(const struct shell* shell, size_t argc,
          CONFIG_BOARD_TARGET, TERM_CLR_STYLE);
   printf("%sapp:          %s%s%s\n", TERM_COLOR(165), TERM_COLOR(9),
          CONFIG_RUNNING_APP_NAME, TERM_CLR_STYLE);
-  printf("%sversion:      %s%s%s\n", TERM_COLOR(165), TERM_COLOR(105),
-         BINDESC_GET_STR(app_build_version), TERM_CLR_STYLE);
-  printf("%sbuilt at:     %s%s%s\n", TERM_COLOR(165), TERM_COLOR(81),
-         BINDESC_GET_STR(build_date_time_string), TERM_CLR_STYLE);
+  // printf("%sversion:      %s%s%s\n", TERM_COLOR(165), TERM_COLOR(105),
+  //        BINDESC_GET_STR(app_build_version), TERM_CLR_STYLE);
+  // printf("%sbuilt at:     %s%s%s\n", TERM_COLOR(165), TERM_COLOR(81),
+  //        BINDESC_GET_STR(build_date_time_string), TERM_CLR_STYLE);
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
   printf("%sbat voltage:  %s%d%s%s\n", TERM_COLOR(165), TERM_COLOR(225),
          bird_pwr->mv, " mV", TERM_CLR_STYLE);

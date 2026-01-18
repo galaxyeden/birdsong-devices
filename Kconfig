@@ -95,9 +95,8 @@ config BIRDSONG_HW_APP_SUPPORT
     imply UART_INTERRUPT_DRIVEN
     imply UART_LINE_CTRL
     imply USB_DEVICE_STACK_NEXT if !BIRDSONG_HW_ZMK
-    depends on !MCUBOOT
-    default y if BIRDSONG || BIRDSONG_HW_ZMK
-    default n
+    depends on !MCUBOOT && !BIRDSONG_NET
+    default y
 
 config BIRDSONG_HW_PWRMGMT
     bool "birdsong hw power management subsys"
@@ -138,7 +137,7 @@ config BIRDSONG_HW_SHELL
     imply SETTINGS_SHELL if SETTINGS
     imply SHELL_TAB
     imply SHELL_TAB_AUTOCOMPLETION
-    depends on CBPRINTF_COMPLETE && !MCUBOOT && !BIRDSONG_NET
+    depends on CBPRINTF_COMPLETE && !MCUBOOT && !BIRDSONG_NET 
     default y
 	help
 	  enable dev shell
@@ -181,7 +180,9 @@ config BIRDSONG_APP_HW
     select BIRDSONG_HW_APP_SUPPORT
 
 config BIRDSONG_INDEPENDENT_API
-    def_bool !BIRDSONG && !BIRDSONG_NET && !MCUBOOT
+    bool "API independent of birdsong"
+    depends on !BIRDSONG && !BIRDSONG_NET && !MCUBOOT
+    default y
 
 config BIRDSONG_API
     def_bool BIRDSONG || BIRDSONG_INDEPENDENT_API
@@ -189,6 +190,7 @@ config BIRDSONG_API
 config BIRDSONG_HW_ZMK
     bool "zmk support for birdsong hardware"
     select BIRDSONG_HW_APP_SUPPORT
+    select BIRDSONG_INDEPENDENT_API
     select DISPLAY if ZMK_DISPLAY
     select LED_STRIP if ZMK_RGB_UNDERGLOW
     select LVGL if ZMK_DISPLAY

@@ -8,7 +8,7 @@
 #include <birdsong_hw_pwrmgmt.h>
 #include <birdbat_widget.h>
 
-LOG_MODULE_DECLARE(skji, CONFIG_APP_LOG_LEVEL);
+LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
 extern struct birdsong_pwr_stats* bird_pwr;
 
