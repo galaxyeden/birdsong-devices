@@ -65,4 +65,4 @@ right_encoder: &right_encoder {
 };
 &coquette_display {
   status = "okay";
-};'
+};
