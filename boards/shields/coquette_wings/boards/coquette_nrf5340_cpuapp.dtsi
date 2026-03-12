@@ -37,10 +37,10 @@
     outputs-fade-en = <0xF>;
     led-fade-time = <0x2>;
     startup-brightness = <0x00>;
-    led0-dot-current = <0xA4>;
-    led1-dot-current = <0xA4>;
-    led2-dot-current = <0xA4>;
-    led3-dot-current = <0xA4>;
+    led0-dot-current = <0x86>;
+    led1-dot-current = <0x86>;
+    led2-dot-current = <0x86>;
+    led3-dot-current = <0x86>;
   };
   status = "okay";
 };
