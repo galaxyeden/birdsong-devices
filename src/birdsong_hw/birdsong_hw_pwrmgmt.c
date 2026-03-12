@@ -34,10 +34,13 @@
 #include <zephyr/usb/class/usbd_hid.h>
 #include <zephyr/usb/usbd.h>
 
-#include <birdbat_widget.h>
 #include <birdsong_hw_pwrmgmt.h>
 #include <charger/bq25186_birdsong.h>
+
+#if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
 #include <display/ls0xx_birdsong.h>
+#include <birdbat_widget.h>
+#endif // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
 
 LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 

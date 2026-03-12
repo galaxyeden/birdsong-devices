@@ -4,6 +4,10 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/ext_power.h>
 #include <dt-bindings/zmk/rgb.h>
+#include <behaviors/cq-glow-zmk.dtsi>
+#include <dt-bindings/cq_glow_zmk_cmds.h>
+#include <behaviors/cq-hw-zmk.dtsi>
+#include <dt-bindings/cq_hw_zmk_cmds.h>
 
 / {
   macros {
