@@ -64,5 +64,5 @@ right_encoder: &right_encoder {
   status = "disabled";
 };
 &coquette_display {
-  status = "disabled"";
+  status = "disabled";
 };
