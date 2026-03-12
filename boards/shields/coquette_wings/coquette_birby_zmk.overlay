@@ -16,11 +16,6 @@
     zmk,physical-layout = &physical_layout0;
     zmk,underglow = &led_strip;
   };
-  sensors: sensors {
-    compatible = "zmk,keymap-sensors";
-    sensors = <&left_encoder &right_encoder>;
-    triggers-per-rotation = <24>;
-  };
   physical_layout0: physical_layout_0 {
     compatible = "zmk,physical-layout";
     display-name = "coquette_wings";
