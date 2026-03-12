@@ -61,8 +61,8 @@ right_encoder: &right_encoder {
   status = "okay";
 };
 &coquette_spi {
-  status = "okay";
+  status = "disabled";
 };
 &coquette_display {
-  status = "okay";
+  status = "disabled"";
 };
