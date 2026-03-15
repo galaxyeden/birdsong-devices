@@ -20,7 +20,7 @@
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <122>;
+            tapping-term-ms = <136>;
             quick-tap-ms = <186>;
             require-prior-idle-ms = <248>;
             flavor = "tap-preferred";
@@ -31,7 +31,7 @@
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <122>;
+            tapping-term-ms = <136>;
             quick-tap-ms = <186>;
             require-prior-idle-ms = <248>;
             flavor = "balanced";
@@ -42,7 +42,7 @@
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <122>;
+            tapping-term-ms = <136>;
             flavor = "balanced";
         };
 
@@ -51,7 +51,7 @@
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <122>;
+            tapping-term-ms = <136>;
             flavor = "balanced";
             require-prior-idle-ms = <0>;
             quick-tap-ms = <0>;
@@ -62,7 +62,7 @@
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <122>;
+            tapping-term-ms = <136>;
             quick-tap-ms = <204>;
             require-prior-idle-ms = <318>;
             flavor = "tap-preferred";
@@ -73,7 +73,7 @@
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
-            tapping-term-ms = <122>;
+            tapping-term-ms = <136>;
             require-prior-idle-ms = <248>;
             flavor = "balanced";
             quick-tap-ms = <186>;
@@ -243,19 +243,6 @@
                 <&inc_dec_kp RIGHT LEFT>;
         };
 
-        // sugar {
-        //     status = "reserved";
-        //     sensor-bindings =
-        //         <&inc_dec_kp C_BRIGHTNESS_INC C_BRIGHTNESS_DEC>,
-        //         <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
-        // };
-
-        // spice {
-        //     status = "reserved";
-        //     sensor-bindings =
-        //         <&inc_dec_kp C_BRIGHTNESS_INC C_BRIGHTNESS_DEC>,
-        //         <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
-        // };
     };
 
     conditional_layers {
