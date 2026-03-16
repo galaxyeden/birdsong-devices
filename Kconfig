@@ -65,6 +65,7 @@ config BIRDSONG_HW_APP_SUPPORT
     select FPU_SHARING if CPU_HAS_FPU
     select GPIO
     select INPUT
+    select INPUT_THREAD_PRIORITY_OVERRIDE
     select MULTITHREADING
     select PM_DEVICE
     select SETTINGS
