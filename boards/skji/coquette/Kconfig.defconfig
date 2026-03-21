@@ -5,6 +5,9 @@
 
 if BOARD_COQUETTE
 
+configdefault BT_CTLR_PHY_2M
+    default n
+
 if BOARD_COQUETTE_NRF5340_CPUAPP
 
 configdefault BT_DIS_MANUF_NAME_STR
