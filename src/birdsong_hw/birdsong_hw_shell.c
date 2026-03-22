@@ -1,6 +1,6 @@
 /*
  * birdsong hardware dev shell menu
- * Copyright (c) 2025 eden ariel and ember ana
+ * Copyright (c) 2026 eden ariel and ember ana
  * exception - Rick Astley lyrics included as artistic quotation
  * SPDX-License-Identifier: EUPL-1.2
  */
@@ -228,7 +228,7 @@ static int print_birdsong_cmd_list(void) {
 #else
   printf("%s      🬂🬋🬭🬭🬭🬭🬭🬭🬭🬋🬂 %s\n\n", TERM_COLOR(45), TERM_CLR_STYLE);
 #endif  //  IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
-  printf("  %s©2025 eden ariel, ember ana, and rest of the birdsong team%s\n\n",
+  printf("  %s©2026 eden ariel, ember ana, and rest of the birdsong team%s\n\n",
          TERM_COLOR(213), TERM_CLR_STYLE);
   printf("                🥺 %s%scodeberg.org/birdsong%s 🥺\n\n", TERM_ITALICS,
          TERM_COLOR(50), TERM_CLR_STYLE);

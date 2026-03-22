@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2020 Rohit Gujarathi
- * Copyright (c) 2025 eden ariel
+ * Copyright (c) 2026 eden ariel
  * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
@@ -53,19 +53,19 @@ struct ls0xx_birdsong* mem_disp_birds = &ls0xx_birdsong;
 
 int ls0xx_set_vcom_ext_powered() {
   mem_disp_birds->vcom_int_app = CONFIG_LS0XX_VCOM_INTERVAL_EXT_POWERED;
-  return 0;    
+  return 0;
 };
 int ls0xx_set_vcom_battery() {
   mem_disp_birds->vcom_int_app = CONFIG_LS0XX_VCOM_INTERVAL_BATTERY;
-  return 0;    
+  return 0;
 };
 int ls0xx_set_vcom_idle() {
   mem_disp_birds->vcom_int_app = CONFIG_LS0XX_VCOM_INTERVAL_IDLE;
-  return 0;    
+  return 0;
 };
 int ls0xx_set_vcom_interval(int vcom) {
   mem_disp_birds->vcom_int_app = vcom < 1 ? 1 : vcom > 1000 ? 1000 : vcom;
-  return 0;    
+  return 0;
 };
 
 

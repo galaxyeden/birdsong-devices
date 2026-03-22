@@ -1,12 +1,13 @@
 # skji coquette configuration defaults
 #
-# Copyright (c) 2025 eden ariel and ember ana
+# Copyright (c) 2026 eden ariel and ember ana
 # SPDX-License-Identifier: EUPL-1.2
 
 if BOARD_COQUETTE
 
-configdefault BT_CTLR_PHY_2M
-    default n
+choice BT_CTLR_TX_PWR
+    default BT_CTLR_TX_PWR_PLUS_3
+endchoice
 
 if BOARD_COQUETTE_NRF5340_CPUAPP
 

@@ -54,7 +54,7 @@
  * in testing.
  */
 #define LS0XX_MAX_VCOM_MSEC             1000
-#define LS0XX_MAX_BUS_WAIT_MSEC         100
+#define LS0XX_MAX_BUS_WAIT_MSEC         125
 #define LS0XX_BUS_RETURN_DELAY_TICKS    4
 
 struct ls0xx_data {
