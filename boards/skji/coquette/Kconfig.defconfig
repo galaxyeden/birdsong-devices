@@ -5,9 +5,8 @@
 
 if BOARD_COQUETTE
 
-choice BT_CTLR_TX_PWR
-    default BT_CTLR_TX_PWR_PLUS_3
-endchoice
+configdefault BT_CTLR_PHY_2M
+	default n
 
 if BOARD_COQUETTE_NRF5340_CPUAPP
 
