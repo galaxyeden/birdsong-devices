@@ -13,7 +13,7 @@
 #include <dt-bindings/cq_hw_zmk_cmds.h>
 
 / {
-    
+
     behaviors {
         tm_shortidle: tm_shortidle {
             compatible = "zmk,behavior-hold-tap";
@@ -130,13 +130,13 @@
 
     keymap {
         compatible = "zmk,keymap";
-
+// 0
         coquette_softmap {
             bindings = <
-&out OUT_TOG  &tm_longidle LSHFT V  &kp Q                     &kp W                 &kp E  &kp R                     &kp T                                                     &kp H                         &kp U                  &kp I      &kp O                       &kp P                         &tl 6 B                        &tog 1
-&cqcmd BOOP    &tl_shortidle 5 ESC   &kp A                     &kp S                 &kp D  &kp F                     &kp G               &kp C_PLAY_PAUSE      &kp C_MUTE      &kp N                         &kp J                  &kp K      &kp L                       &kp SEMI                      &tl_shortidle 5 K_APPLICATION  &tog 2
+&out OUT_TOG  &tm_longidle LSHFT V  &kp Q                     &kp W                 &kp E  &kp R                     &kp T                                                     &kp H                         &kp U                  &kp I      &kp O                       &kp P                         &tl 8 B                             &tog 2
+&cqcmd BOOP   &tl_shortidle 7 ESC   &kp A                     &kp S                 &kp D  &kp F                     &kp G               &kp C_PLAY_PAUSE      &kp C_MUTE      &kp N                         &kp J                  &kp K      &kp L                       &kp SEMI                      &tl_shortidle 7 RA(RIGHT_BRACKET)   &tog 3
                                     &tm_shortidle LALT GRAVE  &tm_shortidle LCMD Z  &kp X  &kp C                     &kp LS(RG(F23))     &kp LC(LS(LG(F18)))   &kp ENTER       &kp RG(SPACE)                 &kp M                  &kp COMMA  &tm_shortidle RCTRL PERIOD  &tm_shortidle RGUI BACKSLASH
-                                                                                           &tm_shortidle LCTRL APOS  &tl_noidle 3 MINUS  &kp SPACE             &kp BACKSPACE   &tm_holdpref RSHFT SLASH      &tm_noidle RALT PIPE
+                                                                                           &tm_shortidle LCTRL APOS  &tl_noidle 5 MINUS  &kp SPACE             &kp BACKSPACE   &tm_holdpref RSHFT SLASH      &tm_noidle RALT PIPE
                                                                                            &kp C_BRIGHTNESS_DEC      &kp C_PLAY_PAUSE    &kp C_BRIGHTNESS_INC  &kp C_VOL_DN    &kp C_PLAY_PAUSE              &kp C_VOL_UP
             >;
 
@@ -144,21 +144,21 @@
                 <&inc_dec_kp C_BRIGHTNESS_INC C_BRIGHTNESS_DEC>,
                 <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
-
+// 1
         firefly_hardware {
             bindings = <
-&trans  &tm_longidle LSHFT X  &kp J   &kp L                 &kp C  &kp M   &kp K                          &kp P                      &kp F                    &kp U      &kp O                      &kp Y   &tl 6 Q  &trans
-&trans  &trans                &kp N   &kp R                 &kp S  &kp T   &kp W   &trans  &trans         &kp B                      &kp H                    &kp E      &kp A                      &kp I   &trans   &trans
-                              &trans  &tm_shortidle LGUI Z  &kp V  &kp G   &trans  &trans  &trans         &trans                     &kp D                    &kp SLASH  &tm_shortidle RCTRL COMMA  &trans
-                                                                   &trans  &trans  &trans  &kp BACKSPACE  &tm_holdpref RSHFT PERIOD  &tm_noidle RALT PIPE
-                                                                   &trans  &trans  &trans  &trans         &trans                     &trans 
+&trans  &tm_longidle LSHFT X  &kp Y   &kp U                 &kp C  &kp M   &kp N                                      &kp R                      &kp E                    &kp I      &kp SEMI                   &kp O   &tl 8 Q                         &trans
+&trans  &trans                &kp J   &kp S                 &kp D  &kp F   &kp W               &trans  &trans         &kp B                      &kp H                    &kp K      &kp A                      &kp L   &tl_shortidle 7 K_APPLICATION   &trans
+                              &trans  &tm_shortidle LGUI Z  &kp V  &kp T   &trans              &trans  &trans         &trans                     &kp G                    &kp SLASH  &tm_shortidle RCTRL COMMA  &trans
+                                                                   &trans  &tl_noidle 5 MINUS  &trans  &kp BACKSPACE  &tm_holdpref RSHFT PERIOD  &tm_noidle RALT PIPE
+                                                                   &trans  &trans              &trans  &trans         &trans                     &trans
             >;
 
             sensor-bindings =
                 <&inc_dec_kp C_BRIGHTNESS_INC C_BRIGHTNESS_DEC>,
                 <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
-
+// 2
         firefly_de {
             bindings = <
 &trans  &trans  &trans                   &trans  &trans  &trans  &trans                  &trans  &trans  &trans     &trans  &trans                   &trans                 &trans
@@ -172,7 +172,35 @@
                 <&inc_dec_kp C_BRIGHTNESS_INC C_BRIGHTNESS_DEC>,
                 <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
+ // 3
+        firefly_hw_de {
+          bindings = <
+          &trans  &trans  &trans                   &trans  &trans  &trans  &trans                  &trans  &trans  &trans     &trans  &trans                   &trans                 &trans
+          &trans  &trans  &trans                   &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans     &trans  &trans                   &tl_shortidle 5 RA(P)  &trans
+                          &tm_longidle RA(D)       &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp RA(O)  &trans  &tm_longidle RGUI RA(Q)
+                                                                   &trans  &trans  &trans  &trans  &trans  &trans
+                                                                   &trans  &trans  &trans  &trans  &trans  &trans
+          >;
 
+          sensor-bindings =
+          <&inc_dec_kp C_BRIGHTNESS_INC C_BRIGHTNESS_DEC>,
+          <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
+        };
+  // 4
+        firefly_hw_he {
+            bindings = <
+&trans  &tm_longidle LSHFT X  &kp Y   &kp U                 &kp C  &kp M   &kp N                                      &kp R                      &kp E                    &kp I      &kp SEMI                   &kp O   &tl 6 Q  &trans
+&trans  &trans                &kp J   &kp S                 &kp D  &kp F   &kp W               &trans  &trans         &kp B                      &kp H                    &kp K      &kp A                      &kp L   &trans   &trans
+                              &trans  &tm_shortidle LGUI Q  &kp V  &kp T   &trans              &trans  &trans         &trans                     &kp G                    &kp SLASH  &tm_shortidle RCTRL COMMA  &trans
+                                                                   &trans  &tl_noidle 3 MINUS  &trans  &kp BACKSPACE  &tm_holdpref RSHFT PERIOD  &tm_noidle RALT PIPE
+                                                                   &trans  &trans              &trans  &trans         &trans                     &trans
+            >;
+
+            sensor-bindings =
+                <&inc_dec_kp C_BRIGHTNESS_INC C_BRIGHTNESS_DEC>,
+                <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
+        };
+ // 5
         nav {
             bindings = <
 &trans  &kp TAB               &kp N1                 &kp N2                &kp N3          &kp N4            &kp N5                                                        &kp N6                 &kp N7                    &kp N8           &kp N9                  &kp N0                &kp EQUAL                   &trans
@@ -186,11 +214,11 @@
                 <&inc_dec_kp C_NEXT C_PREV>,
                 <&inc_dec_kp C_NEXT C_PREV>;
         };
-
+// 6
         nav_hw {
             bindings = <
 &trans  &trans  &trans     &trans  &trans         &trans  &trans                  &trans  &trans  &trans            &trans  &trans    &trans                         &trans
-&trans  &trans  &kp COLON  &trans  &trans         &trans  &trans  &trans  &trans  &trans  &trans  &trans            &trans  &kp SEMI  &tm_noidle RSHFT LS(QUESTION)  &trans
+&trans  &trans  &kp LS(P)  &trans  &trans         &trans  &trans  &trans  &trans  &trans  &trans  &trans            &trans  &kp P     &tm_noidle RSHFT LS(QUESTION)  &trans
                 &trans     &trans  &kp LESS_THAN  &trans  &trans  &trans  &trans  &trans  &trans  &kp GREATER_THAN  &trans  &trans
                                                   &trans  &trans  &trans  &trans  &trans  &trans
                                                   &trans  &trans  &trans  &trans  &trans  &trans
@@ -200,7 +228,7 @@
                 <&inc_dec_kp C_NEXT C_PREV>,
                 <&inc_dec_kp C_NEXT C_PREV>;
         };
-
+// 7
         functions {
             bindings = <
 &trans  &kp RG(TAB)  &kp F1           &kp F2                &kp F3                  &kp F4                  &kp F5                           &kp F6           &kp F7                &kp F8                &kp F9                 &kp F10          &kp F11  &trans
@@ -214,11 +242,11 @@
                 <&inc_dec_kp C_BRIGHTNESS_INC C_BRIGHTNESS_DEC>,
                 <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
-
+// 8
         keeb_ctrl {
             bindings = <
 &trans  &cqcmd RST   &bt BT_SEL 0      &bt BT_SEL 1        &bt BT_SEL 2  &bt BT_SEL 3       &bt BT_SEL 4                                                          &ext_power EP_ON   &rgb_ug RGB_EFF   &rgb_ug RGB_SAI       &rgb_ug RGB_SPI     &lights_on            &trans  &trans
-&trans  &cqcmd BOOP  &out OUT_BLE      &out OUT_USB        &tog 2        &tog 1             &tog 7                              &trans           &trans           &ext_power EP_OFF  &rgb_ug RGB_EFR   &rgb_ug RGB_SAD       &rgb_ug RGB_SPD     &lights_off           &trans  &trans
+&trans  &cqcmd BOOP  &out OUT_BLE      &out OUT_USB        &tog 2        &tog 1             &tog 9                              &trans           &trans           &ext_power EP_OFF  &rgb_ug RGB_EFR   &rgb_ug RGB_SAD       &rgb_ug RGB_SPD     &lights_off           &trans  &trans
                      &kp C_RED_BUTTON  &kp C_GREEN_BUTTON  &kp C_YELLOW  &kp C_BLUE_BUTTON  &trans                              &bt BT_CLR       &bt BT_CLR_ALL   &cqcmd SHIP        &glow TOG         &glow BRI_REL (-4)    &glow BRI_REL (4)   &rgb_ug RGB_TOG
                                                                          &trans             &trans                              &trans           &trans           &trans             &trans
                                                                          &rgb_ug RGB_HUD    &rgb_ug RGB_COLOR_HSB(336,100,42)   &rgb_ug RGB_HUI  &rgb_ug RGB_BRD  &rgb_ug RGB_TOG    &rgb_ug RGB_BRI
@@ -228,7 +256,7 @@
                 <&inc_dec_kp C_BRIGHTNESS_INC C_BRIGHTNESS_DEC>,
                 <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
-
+// 9
         numpad {
             bindings = <
 &trans  &kp TAB                &msc SCRL_UP           &mkp LCLK             &mmv MOVE_UP    &mkp RCLK        &kp NON_US_HASH                                      &kp KP_NUMLOCK         &kp KP_N7        &kp KP_NUMBER_8  &kp KP_NUMBER_9               &kp KP_NUMBER_0       &tl_shortidle 6 BACKSLASH  &trans
@@ -249,8 +277,12 @@
         compatible = "zmk,conditional-layers";
 
         hw_nav {
-            if-layers = <1 3>;
-            then-layer = <4>;
+            if-layers = <1 5>;
+            then-layer = <6>;
+        };
+        hw_de {
+            if-layers = <1 2>;
+            then-layer = <3>;
         };
     };
 };
