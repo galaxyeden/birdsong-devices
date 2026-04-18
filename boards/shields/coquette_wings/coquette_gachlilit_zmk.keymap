@@ -145,7 +145,7 @@
                 <&inc_dec_kp C_VOLUME_UP C_VOL_DN>;
         };
 // 1
-        firefly_hardware {
+        firefly_hw {
             bindings = <
 &trans  &tm_longidle LSHFT X  &kp Y   &kp U                 &kp C  &kp M   &kp N                                      &kp R                      &kp E                    &kp I      &kp SEMI                   &kp O   &tl 8 Q                         &trans
 &trans  &trans                &kp J   &kp S                 &kp D  &kp F   &kp W               &trans  &trans         &kp B                      &kp H                    &kp K      &kp A                      &kp L   &tl_shortidle 7 K_APPLICATION   &trans
@@ -246,7 +246,7 @@
         keeb_ctrl {
             bindings = <
 &trans  &cqcmd RST   &bt BT_SEL 0      &bt BT_SEL 1        &bt BT_SEL 2  &bt BT_SEL 3       &bt BT_SEL 4                                                          &ext_power EP_ON   &rgb_ug RGB_EFF   &rgb_ug RGB_SAI       &rgb_ug RGB_SPI     &lights_on            &trans  &trans
-&trans  &cqcmd BOOP  &out OUT_BLE      &out OUT_USB        &tog 2        &tog 1             &tog 9                              &trans           &trans           &ext_power EP_OFF  &rgb_ug RGB_EFR   &rgb_ug RGB_SAD       &rgb_ug RGB_SPD     &lights_off           &trans  &trans
+&trans  &cqcmd BOOP  &out OUT_BLE      &tog 4              &tog 2        &tog 1             &tog 9                              &trans           &trans           &ext_power EP_OFF  &rgb_ug RGB_EFR   &rgb_ug RGB_SAD       &rgb_ug RGB_SPD     &lights_off           &trans  &trans
                      &kp C_RED_BUTTON  &kp C_GREEN_BUTTON  &kp C_YELLOW  &kp C_BLUE_BUTTON  &trans                              &bt BT_CLR       &bt BT_CLR_ALL   &cqcmd SHIP        &glow TOG         &glow BRI_REL (-4)    &glow BRI_REL (4)   &rgb_ug RGB_TOG
                                                                          &trans             &trans                              &trans           &trans           &trans             &trans
                                                                          &rgb_ug RGB_HUD    &rgb_ug RGB_COLOR_HSB(336,100,42)   &rgb_ug RGB_HUI  &rgb_ug RGB_BRD  &rgb_ug RGB_TOG    &rgb_ug RGB_BRI
