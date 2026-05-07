@@ -351,7 +351,7 @@ static int birdsong_pwrmgmt_init(void) {
     LOG_ERR("battery voltage divider is not ready");
   };
 #endif  // DT_HAS_CHOSEN(skji_battery)
-  k_timer_start(&birdbat_checkin, K_MSEC(360), K_SECONDS(18));
+  k_timer_start(&birdbat_checkin, K_MSEC(1100), K_SECONDS(240));
   return 0;
 };
 
