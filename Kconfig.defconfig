@@ -6,7 +6,7 @@
 
 if INPUT_THREAD_PRIORITY_OVERRIDE
 configdefault INPUT_THREAD_PRIORITY
-	default 4
+	default 1
 endif
 
 if LVGL
