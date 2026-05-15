@@ -46,8 +46,8 @@
     col-drive-inactive;
     settle-time-us = <36>;
     no-ghostkey-check;
-    debounce-down-ms = <2>;
-    debounce-up-ms = <8>;
+    debounce-down-ms = <1>;
+    debounce-up-ms = <4>;
     wakeup-source;
     poll-period-ms = <1>;
     stable-poll-period-ms=<4>;
