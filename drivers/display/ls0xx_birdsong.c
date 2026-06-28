@@ -139,8 +139,8 @@ static void ls0xx_vcom_toggle(void* a, void* b, void* c) {
     }
     /* Sleep before giving semaphore based on errors in testing */
     k_sleep(K_TICKS(LS0XX_BUS_RETURN_DELAY_TICKS));
-    k_sem_give(&ls0xx_bus_sem);
     spi_release_dt(&config->bus);
+    k_sem_give(&ls0xx_bus_sem);
 #if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
     k_msleep(mem_disp_birds->vcom_int_app);
 #else
@@ -165,8 +165,8 @@ static int ls0xx_clear(const struct device* dev) {
     err = -EBUSY;
   }
   k_sleep(K_TICKS(LS0XX_BUS_RETURN_DELAY_TICKS));
-  k_sem_give(&ls0xx_bus_sem);
   spi_release_dt(&config->bus);
+  k_sem_give(&ls0xx_bus_sem);
   return err;
 }
 
@@ -217,8 +217,8 @@ static int ls0xx_update_display(const struct device* dev, uint16_t start_line,
     err = -EBUSY;
   }
   k_sleep(K_TICKS(LS0XX_BUS_RETURN_DELAY_TICKS));
-  k_sem_give(&ls0xx_bus_sem);
   spi_release_dt(&config->bus);
+  k_sem_give(&ls0xx_bus_sem);
   return err;
 }
 
