@@ -1,0 +1,39 @@
+# skji faygele controller board for birdsong
+# (c) 2026 eden ariel
+# eden@rainbowtree.house
+# SPDX-License-Identifier: EUPL-1.2
+
+if BOARD_FAYGELE
+
+configdefault CLOCK_CONTROL
+    default y
+configdefault ARM_MPU
+    default y
+configdefault HW_STACK_PROTECTION
+    default y
+configdefault BT_DIS_MANUF_NAME_STR
+    default "skji"
+configdefault BT_DIS_MODEL_NUMBER_STR
+    default "coquette"
+configdefault BOOT_BANNER
+    default y if !MCUBOOT
+configdefault BOOT_BANNER_STRING
+    default "faygele by eden ariel and ember ana, Zephyr" if !MCUBOOT
+configdefault SHELL_PROMPT_UART
+    default "faygele > " if !MCUBOOT && SHELL
+configdefault USB_DEVICE_MANUFACTURER
+    default "skji"
+configdefault USB_DEVICE_VID
+    default 0x25F1
+configdefault USB_DEVICE_PID
+    default 0x137
+configdefault BT_DIS_PNP_VID
+    default 0x25F1
+configdefault BT_DIS_PNP_PID
+    default 0x137
+configdefault UART_INTERRUPT_DRIVEN
+    default y
+configdefault USB_MAX_POWER
+    default 250
+
+endif #BOARD_FAYGELE

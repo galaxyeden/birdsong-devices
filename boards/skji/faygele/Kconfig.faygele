@@ -1,0 +1,12 @@
+# skji faygele controller board for birdsong
+# (c) 2026 eden ariel
+# eden@rainbowtree.house
+# SPDX-License-Identifier: EUPL-1.2
+
+config BOARD_FAYGELE
+    select SOC_STM32WBA65XX
+    select BOARD_LATE_INIT_HOOK
+
+if BOARD_FAYGELE
+
+endif #BOARD_FAYGELE
