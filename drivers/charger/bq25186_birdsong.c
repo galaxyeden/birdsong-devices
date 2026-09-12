@@ -72,7 +72,7 @@ K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_work, bq25186_interrupt_work_handler);
 void bq25186_interrupt_handler(const struct device*  dev,
                                struct gpio_callback* cb, uint32_t pins) {
   chg_stat->last_int_time = k_uptime_get();
-  k_work_schedule(&bq25186_interrupt_work, K_MSEC(2000));
+  k_work_schedule(&bq25186_interrupt_work, K_MSEC(2040));
 }
 
 /*

@@ -213,6 +213,7 @@ config BIRDSONG_HW_ZMK
     imply ZMK_HID_INDICATORS
     imply ZMK_PM_SOFT_OFF
     imply ZMK_SLEEP
+    depends on !MCUBOOT
     default n
 
 config BIRDSONG_SHELL_INIT_PRI
