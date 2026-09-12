@@ -5,16 +5,10 @@
 
 if BOARD_FAYGELE
 
-configdefault CLOCK_CONTROL
-    default y
-configdefault ARM_MPU
-    default y
-configdefault HW_STACK_PROTECTION
-    default y
 configdefault BT_DIS_MANUF_NAME_STR
     default "skji"
 configdefault BT_DIS_MODEL_NUMBER_STR
-    default "coquette"
+    default "faygele"
 configdefault BOOT_BANNER
     default y if !MCUBOOT
 configdefault BOOT_BANNER_STRING
@@ -37,3 +31,7 @@ configdefault USB_MAX_POWER
     default 250
 
 endif #BOARD_FAYGELE
+
+if BOARD_FAYGELE_NS
+
+endif #BOARD_FAYGELE_NS

@@ -4,9 +4,22 @@
 # SPDX-License-Identifier: EUPL-1.2
 
 config BOARD_FAYGELE
+    select CLOCK_CONTROL
     select SOC_STM32WBA65XX
     select BOARD_LATE_INIT_HOOK
+    select HW_STACK_PROTECTION
+    select ARM_MPU
+
+config BOARD_FAYGELE_NS
+    select TRUSTED_EXECUTION_NONSECURE
+    select RUNTIME_NMI
+    select HW_STACK_PROTECTION
+    select ARM_MPU
 
 if BOARD_FAYGELE
 
 endif #BOARD_FAYGELE
+
+if BOARD_FAYGELE_NS
+
+endif #BOARD_FAYGELE_NS

@@ -1,0 +1,201 @@
+/*
+ * Copyright (c) 2025 STMicroelectronics
+ * Copyright (c) 2026 eden ariel
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+#include <st/wba/stm32wba65Xi.dtsi>
+#include <st/wba/stm32wba65rivx-pinctrl.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+    model = "birdsong faygele controller board";
+    compatible = "skji,faygele";
+
+    chosen {
+        zephyr,bt-c2h-uart = &usart1;
+        zephyr,console = &usart1;
+        zephyr,shell-uart = &usart1;
+        zephyr,sram = &sram0;
+        zephyr,flash = &flash0;
+        zephyr,system-timer = &lptim1;
+    };
+
+    gpio_keys {
+        compatible = "gpio-keys";
+
+        boot_test_pad: test_0 {
+            label = "boot test pad";
+            gpios = <&gpioh 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+            zephyr,code = <INPUT_KEY_0>;
+        };
+    };
+
+    aliases {
+        sw0 = &boot_test_pad;
+        mcuboot-button0 = &boot_test_pad;
+        die-temp0 = &die_temp;
+    };
+
+    birdsong_fpc: birdsong_fpc {
+        compatible = "skji,birdsong_fpc";
+        #gpio-cells = <2>;
+        gpio-map-mask = <0xffffffff 0xffffffc0>;
+        gpio-map-pass-thru = <0 0x3f>;
+        gpio-map
+        = <3 0 &gpiob 8 0>   /* enc0a */
+        , <5 0 &gpiob 4 0>  /* enc0b */
+        , <7 0 &gpiob 9 0>  /* enc1a */
+        , <9 0 &gpiob 10 0>  /* enc1b */
+        , <10 0 &gpiob 2 0>  /* scl */
+        , <11 0 &gpiod 14 0>  /* col_b */
+        , <12 0 &gpiob 1 0>  /* sda */
+        , <13 0 &gpioa 3 0>  /* row_4 */
+        , <14 0 &gpioa 20>  /* row_0 */
+        , <15 0 &gpioa 4 0>  /* row_5 */
+        , <16 0 &gpioa 15 0>  /* row_1 */
+        , <17 0 &gpioa 5 0>  /* col_h */
+        , <18 0 &gpioa 12 0>  /* row_2 */
+        , <19 0 &gpiod 8 0>  /* col_d */
+        , <20 0 &gpioa 11 0>  /* row_3 */
+        , <21 0 &gpiob 0 0>  /* col_e */
+        , <22 0 &gpiob 15 0>  /* col_g */
+        , <23 0 &gpioa 6 0>  /* col_f */
+        , <24 0 &gpio3 13 0>  /* col_a */
+        , <25 0 &gpioa 8 0>  /* row_6 */
+        , <26 0 &gpioc 5 0>  /* col_c */
+        , <27 0 &gpioa 9 0>  /* row_7 */
+        , <28 0 &gpioe 2 0>  /* sai_sck */
+        , <29 0 &gpiob 13 0>  /* spi2_sck */
+        , <30 0 &gpiob 12 0>  /* sai_sd */
+        , <31 0 &gpiob 14 0>  /* spi2_miso */
+        , <32 0 &gpioe 3 0>  /* pe3 */
+        , <33 0 &gpioa 10 0>  /* spi2_nss */
+        , <34 0 &gpioe 2 0>  /* sai_mclk */
+        , <35 0 &gpioc 3 0>  /* spi2_mosi */
+        , <36 0 &gpioe 1 0>  /* pe1 */
+        , <37 0 &gpioc 4 0>  /* sai_fs */
+        , <38 0 &gpioe 0 0>  /* pe0 */
+        , <39 0 &gpiob 11 0>  /* spi2_rdy */
+        ;
+    };
+};
+
+&clk_lse {
+    status = "okay";
+};
+
+&clk_hse {
+    status = "okay";
+
+    /*
+     * Disable HSE trim applied by Clock Control.
+     * Board-specific init will apply trim from OTP.
+     */
+    /delete-property/ hse-trimming;
+};
+
+&clk_hsi {
+    status = "okay";
+};
+
+&rcc {
+    clocks = <&clk_hse>;
+    clock-frequency = <DT_FREQ_M(32)>; /* Lowest value to manage radio events */
+    ahb-prescaler = <1>;
+    ahb5-prescaler = <1>;
+    apb1-prescaler = <1>;
+    apb2-prescaler = <2>;
+    apb7-prescaler = <1>;
+};
+
+&pwr {
+    power-supply = "smps";
+};
+
+&iwdg {
+    status = "okay";
+};
+
+&rtc {
+    status = "okay";
+    clocks = <&rcc STM32_CLOCK(APB7, 21)>,
+    <&rcc STM32_SRC_LSE RTC_SEL(1)>;
+    prescaler = <32768>;
+};
+
+&spi2 {
+    pinctrl-0 = <&spi2_nss_pa10 &spi2_sck_pb13
+    &spi2_miso_pb14 &spi2_mosi_pc3>;
+    pinctrl-names = "default";
+    status = "okay";
+};
+
+&i2c1 {
+    pinctrl-0 = <&i2c1_scl_pb2 &i2c1_sda_pb1>;
+    pinctrl-names = "default";
+    scl-gpios = <&gpiob 2 GPIO_ACTIVE_HIGH>;
+    sda-gpios = <&gpiob 1 GPIO_ACTIVE_HIGH>;
+    status = "okay";
+    /*
+     * on-board pull-ups are 10k to possibly save power (needs testing as higher speed
+     * also reduces time pulled down), which supports I2C_BITRATE_STANDARD, plan to
+     * test I2C_BITRATE_FAST if possible, or add external pull-ups to use faster I2C on
+     * control surface board
+     *
+     * note that the built-in pull-ups _might_ add sufficient pull to support fast mode,
+     * this would also need tested
+     */
+    clock-frequency = <I2C_BITRATE_STANDARD>;
+};
+
+&adc4 {
+    pinctrl-0 = <&adc4_in8_pa1>;
+    pinctrl-names = "default";
+    st,adc-clock-source = "ASYNC";
+    st,adc-prescaler = <4>;
+    status = "okay";
+    vref-mv = <1800>;
+};
+
+&die_temp {
+    status = "okay";
+};
+
+&lptim1 {
+    clocks = <&rcc STM32_CLOCK(APB7, 11)>,
+    <&rcc STM32_SRC_LSE LPTIM1_SEL(3)>;
+    status = "okay";
+};
+
+&radio {
+    /* Use HASH IRQn as Radio SW IRQ (HASH peripheral must not be enabled!) */
+    interrupts = <66 0>, <61 14>;
+    interrupt-names = "radio", "radio-sw-low";
+
+    bt_hci_wba: bluetooth {
+        status = "okay";
+    };
+
+    ieee802154: ieee802154 {
+        status = "okay";
+    };
+};
+
+&aes {
+    status = "okay";
+};
+
+zephyr_udc0: &usbotg_hs {
+    status = "okay";
+};
+
+&otghs_phy {
+    /* Select 32 MHz HSE as OTG HS PHY clock source */
+    clocks = <&rcc STM32_CLOCK(AHB2, 15)>,
+    <&rcc STM32_SRC_HSE OTGHS_SEL(0)>;
+    clock-reference = "SYSCFG_OTG_HS_PHY_CLK_32MHz";
+    status = "okay";
+};
