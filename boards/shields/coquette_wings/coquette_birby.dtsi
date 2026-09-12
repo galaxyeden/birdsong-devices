@@ -46,7 +46,7 @@
     settle-time-us = <36>;
     no-ghostkey-check;
     debounce-down-ms = <1>;
-    debounce-up-ms = <7>;
+    debounce-up-ms = <4>;
     wakeup-source;
     poll-period-us = <1000>;
     stable-poll-period-us=<4000>;
