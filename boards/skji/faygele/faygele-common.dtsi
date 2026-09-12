@@ -15,7 +15,6 @@
     compatible = "skji,faygele";
 
     chosen {
-        zephyr,bt-c2h-uart = &usart1;
         zephyr,console = &usart1;
         zephyr,shell-uart = &usart1;
         zephyr,sram = &sram0;
@@ -91,10 +90,11 @@
     status = "okay";
 
     /*
-     * Disable HSE trim applied by Clock Control.
-     * Board-specific init will apply trim from OTP.
+     * If trimmed in OTP, add this property to disable HSE trim applied by Zephyr
+     *
+     * /delete-property/ hse-trimming;
      */
-    /delete-property/ hse-trimming;
+
 };
 
 &clk_hsi {
@@ -180,7 +180,7 @@
     };
 
     ieee802154: ieee802154 {
-        status = "okay";
+        status = "disabled";
     };
 };
 

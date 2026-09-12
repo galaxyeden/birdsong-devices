@@ -10,8 +10,8 @@
 / {
 	chosen {
 		skji,battery = &vbatt;
-    skji,birdsong-powerpath = &bq25186; 
-    skji,charger = &bq25186;
+		skji,birdsong-powerpath = &bq25186;
+		skji,charger = &bq25186;
 	};
 	vbatt: vbatt {
 		status = "okay";

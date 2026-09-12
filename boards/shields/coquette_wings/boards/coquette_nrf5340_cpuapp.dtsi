@@ -15,13 +15,13 @@
     zephyr-api = "strip";
     fireflies-start-address = <0x00>;
   };
-  stemma_wings: stemma_wings{
+  stemma_wings: stemma_wings {
     compatible = "stemma-qt-connector";
     #gpio-cells = <2>;
     gpio-map-mask = <0xffffffff 0xffffffc0>;
     gpio-map-pass-thru = <0 0x3f>;
-    gpio-map = <0 0 &coquette_ffc 18 0>,
-    <1 0 &coquette_ffc 0>;
+    gpio-map = <0 0 &coquette_ffc 14 0>,
+    <1 0 &coquette_ffc 15 0>;
   };
   aliases {
     ffglow = &lp5814;
