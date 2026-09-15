@@ -12,6 +12,7 @@ config COQUETTE_ZMK
   imply ZMK_DISPLAY_BLANK_ON_IDLE if ZMK_DISPLAY
   imply ZMK_HID_INDICATORS
   imply USB_DEVICE_STACK
+#  select USB_DEVICE_STACK_NEXT
   depends on BIRDSONG_HW_ZMK && !MCUBOOT
   default y
 

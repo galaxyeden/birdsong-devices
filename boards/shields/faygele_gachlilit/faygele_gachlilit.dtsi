@@ -1,8 +1,61 @@
 /*
- * coquette gachlilit v2
- * new version of the coqutte gachlilit keyboard designed for
- * the birdsong faygele controller
  * Copyright (c) 2026 eden ariel and ember ana
+ * faygele גחלילית common devicetree config
  *
  * SPDX-License-Identifier: EUPL-1.2
  */
+
+/ {
+    chosen {
+        skji,birdsong-keeb-matrix = &keeb_matrix;
+    };
+
+    fireflies: fireflies {
+        compatible = "skji,fireflies";
+    };
+    keeb_matrix: keeb-matrix {
+        compatible = "gpio-kbd-matrix";
+        status = "okay";
+        col-gpios
+        = <&coquette_ffc 19 GPIO_ACTIVE_LOW>
+        , <&coquette_ffc 18 GPIO_ACTIVE_LOW>
+        , <&coquette_ffc 17 GPIO_ACTIVE_LOW>
+        , <&coquette_ffc 16 GPIO_ACTIVE_LOW>
+        , <&coquette_ffc 12 GPIO_ACTIVE_LOW>
+        , <&coquette_ffc 13 GPIO_ACTIVE_LOW>
+        ;
+        row-gpios
+        = <&coquette_ffc 20 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&coquette_ffc 21 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&coquette_ffc 22 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&coquette_ffc 23 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&coquette_ffc 8 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&coquette_ffc 7 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&coquette_ffc 6 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&coquette_ffc 5 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&coquette_ffc 9 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        ;
+        col-drive-inactive;
+        settle-time-us = <36>;
+        no-ghostkey-check;
+        debounce-down-ms = <1>;
+        debounce-up-ms = <4>;
+        wakeup-source;
+        poll-period-us = <1000>;
+        stable-poll-period-us=<4000>;
+    };
+
+};
+
+left_encoder: &left_encoder {
+    status = "okay";
+};
+right_encoder: &right_encoder {
+    status = "okay";
+};
+&coquette_spi {
+    status = "okay";
+};
+&coquette_display {
+    status = "okay";
+};

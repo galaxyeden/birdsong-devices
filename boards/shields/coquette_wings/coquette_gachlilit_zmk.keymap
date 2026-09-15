@@ -204,8 +204,8 @@
         nav {
             bindings = <
 &trans  &kp TAB               &kp N1                 &kp N2                &kp N3          &kp N4            &kp N5                                                        &kp N6                 &kp N7                    &kp N8           &kp N9                  &kp N0                &kp EQUAL                   &trans
-&trans  &tm_noidle LSHFT DEL  &kp LS(Y)              &kp AT                &kp LEFT_ARROW  &kp DOWN_ARROW    &kp LEFT_PARENTHESIS  &kp C_RECORD       &kp LA(LC(LS(F18)))  &kp RIGHT_PARENTHESIS  &kp UP_ARROW              &kp RIGHT_ARROW  &kp HASH                &kp Y                 &tm_noidle RSHFT LS(COMMA)  &trans
-                              &tm_noidle LALT CARET  &tm_noidle LGUI AMPS  &kp LS(PERIOD)  &kp LEFT_BRACKET  &kp LEFT_BRACE        &kp LC(RG(SPACE))  &kp LS(ENTER)        &kp RIGHT_BRACE        &kp RIGHT_BRACKET         &kp LS(SLASH)    &tm_noidle RCTRL ASTRK  &tm_noidle RGUI EXCL
+&trans  &tm_noidle LSHFT AMPS &kp LS(Y)              &kp AT                &kp LEFT_ARROW  &kp DOWN_ARROW    &kp LEFT_PARENTHESIS  &kp C_RECORD       &kp LA(LC(LS(F18)))  &kp RIGHT_PARENTHESIS  &kp UP_ARROW              &kp RIGHT_ARROW  &kp HASH                &kp Y                 &tm_noidle RSHFT LS(COMMA)  &trans
+                              &tm_noidle LALT CARET  &tm_noidle LGUI DEL   &kp LS(PERIOD)  &kp LEFT_BRACKET  &kp LEFT_BRACE        &kp LC(RG(SPACE))  &kp LS(ENTER)        &kp RIGHT_BRACE        &kp RIGHT_BRACKET         &kp LS(SLASH)    &tm_noidle RCTRL ASTRK  &tm_noidle RGUI EXCL
                                                                                            &trans            &trans                &trans             &kp ENTER            &trans                 &tm_noidle RALT ESCAPE
                                                                                            &trans            &trans                &trans             &trans               &trans                 &trans
             >;

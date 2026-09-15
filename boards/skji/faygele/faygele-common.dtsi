@@ -88,12 +88,7 @@
 
 &clk_hse {
     status = "okay";
-
-    /*
-     * If trimmed in OTP, add this property to disable HSE trim applied by Zephyr
-     *
-     * /delete-property/ hse-trimming;
-     */
+    hse-trimming = <0x0c>;
 
 };
 
