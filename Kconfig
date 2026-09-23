@@ -1,5 +1,5 @@
 # birdsong hardware support Kconfig
-# Copyright (c) 2025 eden ariel and the birdsong team
+# Copyright (c) 2026 eden ariel and the birdsong team
 
 # SPDX-License-Identifier: EUPL-1.2
 
@@ -24,10 +24,6 @@ choice BT_STACK_SELECTION
     default BT_HCI
 endchoice # BT_STACK_SELECTION
 endif #BT
-
-choice RNG_GENERATOR_CHOICE
-    default XOSHIRO_RANDOM_GENERATOR
-endchoice
 
 menu "birdsong hardware features"
 
@@ -80,9 +76,10 @@ config BIRDSONG_HW_APP_SUPPORT
     imply BT_DIS if BT
     imply BT_PERIPHERAL if BT
     imply BT_SETTINGS if BT
+    imply BT_TRANSMIT_POWER_CONTROL if BT
     imply CDC_ACM_SERIAL_INITIALIZE_AT_BOOT if USB_DEVICE_STACK_NEXT && CONSOLE
     imply CONSOLE
-    imply FIREFLIES
+    imply BIRDSONG_FIREFLIES
     imply HWINFO
     imply I2C
     imply INPUT
