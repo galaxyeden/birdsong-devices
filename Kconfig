@@ -111,11 +111,6 @@ config BIRDSONG_HW_PWRMGMT
     select SENSOR
     default y
 
-config BIRDSONG_BATTERY_REPORTING
-    bool "enable BAS reporting at battery checkin"
-    depends on BIRDSONG_HW_PWRMGMT
-    default y
-
 config BIRDSONG_BATTERY_REPORT_INT
     int "interval to send BAS report and update screen icon"
     default 240

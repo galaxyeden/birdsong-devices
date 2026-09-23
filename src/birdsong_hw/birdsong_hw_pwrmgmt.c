@@ -10,7 +10,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#if CONFIG_BOARD_COQUETTE
 #include <nrfx_clock.h>
+#endif //CONFIG_BOARD_COQUETTE
 
 #include <zephyr/bluetooth/bluetooth.h>
 #include <zephyr/bluetooth/services/bas.h>
@@ -37,10 +39,18 @@
 #include <birdsong_hw_pwrmgmt.h>
 #include <charger/bq25186_birdsong.h>
 
+
+// if display is enabled, add display driver and battery widget
 #if IS_ENABLED(CONFIG_DISPLAY)
 #include <display/ls0xx_birdsong.h>
 #include <birdbat_widget.h>
 #endif // IS_ENABLED(CONFIG_DISPLAY)
+
+// if ZMK is being used as the application firmware, subscribe to ZMK events to determine idle state
+#if IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
+#include <zmk/events/activity_state_changed.h>
+#include <zmk/activity.h>
+#endif // IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
 
 LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -82,13 +92,43 @@ static const struct device* keeb =
     DEVICE_DT_GET(DT_CHOSEN(skji_birdsong_keeb_matrix));
 #endif  // DT_HAS_CHOSEN(skji_birdsong_keeb_matrix)
 
-struct birdsong_pwr_stats  birdsong_pwr_stats = {.last_bas_update = 0,
+struct birdsong_pwr_stats  birdsong_pwr_stats = {.last_battery_update = 0,
                                                  .indicator   = BATTERY_EMPTY,
                                                  .bat_percent = 0,
                                                  .mv          = 0,
                                                  .pg          = false,
-                                                 .eepy        = false};
+                                                 .eepy        = false,
+                                                 .sys_idle    = false};
 struct birdsong_pwr_stats* bird_pwr           = &birdsong_pwr_stats;
+
+/*
+ * ZMK listener
+ */
+#if IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
+static int birdsong_pwrmgmt_zmk_event_listener(const zmk_event_t *zmkevent) {
+
+  const struct zmk_activity_state_changed *event = as_zmk_activity_state_changed(zmkevent);
+  switch (event->state) {
+    case ZMK_ACTIVITY_ACTIVE:
+      bird_pwr->sys_idle=false;
+      break;
+    case ZMK_ACTIVITY_SLEEP:
+    case ZMK_ACTIVITY_IDLE:
+      bird_pwr->sys_idle=true;
+      break;
+    };
+    return 0;
+};
+
+ZMK_LISTENER(birdsong_pwrmgmt_zmk, birdsong_pwrmgmt_zmk_event_listener);
+
+ZMK_SUBSCRIPTION(birdsong_pwrmgmt_zmk, zmk_activity_state_changed);
+#endif //IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
+
+
+/*
+ * handler for software sleep mode
+ */
 
 void birdsong_eepy_handler(struct k_work* work) {
   int ret = 0;
@@ -102,12 +142,15 @@ void birdsong_eepy_handler(struct k_work* work) {
   };
   k_msleep(360);
 #endif
+
+// if display is enabled, shut down the display at this time
 #if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
   ret = birdsong_display_sleep();
   if (ret < 0) {
     LOG_WRN("display failed to go eepy time, err %d", ret);
   };
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+
 #if IS_ENABLED(CONFIG_BT)
   bt_disable();
 #endif  // IS_ENABLED(CONFIG_BT)
@@ -125,6 +168,10 @@ void birdsong_eepy_handler(struct k_work* work) {
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
 };
 
+
+/* handler for software wake, which isn't yet complete but
+ * which can currently clear pending ship mode operations
+ */
 void birdsong_morning_handler(struct k_work* work) {
   // currently you will need a reboot to start but this clears ship en
 #if CHARGER_IS_BQ25186  // remove any pending ship mode ops on charger
@@ -212,10 +259,53 @@ int birdsong_booploader() {
   return -ENOTSUP;
 };
 
-void birdsong_update_bas_handler(struct k_work* work) {
+int birdsong_send_bas_update() {
+
+#if CHARGER_IS_BQ25186
+  uint8_t chg  = (chg_stat->last_int_stat0 & BQ25186_STAT0_CHG_STAT_MASK) >> 5;
+  if (chg == BQ25186_STAT0_CHG_STAT_NOT_CHARGING) {
+    bt_bas_bls_set_battery_charge_state(
+      BT_BAS_BLS_CHARGE_STATE_DISCHARGING_ACTIVE);
+    bt_bas_bls_set_battery_charge_type(BT_BAS_BLS_CHARGE_TYPE_UNKNOWN);
+  } else if (chg == BQ25186_STAT0_CHG_STAT_CONSTANT_CURRENT && bird_pwr->pg) {
+    bt_bas_bls_set_battery_charge_state(BT_BAS_BLS_CHARGE_STATE_CHARGING);
+    bt_bas_bls_set_battery_charge_type(BT_BAS_BLS_CHARGE_TYPE_CONSTANT_CURRENT);
+    bird_pwr->indicator = CONNECTED_CHARGING;
+  } else if (chg == BQ25186_STAT0_CHG_STAT_CONSTANT_VOLTAGE && bird_pwr->pg) {
+    bt_bas_bls_set_battery_charge_state(BT_BAS_BLS_CHARGE_STATE_CHARGING);
+    bt_bas_bls_set_battery_charge_type(BT_BAS_BLS_CHARGE_TYPE_CONSTANT_VOLTAGE);
+    bird_pwr->indicator = CONNECTED_CHARGING;
+  } else if (chg == BQ25186_STAT0_CHG_STAT_DONE && bird_pwr->pg) {
+    bt_bas_bls_set_battery_charge_state(
+      BT_BAS_BLS_CHARGE_STATE_DISCHARGING_INACTIVE);
+    bt_bas_bls_set_battery_charge_type(BT_BAS_BLS_CHARGE_TYPE_UNKNOWN);
+    bird_pwr->indicator = CONNECTED_CHARGED;
+  } else {
+    bt_bas_bls_set_battery_charge_state(
+      BT_BAS_BLS_CHARGE_STATE_DISCHARGING_ACTIVE);
+    bt_bas_bls_set_battery_charge_type(BT_BAS_BLS_CHARGE_TYPE_UNKNOWN);
+  };
+#endif //CHARGER_IS_BQ25186
+
+  if (bird_pwr->pg) {
+    bt_bas_bls_set_wired_external_power_source(
+      BT_BAS_BLS_WIRED_POWER_CONNECTED);
+  } else {
+    bt_bas_bls_set_wired_external_power_source(
+      BT_BAS_BLS_WIRED_POWER_NOT_CONNECTED);
+  };
+  int ret = bt_bas_get_battery_level();
+  if (ret != bird_pwr->bat_percent) {
+    bt_bas_set_battery_level(bird_pwr->bat_percent);
+  };
+
+  return 0;
+};
+
+void birdsong_update_battery_status_handler(struct k_work* work) {
   int ret;
 
-  bird_pwr->last_bas_update = k_uptime_get();
+  bird_pwr->last_battery_update = k_uptime_get();
 #if DT_HAS_CHOSEN(skji_charger)
 #if CHARGER_IS_BQ25186
   ret = i2c_reg_read_byte(chgi2c, BQ25186_I2C_ADDR, BQ25186_STAT0,
@@ -229,38 +319,10 @@ void birdsong_update_bas_handler(struct k_work* work) {
     chg_stat->pg = true;
   };
   bird_pwr->pg = chg_stat->pg;
-  uint8_t chg  = (chg_stat->last_int_stat0 & BQ25186_STAT0_CHG_STAT_MASK) >> 5;
-  if (chg == BQ25186_STAT0_CHG_STAT_NOT_CHARGING) {
-    bt_bas_bls_set_battery_charge_state(
-        BT_BAS_BLS_CHARGE_STATE_DISCHARGING_ACTIVE);
-    bt_bas_bls_set_battery_charge_type(BT_BAS_BLS_CHARGE_TYPE_UNKNOWN);
-  } else if (chg == BQ25186_STAT0_CHG_STAT_CONSTANT_CURRENT && bird_pwr->pg) {
-    bt_bas_bls_set_battery_charge_state(BT_BAS_BLS_CHARGE_STATE_CHARGING);
-    bt_bas_bls_set_battery_charge_type(BT_BAS_BLS_CHARGE_TYPE_CONSTANT_CURRENT);
-    bird_pwr->indicator = CONNECTED_CHARGING;
-  } else if (chg == BQ25186_STAT0_CHG_STAT_CONSTANT_VOLTAGE && bird_pwr->pg) {
-    bt_bas_bls_set_battery_charge_state(BT_BAS_BLS_CHARGE_STATE_CHARGING);
-    bt_bas_bls_set_battery_charge_type(BT_BAS_BLS_CHARGE_TYPE_CONSTANT_VOLTAGE);
-    bird_pwr->indicator = CONNECTED_CHARGING;
-  } else if (chg == BQ25186_STAT0_CHG_STAT_DONE && bird_pwr->pg) {
-    bt_bas_bls_set_battery_charge_state(
-        BT_BAS_BLS_CHARGE_STATE_DISCHARGING_INACTIVE);
-    bt_bas_bls_set_battery_charge_type(BT_BAS_BLS_CHARGE_TYPE_UNKNOWN);
-    bird_pwr->indicator = CONNECTED_CHARGED;
-  } else {
-    bt_bas_bls_set_battery_charge_state(
-        BT_BAS_BLS_CHARGE_STATE_DISCHARGING_ACTIVE);
-    bt_bas_bls_set_battery_charge_type(BT_BAS_BLS_CHARGE_TYPE_UNKNOWN);
-  };
+
 #endif  // CHARGER_IS_BQ25186
 #endif  // DT_HAS_CHOSEN(skji_charger)
-  if (bird_pwr->pg) {
-    bt_bas_bls_set_wired_external_power_source(
-        BT_BAS_BLS_WIRED_POWER_CONNECTED);
-  } else {
-    bt_bas_bls_set_wired_external_power_source(
-        BT_BAS_BLS_WIRED_POWER_NOT_CONNECTED);
-  };
+
 #if DT_HAS_CHOSEN(skji_battery)
   ret = sensor_sample_fetch(skji_battery);
   if (ret < 0) {
@@ -271,12 +333,10 @@ void birdsong_update_bas_handler(struct k_work* work) {
   if (ret < 0) {
     LOG_ERR("failed to get battery voltage %d", ret);
   };
-  ret                   = bt_bas_get_battery_level();
+
   bird_pwr->mv          = sensor_value_to_milli(&bird_pwr->bat_voltage);
   bird_pwr->bat_percent = mv_to_lion_percent(bird_pwr->mv);
-  if (ret != bird_pwr->bat_percent) {
-    bt_bas_set_battery_level(bird_pwr->bat_percent);
-  };
+
   if (bird_pwr->bat_percent > 90 && !bird_pwr->pg) {
     bird_pwr->indicator = BATTERY_4_4;
   } else if (bird_pwr->bat_percent > 69 && !bird_pwr->pg) {
@@ -292,12 +352,15 @@ void birdsong_update_bas_handler(struct k_work* work) {
 #if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY_BATTERY)
   birdbat_update_icon_callback();
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY_BATTERY)
+  if (!bird_pwr->sys_idle) {
+    birdsong_send_bas_update();
+  };
 };
 
-K_WORK_DEFINE(birdsong_update_bas, birdsong_update_bas_handler);
+K_WORK_DEFINE(birdsong_update_battery_status, birdsong_update_battery_status_handler);
 
 void birdbat_checkin_handler(struct k_timer* dummy) {
-  k_work_submit(&birdsong_update_bas);
+  k_work_submit(&birdsong_update_battery_status);
 };
 
 K_TIMER_DEFINE(birdbat_checkin, birdbat_checkin_handler, NULL);
@@ -324,7 +387,7 @@ static void bird_pwr_callback(struct input_event* evt, void* user_data) {
       break;
     case INPUT_KEY_SYSRQ:
       if (evt->value) {
-        k_work_submit(&birdsong_update_bas);
+        k_work_submit(&birdsong_update_battery_status);
       }
       break;
     default:
@@ -351,9 +414,7 @@ static int birdsong_pwrmgmt_init(void) {
     LOG_ERR("battery voltage divider is not ready");
   };
 #endif  // DT_HAS_CHOSEN(skji_battery)
-#if IS_ENABLED(CONFIG_BIRDSONG_BATTERY_REPORTING)
   k_timer_start(&birdbat_checkin, K_MSEC(1100), K_SECONDS(CONFIG_BIRDSONG_BATTERY_REPORT_INT));
-#endif // IS_ENABLED(CONFIG_BIRDSONG_BATTERY_REPORTING)
   return 0;
 };
 

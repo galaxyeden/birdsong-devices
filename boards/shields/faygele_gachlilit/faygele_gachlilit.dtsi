@@ -45,7 +45,7 @@
         stable-poll-period-us=<4000>;
     };
 
-    leds {
+    keeb_leds: keeb-leds {
         compatible = "gpio-leds";
         led0: led_0 {
             gpios = <&birdsong_fishie 24 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
@@ -53,7 +53,7 @@
         };
     };
 
-    buttons: buttons {
+    keeb_buttons: keeb-buttons {
         status = "okay";
         compatible = "gpio-keys";
         button0: button_0 {

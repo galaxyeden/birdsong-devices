@@ -14,6 +14,9 @@
     chosen {
         zephyr,code-partition = &slot0_partition;
         zephyr,boot-mode = &retention0;
+        skji,battery = &vbatt;
+        skji,birdsong-powerpath = &bq25186;
+        skji,charger = &bq25186;
     };
 
     /* Exclude the final 0x20 bytes reserved for the PM_S2RAM marker,

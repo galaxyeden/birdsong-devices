@@ -24,13 +24,14 @@ enum birdsong_pwr_indicator {
 };
 
 struct birdsong_pwr_stats {
-  uint64_t                    last_bas_update;
+  uint64_t                    last_battery_update;
   enum birdsong_pwr_indicator indicator;
   struct sensor_value         bat_voltage;
   uint32_t                    mv;
   uint8_t                     bat_percent;
   bool                        pg;
   bool                        eepy;
+  bool                        sys_idle;
 };
 
 int mv_to_lion_percent(int mv);
@@ -40,4 +41,5 @@ int birdsong_reboop(void);
 int birdsong_booploader(void);
 int birdsong_get_battery_mv(void);
 int birdsong_get_battery_percent(void);
-int birdsong_pwrmgmt_start_bas(void);
+int birdsong_send_bas_update(void);
+int birdsong_pwrmgmt_start_battery_updates(void);
