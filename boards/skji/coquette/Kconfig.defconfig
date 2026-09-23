@@ -6,7 +6,7 @@
 if BOARD_COQUETTE
 
 configdefault BT_CTLR_PHY_2M
-	default n
+	default y
 
 if BOARD_COQUETTE_NRF5340_CPUAPP
 
@@ -26,6 +26,12 @@ configdefault USB_DEVICE_VID
     default 0x25F1
 configdefault USB_DEVICE_PID
     default 0x137
+configdefault CDC_ACM_SERIAL_VID
+    default 0x25F1
+configdefault CDC_ACM_SERIAL_PID
+    default 0x137
+configdefault CDC_ACM_SERIAL_PRODUCT_STRING
+    default "coquette serial console"
 configdefault BT_DIS_PNP_VID
     default 0x25F1
 configdefault BT_DIS_PNP_PID

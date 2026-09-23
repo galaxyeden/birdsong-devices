@@ -17,23 +17,23 @@
         compatible = "gpio-kbd-matrix";
         status = "okay";
         col-gpios
-        = <&coquette_ffc 19 GPIO_ACTIVE_LOW>
-        , <&coquette_ffc 18 GPIO_ACTIVE_LOW>
-        , <&coquette_ffc 17 GPIO_ACTIVE_LOW>
-        , <&coquette_ffc 16 GPIO_ACTIVE_LOW>
-        , <&coquette_ffc 12 GPIO_ACTIVE_LOW>
-        , <&coquette_ffc 13 GPIO_ACTIVE_LOW>
+        = <&birdsong_fishie 28 GPIO_ACTIVE_LOW>
+        , <&birdsong_fishie 21 GPIO_ACTIVE_LOW>
+        , <&birdsong_fishie 23 GPIO_ACTIVE_LOW>
+        , <&birdsong_fishie 26 GPIO_ACTIVE_LOW>
+        , <&birdsong_fishie 22 GPIO_ACTIVE_LOW>
+        , <&birdsong_fishie 30 GPIO_ACTIVE_LOW>
+        , <&birdsong_fishie 17 GPIO_ACTIVE_LOW>
         ;
         row-gpios
-        = <&coquette_ffc 20 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&coquette_ffc 21 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&coquette_ffc 22 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&coquette_ffc 23 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&coquette_ffc 8 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&coquette_ffc 7 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&coquette_ffc 6 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&coquette_ffc 5 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&coquette_ffc 9 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        = <&birdsong_fishie 25 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&birdsong_fishie 27 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&birdsong_fishie 15 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&birdsong_fishie 13 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&birdsong_fishie 14 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&birdsong_fishie 16 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&birdsong_fishie 18 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&birdsong_fishie 20 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
         ;
         col-drive-inactive;
         settle-time-us = <36>;
@@ -45,6 +45,32 @@
         stable-poll-period-us=<4000>;
     };
 
+    leds {
+        compatible = "gpio-leds";
+        led0: led_0 {
+            gpios = <&birdsong_fishie 24 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+            label = "status led";
+        };
+    };
+
+    buttons: buttons {
+        status = "okay";
+        compatible = "gpio-keys";
+        button0: button_0 {
+            gpios = <&birdsong_fishie 19 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+            label = "sleep button";
+            zephyr,code = <INPUT_KEY_SLEEP>;
+        };
+        debounce-interval-ms = <18>;
+    };
+
+    aliases {
+        led0 = &led0;
+        bootloader-led0 = &led0;
+        mcuboot-led0 = &led0;
+        sw0 = &button0;
+        mcuboot-button0 = &button0;
+    };
 };
 
 left_encoder: &left_encoder {
@@ -53,9 +79,6 @@ left_encoder: &left_encoder {
 right_encoder: &right_encoder {
     status = "okay";
 };
-&coquette_spi {
-    status = "okay";
-};
-&coquette_display {
+&spi2 {
     status = "okay";
 };

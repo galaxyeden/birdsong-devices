@@ -80,6 +80,7 @@ config BIRDSONG_HW_APP_SUPPORT
     imply BT_DIS if BT
     imply BT_PERIPHERAL if BT
     imply BT_SETTINGS if BT
+    imply CDC_ACM_SERIAL_INITIALIZE_AT_BOOT if USB_DEVICE_STACK_NEXT && CONSOLE
     imply CONSOLE
     imply FIREFLIES
     imply HWINFO
@@ -204,8 +205,6 @@ config BIRDSONG_HW_ZMK
     select DISPLAY if ZMK_DISPLAY
     select LED_STRIP if ZMK_RGB_UNDERGLOW
     select LVGL if ZMK_DISPLAY
-    imply USB_DEVICE_STACK
-    imply USB_DEVICE_HID
     imply ZMK_USB
     imply ZMK_BLE
     imply ZMK_BLE_PASSKEY_ENTRY

@@ -1,0 +1,107 @@
+# (c) 2026 eden ariel
+# SPDX-License-Identifier: EUPL-1.2
+
+description: Texas Instruments LP5868 RGB matrix driver on SPI bus
+
+include: ["spi-device.yaml", "led-controller.yaml"]
+
+on-bus: spi
+
+properties:
+
+# hardware connection
+    enable-gpios:
+        type: phandle-array
+        description: |
+            GPIO to use to enable/disable the LED driver
+    vsync-gpios:
+        type: phandle-array
+        description: |
+            GPIO to use for VSYNC pulse
+
+#basic properties
+    data-refresh-mode:
+        type: int
+        default: 0x2
+        description: |
+            Set the mode to 8-bit or 16-bit PWM data, with or without VSYNC. 0x0 is on-demand 8-bit,
+            0x1 is VSYNC 8-bit, 0x2 is VSYNC 16-bit
+    global-max-current:
+        type: int
+        default: 0x3
+        description: |
+            Global default max peak current per sink
+    lod-removal:
+        type: boolean
+        description: |
+            Remove detected open LED dots
+    lsd-removal:
+        type: boolean
+        description: |
+            Remove detected short LED dots
+    log-scale-en:
+        type: boolean
+        description: |
+            Enable exponential (log) dimming curve
+    led-dot-currents:
+        type: uint8-array
+        default: [
+            80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+            80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+            80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+            80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+            80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+            80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+            80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+            80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+            ]
+        description: |
+            An bytestring of dot current values for each LED dot, the default of an LED dot is
+            80. Dot current of 00 will also disable the LED dot.
+    phase-shift-en:
+        type: boolean
+        description: |
+            Enable phase shift for each current sink
+    pwm-frequency-low:
+        type: boolean
+        description: |
+            Run PWM at 62.5 KHz instead of 125 KHz
+
+# advanced properties
+    color-current-one:
+        type: int
+        default: 0x40
+        description: |
+            Group one color current, generally red
+    color-current-two:
+        type: int
+        default: 0x40
+        description: |
+            Group two color current, generally green
+    color-current-three:
+        type: int
+        default: 0x40
+        description: |
+            Group three color current, generally blue
+    sw-blk:
+        type: boolean
+        description: |
+            Set sw_blk register to 1
+
+# use child-binding for each led driven – if a binding isn't present for an LED, it will be off
+child-binding:
+    properties:
+        label:
+            required: true
+        index:
+            required: true
+        color-mapping:
+            required: true
+        led-short-detection:
+            type: boolean
+            description: |
+                enable LED short detection for this LED
+        led-open-detection:
+            type: boolean
+            description: |
+                enable LED open detection for this LED

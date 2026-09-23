@@ -38,8 +38,8 @@
         die-temp0 = &die_temp;
     };
 
-    birdsong_fpc: birdsong_fpc {
-        compatible = "skji,birdsong_fpc";
+    birdsong_fishie: birdsong_fishie {
+        compatible = "skji,birdsong_fishie";
         #gpio-cells = <2>;
         gpio-map-mask = <0xffffffff 0xffffffc0>;
         gpio-map-pass-thru = <0 0x3f>;
@@ -84,12 +84,12 @@
 
 &clk_lse {
     status = "okay";
+    driving-capability = <2>;
 };
 
 &clk_hse {
     status = "okay";
     hse-trimming = <0x0c>;
-
 };
 
 &clk_hsi {
@@ -121,11 +121,15 @@
     prescaler = <32768>;
 };
 
+/*
+ * SPI interface used with גחלילית to run the LP5868
+ */
+
 &spi2 {
     pinctrl-0 = <&spi2_nss_pa10 &spi2_sck_pb13
     &spi2_miso_pb14 &spi2_mosi_pc3>;
     pinctrl-names = "default";
-    status = "okay";
+    status = "disabled";
 };
 
 &i2c1 {
