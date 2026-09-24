@@ -1,8 +1,0 @@
-set(BOARD_REVISIONS "zmkright" "zmkleft" "right" "left")
-if(NOT DEFINED BOARD_REVISION)
-  set(BOARD_REVISION "right")
-else()
-  if(NOT BOARD_REVISION IN_LIST BOARD_REVISIONS)
-    message(FATAL_ERROR "${BOARD_REVISION} is not a valid revision for Pipar Point. Accepted revisions: ${BOARD_REVISIONS}")
-  endif()
-endif()
