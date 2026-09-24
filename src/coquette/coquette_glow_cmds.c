@@ -1,8 +1,8 @@
 /*
  * birdsong hardware glow cmds
- * for UV lights on an lp5814
+ * for UV lights on an lp5814 without fireflies
  *
- * Copyright (c) 2025 eden ariel and ember ana
+ * Copyright (c) 2026 eden ariel and ember ana
  * SPDX-License-Identifier: EUPL-1.2
  */
 

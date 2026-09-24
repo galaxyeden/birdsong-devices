@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 eden ariel and ember ana
+ * Copyright (c) 2026 eden ariel and ember ana
  * power management for birdsong hardware using
  * non-birdsong apps
  *

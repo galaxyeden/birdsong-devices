@@ -2,7 +2,7 @@
  * birdsong - musically focused input device firmware
  * settings subsystem
  *
- * Copyright (c) 2025 eden ariel and the birdsong team
+ * Copyright (c) 2026 eden ariel and the birdsong team
  * SPDX-License-Identifier: EUPL-1.2
  */
 
