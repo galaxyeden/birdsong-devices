@@ -8,16 +8,11 @@ config BOARD_FAYGELE
     select SOC_STM32WBA65XX
     select BOARD_LATE_INIT_HOOK
     select HW_STACK_PROTECTION
+    select GPIO
     select ARM_MPU
     imply RETAINED_MEM
     imply RETENTION
     imply RETENTION_BOOT_MODE
-
-config BOARD_FAYGELE_NS
-    select TRUSTED_EXECUTION_NONSECURE
-    select RUNTIME_NMI
-    select HW_STACK_PROTECTION
-    select ARM_MPU
 
 if BOARD_FAYGELE
 
@@ -33,18 +28,14 @@ config FAYGELE_APP_SUPPORT
 	imply BT if !MCUBOOT
 	imply CONSOLE if !MCUBOOT
     imply FAYGELE_HW_PM if !MCUBOOT
-	imply FLASH if !MCUBOOT
+	imply FLASH
 	imply INPUT if !MCUBOOT
 	imply LED if !MCUBOOT
 	imply MPU_ALLOW_FLASH_WRITE
 	imply MULTITHREADING
-	imply POWER_DOMAIN if !MCUBOOT
-	imply PM_DEVICE_POWER_DOMAIN if !MCUBOOT
+	imply REBOOT
 	imply SENSOR if !MCUBOOT
 	imply UART_LINE_CTRL
 
 endif #BOARD_FAYGELE
 
-if BOARD_FAYGELE_NS
-
-endif #BOARD_FAYGELE_NS

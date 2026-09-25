@@ -514,9 +514,8 @@ static int bq25186_init(const struct device* dev) {
 }
 
 #define CHARGER_BQ25186_INIT(inst)                                            \
-  static const struct bq25186_config bq25186_config_##inst = {                \
-      .i2c             = I2C_DT_SPEC_INST_GET(inst),                          \
-      .power_good_gpio = GPIO_DT_SPEC_INST_GET(inst, power_good_gpios),       \
+  static const struct bq25186_config bq25186_config_##inst = {                         \
+      .i2c             = I2C_DT_SPEC_INST_GET(inst),                                   \
       .interrupt_gpio  = GPIO_DT_SPEC_INST_GET(inst, stat_interrupt_gpios),   \
       .initial_current_microamp =                                             \
           DT_INST_PROP(inst, constant_charge_current_max_microamp),           \
@@ -538,3 +537,5 @@ static int bq25186_init(const struct device* dev) {
                         CONFIG_CHARGER_INIT_PRIORITY, &bq25186_api);
 
 DT_INST_FOREACH_STATUS_OKAY(CHARGER_BQ25186_INIT)
+
+//       .power_good_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, power_good_gpios, NULL),

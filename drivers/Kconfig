@@ -3,5 +3,4 @@
 
 rsource "charger/Kconfig"
 rsource "display/Kconfig"
-rsource "mousey/Kconfig"
 rsource "led/Kconfig"

@@ -13,7 +13,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#if CONFIG_BOARD_COQUETTE
 #include <nrfx_clock.h>
+#endif // CONFIG_BOARD_COQUETTE
 
 #include <zephyr/bindesc.h>
 #include <zephyr/device.h>
@@ -144,7 +146,6 @@ int clktest_callback(const struct shell* shell, size_t argc, char** argv) {
 };
 #else
 int clktest_callback(const struct shell* shell, size_t argc, char** argv) {
-  int ticks = strtol(argv[1], NULL, 10);
   printf("\n%sno node labeled clktest, test impossible%s\n", TERM_COLOR(196),
          TERM_CLR_STYLE);
   return 0;

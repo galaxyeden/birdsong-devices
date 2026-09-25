@@ -12,6 +12,9 @@
 
 / {
     chosen {
+        zephyr,bt-c2h-uart = &usart1;
+        zephyr,console = &usart1;
+        zephyr,shell-uart = &usart1;
         zephyr,code-partition = &slot0_partition;
         zephyr,boot-mode = &retention0;
         skji,battery = &vbatt;
@@ -86,35 +89,34 @@
         steps = <96>;
         status = "disabled";
     };
+};
 
+&rng {
+    status = "okay";
 };
 
 &flash0 {
     partitions {
+        compatible = "fixed-partitions";
         #address-cells = <1>;
         #size-cells = <1>;
-        ranges;
 
         boot_partition: partition@0 {
-            compatible = "zephyr,mapped-partition";
             label = "mcuboot";
             reg = <0x00000000 DT_SIZE_K(64)>;
         };
 
         slot0_partition: partition@10000 {
-            compatible = "zephyr,mapped-partition";
             label = "image-0";
             reg = <0x00010000 DT_SIZE_K(960)>;
         };
 
         slot1_partition: partition@100000 {
-            compatible = "zephyr,mapped-partition";
             label = "image-1";
             reg = <0x00100000 DT_SIZE_K(968)>;
         };
 
         storage_partition: partition@1f2000 {
-            compatible = "zephyr,mapped-partition";
             label = "storage";
             reg = <0x001f2000 DT_SIZE_K(56)>;
         };
@@ -177,4 +179,27 @@
             <LED_COLOR_ID_BLUE>;
         };
     };
+};
+
+zephyr_udc0: &usbotg_hs {
+    status = "okay";
+};
+
+
+&usart1 {
+    clocks = <&rcc STM32_CLOCK(APB2, 14)>,
+    <&rcc STM32_SRC_HSI16 USART1_SEL(2)>;
+    pinctrl-0 = <&usart1_tx_pb12 &usart1_rx_pa8>;
+    pinctrl-1 = <&analog_pb12 &analog_pa8>;
+    pinctrl-names = "default", "sleep";
+    current-speed = <115200>;
+    status = "okay";
+};
+
+&otghs_phy {
+    /* Select 32 MHz HSE as OTG HS PHY clock source */
+    clocks = <&rcc STM32_CLOCK(AHB2, 15)>,
+    <&rcc STM32_SRC_HSE OTGHS_SEL(0)>;
+    clock-reference = "SYSCFG_OTG_HS_PHY_CLK_32MHz";
+    status = "okay";
 };
