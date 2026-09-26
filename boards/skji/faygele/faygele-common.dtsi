@@ -9,6 +9,7 @@
 #include <st/wba/stm32wba65Xi.dtsi>
 #include <st/wba/stm32wba65rivx-pinctrl.dtsi>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <dt-bindings/friendly_fishy.h>
 
 / {
     model = "birdsong faygele controller board";
@@ -18,9 +19,6 @@
     #size-cells = <1>;
 
     chosen {
-//        zephyr,bt-c2h-uart = &usart1;
-//        zephyr,console = &usart1;
-//        zephyr,shell-uart = &usart1;
         zephyr,sram = &sram0;
         zephyr,flash = &flash0;
         zephyr,code-partition = &slot0_partition;
@@ -51,48 +49,48 @@
         die-temp0 = &die_temp;
     };
 
-    // birdsong_fishie: birdsong_fishie {
-    //     compatible = "skji,birdsong-fishie";
-    //     #gpio-cells = <2>;
-    //     gpio-map-mask = <0xffffffff 0xffffffc0>;
-    //     gpio-map-pass-thru = <0 0x3f>;
-    //     gpio-map
-    //     = <3 0 &gpiob 8 0>   /* enc0a */
-    //     , <5 0 &gpiob 4 0>  /* enc0b */
-    //     , <7 0 &gpiob 9 0>  /* enc1a */
-    //     , <9 0 &gpiob 10 0>  /* enc1b */
-    //     , <10 0 &gpiob 2 0>  /* scl */
-    //     , <11 0 &gpiod 14 0>  /* col_b */
-    //     , <12 0 &gpiob 1 0>  /* sda */
-    //     , <13 0 &gpioa 3 0>  /* row_4 */
-    //     , <14 0 &gpioa 20>  /* row_0 */
-    //     , <15 0 &gpioa 4 0>  /* row_5 */
-    //     , <16 0 &gpioa 15 0>  /* row_1 */
-    //     , <17 0 &gpioa 5 0>  /* col_a */
-    //     , <18 0 &gpioa 12 0>  /* row_2 */
-    //     , <19 0 &gpiod 8 0>  /* col_d */
-    //     , <20 0 &gpioa 11 0>  /* row_3 */
-    //     , <21 0 &gpiob 0 0>  /* col_e */
-    //     , <22 0 &gpiob 15 0>  /* col_g */
-    //     , <23 0 &gpioa 6 0>  /* col_f */
-    //     , <24 0 &gpioc 13 0>  /* col_ */
-    //     , <25 0 &gpioa 8 0>  /* row_6 */
-    //     , <26 0 &gpioc 5 0>  /* col_c */
-    //     , <27 0 &gpioa 9 0>  /* row_7 */
-    //     , <28 0 &gpioe 2 0>  /* sai_sck */
-    //     , <29 0 &gpiob 13 0>  /* spi2_sck */
-    //     , <30 0 &gpiob 12 0>  /* sai_sd */
-    //     , <31 0 &gpiob 14 0>  /* spi2_miso */
-    //     , <32 0 &gpioe 3 0>  /* pe3 */
-    //     , <33 0 &gpioa 10 0>  /* spi2_nss */
-    //     , <34 0 &gpioe 2 0>  /* sai_mclk */
-    //     , <35 0 &gpioc 3 0>  /* spi2_mosi */
-    //     , <36 0 &gpioe 1 0>  /* pe1 */
-    //     , <37 0 &gpioc 4 0>  /* sai_fs */
-    //     , <38 0 &gpioe 0 0>  /* pe0 */
-    //     , <39 0 &gpiob 11 0>  /* spi2_rdy */
-    //     ;
-    // };
+    friendly_fishy: friendy_fishy {
+        compatible = "skji,friendly-fishy";
+        #gpio-cells = <2>;
+        gpio-map-mask = <0xffffffff 0xffffffc0>;
+        gpio-map-pass-thru = <0 0x3f>;
+        gpio-map
+        = <FRIENDLY_FISHY_3 0 &gpiob 8 0>   /* enc 1a */
+        , <FRIENDLY_FISHY_5 0 &gpiob 4 0>  /* enc 1b */
+        , <FRIENDLY_FISHY_7 0 &gpiob 9 0>  /* enc 0a */
+        , <FRIENDLY_FISHY_9 0 &gpiob 10 0>  /* enc 0b */
+        , <FRIENDLY_FISHY_10 0 &gpiob 2 0>  /* scl */
+        , <FRIENDLY_FISHY_11 0 &gpiod 14 0>  /* gpio0 */
+        , <FRIENDLY_FISHY_12 0 &gpiob 1 0>  /* sda */
+        , <FRIENDLY_FISHY_13 0 &gpioa 3 0>  /* row_3 */
+        , <FRIENDLY_FISHY_14 0 &gpioa 20 0>  /* row_4 */
+        , <FRIENDLY_FISHY_15 0 &gpioa 4 0>  /* row_2 */
+        , <FRIENDLY_FISHY_16 0 &gpioa 15 0>  /* row_5 */
+        , <FRIENDLY_FISHY_17 0 &gpioa 5 0>  /* col_g */
+        , <FRIENDLY_FISHY_18 0 &gpioa 12 0>  /* row_6 */
+        , <FRIENDLY_FISHY_19 0 &gpiod 8 0>  /* user_btn */
+        , <FRIENDLY_FISHY_20 0 &gpioa 11 0>  /* row_7 */
+        , <FRIENDLY_FISHY_21 0 &gpiob 0 0>  /* col_b */
+        , <FRIENDLY_FISHY_22 0 &gpiob 15 0>  /* col_e */
+        , <FRIENDLY_FISHY_23 0 &gpioa 6 0>  /* col_c */
+        , <FRIENDLY_FISHY_24 0 &gpioc 13 0>  /* user_led */
+        , <FRIENDLY_FISHY_25 0 &gpioa 8 0>  /* row_0 */
+        , <FRIENDLY_FISHY_26 0 &gpioc 5 0>  /* col_d */
+        , <FRIENDLY_FISHY_27 0 &gpioa 9 0>  /* row_1 */
+        , <FRIENDLY_FISHY_28 0 &gpioe 2 0>  /* col_a or sai_sck */
+        , <FRIENDLY_FISHY_29 0 &gpiob 13 0>  /* spi2_sck */
+        , <FRIENDLY_FISHY_30 0 &gpiob 12 0>  /* col_f or sai_sd */
+        , <FRIENDLY_FISHY_31 0 &gpiob 14 0>  /* spi2_miso */
+        , <FRIENDLY_FISHY_32 0 &gpioe 3 0>  /* gpio1 */
+        , <FRIENDLY_FISHY_33 0 &gpioa 10 0>  /* spi2_cs */
+        , <FRIENDLY_FISHY_34 0 &gpioe 2 0>  /* rgb_en or sai_mclk */
+        , <FRIENDLY_FISHY_35 0 &gpioc 3 0>  /* spi2_mosi */
+        , <FRIENDLY_FISHY_36 0 &gpioe 1 0>  /* gpio2 */
+        , <FRIENDLY_FISHY_37 0 &gpioc 4 0>  /* gpio3 or sai_fs */
+        , <FRIENDLY_FISHY_38 0 &gpioe 0 0>  /* gpio4 */
+        , <FRIENDLY_FISHY_39 0 &gpiob 11 0>  /* spi2_rdy or vsync */
+        ;
+    };
 };
 
 &clk_lse {
@@ -181,7 +179,7 @@
      * if you use the ADC on the controller output, you'll need to reconsider this choice
      * or set vref per-channel
      */
-    vref-mv = <1840>;
+    vref-mv = <1836>;
     channel@8 {
         reg = <8>;
         zephyr,gain = "ADC_GAIN_1";

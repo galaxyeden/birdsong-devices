@@ -14,7 +14,8 @@ config BIRDSONG_BOOPLOADER
     imply MCUBOOT_INDICATION_LED
     imply MCUBOOT_SERIAL
     imply MCUBOOT_STORAGE_MINIMAL_SCRAMBLE
-    imply USB_DEVICE_STACK
+    imply USB_DEVICE_STACK if BOARD_COQUETTE
+    imply USB_DEVICE_STACK_NEXT if BOARD_FAYGELE
 
 config BIRDSONG_PWR_MANAGED
     def_bool BIRDSONG_HW_PWRMGMT || BIRDSONG_PM
@@ -55,8 +56,8 @@ config BIRDSONG_HW_CORE
 config BIRDSONG_HW_APP_SUPPORT
     bool "application support for birdsong hardware"
     select BIRDSONG_HW_CORE
-#     select BT_SMP if BT
-#     select BT_SMP_SC_ONLY if BT
+    select BT_SMP if BT
+    select BT_SMP_SC_ONLY if BT
     select FPU if CPU_HAS_FPU
     select FPU_SHARING if CPU_HAS_FPU
     select GPIO
@@ -136,7 +137,6 @@ config BIRDSONG_HW_SHELL
     imply KERNEL_SHELL
     imply LED_SHELL if LED
     imply PM_DEVICE_SHELL if PM_DEVICE
-    imply SENSOR_SHELL if SENSOR
     imply SETTINGS_SHELL if SETTINGS
     imply SHELL_TAB
     imply SHELL_TAB_AUTOCOMPLETION
@@ -162,7 +162,6 @@ config BIRDSONG_HW_SHELL_EXTRAS
     imply CLOCK_CONTROL_NRF_SHELL if CLOCK_CONTROL_NRF
     imply DATE_SHELL
     imply BT_SHELL if BT
-    imply BT_GATT_DYNAMIC_DB if BT
     imply HWINFO_SHELL if HWINFO
     imply LV_Z_SHELL if LVGL
     imply PWM_SHELL if PWM
@@ -178,17 +177,10 @@ config BIRDSONG_BOOPLOADER_MATRIXKEY
     depends on MCUBOOT
     default n
 
-config BIRDSONG_APP_HW
-    def_bool BIRDSONG
-    select BIRDSONG_HW_APP_SUPPORT
-
-config BIRDSONG_INDEPENDENT_API
-    bool "API independent of birdsong"
-    depends on !BIRDSONG && !BIRDSONG_NET && !MCUBOOT
+config BIRDSONG_HW_API
+    bool "birdsong hardware API"
+    depends on !BIRDSONG_NET && !MCUBOOT
     default y
-
-config BIRDSONG_API
-    def_bool BIRDSONG || BIRDSONG_INDEPENDENT_API
 
 config BIRDSONG_HW_ZMK
     bool "zmk support for birdsong hardware"

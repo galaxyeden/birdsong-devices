@@ -37,26 +37,27 @@
 #include <zephyr/sys/poweroff.h>
 #include <zephyr/sys/reboot.h>
 #include <zephyr/sys/util.h>
-#include <zephyr/usb/class/usbd_hid.h>
 #include <zephyr/usb/usbd.h>
 
-#include <birdsong_hw_pwrmgmt.h>
-#include <charger/bq25186_birdsong.h>
+#include <birdsong/hw_pwrmgmt.h>
 
+#if IS_ENABLED(CONFIG_CHARGER_BQ25186_BIRDSONG)
+#include <charger/bq25186_birdsong.h>
+#endif // IS_ENABLED(CONFIG_CHARGER_BQ25186_BIRDSONG)
+
+LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
 // if display is enabled, add display driver and battery widget
-#if IS_ENABLED(CONFIG_DISPLAY)
+#if IS_ENABLED(CONFIG_LS0XX_BIRDSONG)
 #include <display/ls0xx_birdsong.h>
 #include <birdbat_widget.h>
-#endif // IS_ENABLED(CONFIG_DISPLAY)
+#endif // IS_ENABLED(CONFIG_LS0XX_BIRDSONG)
 
 // if ZMK is being used as the application firmware, subscribe to ZMK events to determine idle state
 #if IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
 #include <zmk/events/activity_state_changed.h>
 #include <zmk/activity.h>
 #endif // IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
-
-LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
 #if DT_HAS_CHOSEN(skji_charger)
 #if DT_NODE_HAS_STATUS_OKAY(DT_CHOSEN(skji_charger))
@@ -125,8 +126,8 @@ static int birdsong_pwrmgmt_zmk_event_listener(const zmk_event_t *zmkevent) {
 };
 
 ZMK_LISTENER(birdsong_pwrmgmt_zmk, birdsong_pwrmgmt_zmk_event_listener);
-
 ZMK_SUBSCRIPTION(birdsong_pwrmgmt_zmk, zmk_activity_state_changed);
+
 #endif //IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
 
 

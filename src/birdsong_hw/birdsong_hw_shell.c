@@ -6,14 +6,16 @@
  */
 
 #include <birdsong/hw_shell.h>
-#include <birdsong_hw_pwrmgmt.h>
-#include <coquette/coquette_glow_cmds.h>
-
+BUILD_ASSERT(IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT), "birdsong power management disabled");
+#include <birdsong/hw_pwrmgmt.h>
+BUILD_ASSERT(IS_ENABLED(CONFIG_BIRDSONG_HW_API), "no birdsong hardware API");
+#include <birdsong/hw_api.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 #if CONFIG_BOARD_COQUETTE
+#include <coquette/coquette_glow_cmds.h>
 #include <nrfx_clock.h>
 #endif // CONFIG_BOARD_COQUETTE
 
@@ -31,15 +33,9 @@
 #include <zephyr/shell/shell.h>
 #include <zephyr/sys/printk.h>
 
-#include <birdsong_hw_pwrmgmt.h>
+#if CONFIG_BOARD_COQUETTE
 #include <coquette/coquette_glow_cmds.h>
-
-#if IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_API)
-#include <birdsong/birdsong_independent_api.h>
-#else
-BUILD_ASSERT(IS_ENABLED(CONFIG_BIRDSONG), "no birdsong api source");
-#include <birdsong.h>
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_API)
+#endif // CONFIG_BOARD_COQUETTE
 
 LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
@@ -167,10 +163,6 @@ int birdsong_status_callback(const struct shell* shell, size_t argc,
          CONFIG_BOARD_TARGET, TERM_CLR_STYLE);
   printf("%sapp:          %s%s%s\n", TERM_COLOR(165), TERM_COLOR(9),
          CONFIG_RUNNING_APP_NAME, TERM_CLR_STYLE);
-  // printf("%sversion:      %s%s%s\n", TERM_COLOR(165), TERM_COLOR(105),
-  //        BINDESC_GET_STR(app_build_version), TERM_CLR_STYLE);
-  // printf("%sbuilt at:     %s%s%s\n", TERM_COLOR(165), TERM_COLOR(81),
-  //        BINDESC_GET_STR(build_date_time_string), TERM_CLR_STYLE);
 #if IS_ENABLED(CONFIG_BIRDSONG_PWR_MANAGED)
   printf("%sbat voltage:  %s%d%s%s\n", TERM_COLOR(165), TERM_COLOR(225),
          bird_pwr->mv, " mV", TERM_CLR_STYLE);
@@ -240,17 +232,15 @@ static int print_birdsong_cmd_list(void) {
 
 // init function to switch to birdsong commands
 static int birdsong_hw_shell_init(void) {
-#if !IS_ENABLED(CONFIG_BIRDSONG)
   printf("\n              %s~~~🦚 welcome to birdsong 🦚~~~%s\n",
          TERM_COLOR(213), TERM_CLR_STYLE);
   printf("       %shardware control shell, run `help` for commands%s\n",
          TERM_COLOR(171), TERM_CLR_STYLE);
-  printf("  %s©2025 eden ariel, ember ana, and rest of the birdsong team%s\n",
+  printf("  %s©2026 eden ariel, ember ana, and rest of the birdsong team%s\n",
          TERM_COLOR(85), TERM_CLR_STYLE);
   printf("         %s~~~~trans rights %sare %shuman rights!!!~~~~%s\n",
          TERM_COLOR(81), TERM_COLOR(255), TERM_COLOR(213), TERM_CLR_STYLE);
-  shell_set_root_cmd("birdsong");
-#endif  // !IS_ENABLED(CONFIG_BIRDSONG)
+  shell_set_root_cmd("birdsong_ctrl");
   return 0;
 };
 
@@ -258,11 +248,7 @@ static int birdsong_devtools_shell_set(const struct shell* shell, size_t argc,
                                        char** argv) {
   int ret;
   ret = print_birdsong_cmd_list();
-#if IS_ENABLED(CONFIG_BIRDSONG)
-  shell_set_root_cmd("birdsong_device");
-#else
-  shell_set_root_cmd("birdsong");
-#endif  // IS_ENABLED(CONFIG_BIRDSONG)
+  shell_set_root_cmd("birdsong_ctrl");
   return ret;
 };
 
@@ -434,12 +420,7 @@ SHELL_STATIC_SUBCMD_SET_CREATE(
     SHELL_CMD(home, NULL, "return to Zephyr shell",
               birdsong_app_shell_callback),
     SHELL_SUBCMD_SET_END);
-#if IS_ENABLED(CONFIG_BIRDSONG)
-SHELL_CMD_REGISTER(birdsong_device, &birdsDev, "birdsong hardware devtools",
+    SHELL_CMD_REGISTER(birdsong_ctrl, &birdsDev, "birdsong hardware devtools",
                    birdsong_devtools_shell_set);
-#else
-SHELL_CMD_REGISTER(birdsong, &birdsDev, "birdsong hardware devtools",
-                   birdsong_devtools_shell_set);
-#endif  // IS_ENABLED(CONFIG_BIRDSONG)
 
 SYS_INIT(birdsong_hw_shell_init, APPLICATION, CONFIG_BIRDSONG_SHELL_INIT_PRI);

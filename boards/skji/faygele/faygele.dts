@@ -17,6 +17,7 @@
         zephyr,bt-c2h-uart = &cdc_acm_console_uart;
         zephyr,code-partition = &slot0_partition;
         zephyr,boot-mode = &retention0;
+        zephyr,settings-partition = &storage_partition;
         skji,battery = &vbatt;
         skji,birdsong-powerpath = &bq25186;
         skji,charger = &bq25186;

@@ -5,6 +5,8 @@
  * SPDX-License-Identifier: EUPL-1.2
  */
 
+#include <dt-bindings/friendly_fishy.h>
+
 / {
     chosen {
         skji,birdsong-keeb-matrix = &keeb_matrix;
@@ -17,23 +19,23 @@
         compatible = "gpio-kbd-matrix";
         status = "okay";
         col-gpios
-        = <&birdsong_fishie 28 GPIO_ACTIVE_LOW>
-        , <&birdsong_fishie 21 GPIO_ACTIVE_LOW>
-        , <&birdsong_fishie 23 GPIO_ACTIVE_LOW>
-        , <&birdsong_fishie 26 GPIO_ACTIVE_LOW>
-        , <&birdsong_fishie 22 GPIO_ACTIVE_LOW>
-        , <&birdsong_fishie 30 GPIO_ACTIVE_LOW>
-        , <&birdsong_fishie 17 GPIO_ACTIVE_LOW>
+        = <&friendly_fishy FRIENDLY_FISHY_28 GPIO_ACTIVE_LOW>
+        , <&friendly_fishy FRIENDLY_FISHY_21 GPIO_ACTIVE_LOW>
+        , <&friendly_fishy FRIENDLY_FISHY_23 GPIO_ACTIVE_LOW>
+        , <&friendly_fishy FRIENDLY_FISHY_26 GPIO_ACTIVE_LOW>
+        , <&friendly_fishy FRIENDLY_FISHY_22 GPIO_ACTIVE_LOW>
+        , <&friendly_fishy FRIENDLY_FISHY_30 GPIO_ACTIVE_LOW>
+        , <&friendly_fishy FRIENDLY_FISHY_17 GPIO_ACTIVE_LOW>
         ;
         row-gpios
-        = <&birdsong_fishie 25 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&birdsong_fishie 27 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&birdsong_fishie 15 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&birdsong_fishie 13 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&birdsong_fishie 14 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&birdsong_fishie 16 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&birdsong_fishie 18 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
-        , <&birdsong_fishie 20 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        = <&friendly_fishy FRIENDLY_FISHY_25 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&friendly_fishy FRIENDLY_FISHY_27 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&friendly_fishy FRIENDLY_FISHY_15 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&friendly_fishy FRIENDLY_FISHY_13 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&friendly_fishy FRIENDLY_FISHY_14 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&friendly_fishy FRIENDLY_FISHY_16 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&friendly_fishy FRIENDLY_FISHY_18 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
+        , <&friendly_fishy FRIENDLY_FISHY_20 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
         ;
         col-drive-inactive;
         settle-time-us = <36>;
@@ -48,7 +50,7 @@
     keeb_leds: keeb-leds {
         compatible = "gpio-leds";
         led0: led_0 {
-            gpios = <&birdsong_fishie 24 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+            gpios = <&friendly_fishy FRIENDLY_FISHY_24 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
             label = "status led";
         };
     };
@@ -57,7 +59,7 @@
         status = "okay";
         compatible = "gpio-keys";
         button0: button_0 {
-            gpios = <&birdsong_fishie 19 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+            gpios = <&friendly_fishy FRIENDLY_FISHY_19 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
             label = "sleep button";
             zephyr,code = <INPUT_KEY_SLEEP>;
         };

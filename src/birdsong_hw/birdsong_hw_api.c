@@ -1,6 +1,5 @@
 /*
- * birdsong-independent api
- * creates the required api to use birdsong hardware without birdsong
+ * birdsong hardware API
  *
  * Copyright (c) 2026 eden ariel and ember ana
  *
@@ -19,8 +18,10 @@
 #include <zephyr/sys/printk.h>
 #include <zephyr/sys/util.h>
 
-#include <birdsong/birdsong_independent_api.h>
-#include <birdsong/independent_settings.h>
+
+#include <birdsong/hw_api.h>
+#include <birdsong/hw_settings.h>
+
 #if IS_ENABLED(DISPLAY_LS0XX_BIRDSONG)
 #include <display/ls0xx_birdsong.h>
 #endif // IS_ENABLED(DISPLAY_LS0XX_BIRDSONG)
@@ -31,15 +32,17 @@ LOG_MODULE_REGISTER(skji, CONFIG_LOG_DEFAULT_LEVEL);
 extern struct k_timer bird_sketch_save_time;
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_SETTINGS)
 
+#if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
 struct birdsong_display_settings birds_display_set = {
 #if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
     .vcom_interval = 0,
 #endif // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
 };
-
-struct birdsong_display_settings* birds_disp_set = &birds_display_set;
+#endif // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
 
 #if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+struct birdsong_display_settings* birds_disp_set = &birds_display_set;
+
 K_MSGQ_DEFINE(display_msgq, sizeof(struct birdsong_display_message), 10, 1);
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
 
