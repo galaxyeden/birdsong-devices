@@ -48,15 +48,15 @@ config BIRDSONG_HW_CORE
     imply RETENTION
     imply RETENTION_BOOT_MODE
     imply SERIAL
-    imply USB_CDC_ACM
+    imply USB_CDC_ACM if USB_DEVICE_STACK
     depends on !BIRDSONG_NET
     default y
 
 config BIRDSONG_HW_APP_SUPPORT
     bool "application support for birdsong hardware"
     select BIRDSONG_HW_CORE
-    select BT_SMP if BT
-    select BT_SMP_SC_ONLY if BT
+#     select BT_SMP if BT
+#     select BT_SMP_SC_ONLY if BT
     select FPU if CPU_HAS_FPU
     select FPU_SHARING if CPU_HAS_FPU
     select GPIO
@@ -65,6 +65,7 @@ config BIRDSONG_HW_APP_SUPPORT
     select MULTITHREADING
     select PM_DEVICE
     select SETTINGS
+    select SETTINGS_RUNTIME
     select ZMS
     imply ADC
     imply BOOTLOADER_MCUBOOT
@@ -76,7 +77,6 @@ config BIRDSONG_HW_APP_SUPPORT
     imply BT_DIS if BT
     imply BT_PERIPHERAL if BT
     imply BT_SETTINGS if BT
-    imply BT_TRANSMIT_POWER_CONTROL if BT
     imply CDC_ACM_SERIAL_INITIALIZE_AT_BOOT if USB_DEVICE_STACK_NEXT && CONSOLE
     imply CONSOLE
     imply BIRDSONG_FIREFLIES

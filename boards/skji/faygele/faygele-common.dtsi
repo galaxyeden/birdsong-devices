@@ -170,11 +170,25 @@
 
 &adc4 {
     pinctrl-0 = <&adc4_in8_pa1>;
+    #address-cells = <1>;
+    #size-cells = <0>;
     pinctrl-names = "default";
     st,adc-clock-source = "ASYNC";
     st,adc-prescaler = <4>;
     status = "okay";
-    vref-mv = <1800>;
+    /*
+     * vref is offset from VDD (1800mV) to allow for some drop when reading battery
+     * if you use the ADC on the controller output, you'll need to reconsider this choice
+     * or set vref per-channel
+     */
+    vref-mv = <1840>;
+    channel@8 {
+        reg = <8>;
+        zephyr,gain = "ADC_GAIN_1";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 2)>;
+        zephyr,resolution = <12>;
+    };
 };
 
 &die_temp {

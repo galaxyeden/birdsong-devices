@@ -9,26 +9,54 @@ configdefault BT_DIS_MANUF_NAME_STR
     default "skji"
 configdefault BT_DIS_MODEL_NUMBER_STR
     default "faygele"
+configdefault BT_DEVICE_NAME
+    default "faygele"
 configdefault BOOT_BANNER
     default y if !MCUBOOT
 configdefault BOOT_BANNER_STRING
     default "faygele by eden ariel and ember ana, Zephyr" if !MCUBOOT
 configdefault SHELL_PROMPT_UART
     default "faygele > " if !MCUBOOT && SHELL
+configdefault BT_DEVICE_APPEARANCE
+    default 964
+configdefault BT_DIS_PNP_VID
+    default 0x25F1
+configdefault BT_DIS_PNP_PID
+    default 0x137
+configdefault CDC_ACM_SERIAL_VID
+    default 0x25F1
+configdefault CDC_ACM_SERIAL_PID
+    default 0x137
+configdefault CDC_ACM_SERIAL_PRODUCT_STRING
+    default "faygele serial console"
+configdefault CDC_ACM_SERIAL_MANUFACTURER_STRING
+    default "skji"
+configdefault CDC_ACM_SERIAL_MAX_POWER
+    default 250
 configdefault USB_DEVICE_MANUFACTURER
     default "skji"
 configdefault USB_DEVICE_VID
     default 0x25F1
 configdefault USB_DEVICE_PID
     default 0x137
-configdefault BT_DIS_PNP_VID
-    default 0x25F1
-configdefault BT_DIS_PNP_PID
-    default 0x137
-configdefault UART_INTERRUPT_DRIVEN
-    default y
 configdefault USB_MAX_POWER
     default 250
+configdefault UART_INTERRUPT_DRIVEN
+    default y
+configdefault BT_DIS_FW_REV_STR
+    default "skji faygele test firmware"
+configdefault BT_DIS_HW_REV_STR
+    default "skji faygele controller 1.0"
+configdefault BT_DIS_SW_REV_STR
+    default "birdsong test application"
+configdefault UDC_BUF_POOL_SIZE
+    default 4096
+configdefault USBD_CDC_ACM_STACK_SIZE
+    default 2048
+configdefault SYSTEM_WORKQUEUE_STACK_SIZE
+    default 4096
+configdefault HEAP_MEM_POOL_SIZE
+    default 512
 
 endif #BOARD_FAYGELE
 

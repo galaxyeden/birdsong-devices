@@ -13,7 +13,9 @@
 #include <birdsong/birdsong_independent_api.h>
 #include <birdsong/independent_settings.h>
 
+#if IS_ENABLED(DISPLAY_LS0XX_BIRDSONG)
 #include <display/ls0xx_birdsong.h>
+#endif // IS_ENABLED(DISPLAY_LS0XX_BIRDSONG)
 
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>

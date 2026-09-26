@@ -12,9 +12,9 @@
 
 / {
     chosen {
-        zephyr,bt-c2h-uart = &usart1;
-        zephyr,console = &usart1;
-        zephyr,shell-uart = &usart1;
+        zephyr,console = &cdc_acm_console_uart;
+        zephyr,shell-uart = &cdc_acm_console_uart;
+        zephyr,bt-c2h-uart = &cdc_acm_console_uart;
         zephyr,code-partition = &slot0_partition;
         zephyr,boot-mode = &retention0;
         skji,battery = &vbatt;
@@ -147,6 +147,7 @@
         compatible = "ti,lp5012";
         reg = <0x14>;
         status = "okay";
+        enable-gpios = <&gpiod 5 (GPIO_ACTIVE_HIGH)>;
         led_0 {
             label = "LED LP5012 0";
             index = <0>;
@@ -183,6 +184,9 @@
 
 zephyr_udc0: &usbotg_hs {
     status = "okay";
+    cdc_acm_console_uart: cdc_acm_console_uart {
+        compatible = "zephyr,cdc-acm-uart";
+    };
 };
 
 
@@ -193,7 +197,7 @@ zephyr_udc0: &usbotg_hs {
     pinctrl-1 = <&analog_pb12 &analog_pa8>;
     pinctrl-names = "default", "sleep";
     current-speed = <115200>;
-    status = "okay";
+    status = "disabled";
 };
 
 &otghs_phy {
