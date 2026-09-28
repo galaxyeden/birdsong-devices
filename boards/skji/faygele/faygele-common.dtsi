@@ -1,6 +1,6 @@
 /*
- * Copyright (c) 2025 STMicroelectronics
  * Copyright (c) 2026 eden ariel
+ * Copyright (c) 2025 STMicroelectronics
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -8,11 +8,12 @@
 /dts-v1/;
 #include <st/wba/stm32wba65Xi.dtsi>
 #include <st/wba/stm32wba65rivx-pinctrl.dtsi>
-#include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <dt-bindings/friendly_fishy.h>
+#include <zephyr/dt-bindings/led/led.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 
 / {
-    model = "birdsong faygele controller board";
+    model = "faygele";
     compatible = "skji,faygele";
 
     #address-cells = <1>;
@@ -21,32 +22,14 @@
     chosen {
         zephyr,sram = &sram0;
         zephyr,flash = &flash0;
-        zephyr,code-partition = &slot0_partition;
-    };
-
-    gpio_keys {
-        compatible = "gpio-keys";
-
-        boot_test_pad: test_0 {
-            label = "boot test pad";
-            gpios = <&gpioh 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-            zephyr,code = <INPUT_KEY_0>;
-        };
-    };
-
-    leds {
-        compatible = "gpio-leds";
-        led0: led_0 {
-            gpios = <&gpioc 13 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-            label = "status led";
-        };
-    };
-
-    aliases {
-        sw0 = &boot_test_pad;
-        mcuboot-button0 = &boot_test_pad;
-        mcuboot-led0 = &led0;
-        die-temp0 = &die_temp;
+        zephyr,console = &cdc_acm_console_uart;
+        zephyr,shell-uart = &cdc_acm_console_uart;
+        // zephyr,boot-mode = &retention0;
+        zephyr,settings-partition = &storage_partition;
+        zephyr,system-timer = &lptim1;
+        skji,battery = &vbatt;
+        skji,birdsong-powerpath = &bq25186;
+        skji,charger = &bq25186;
     };
 
     friendly_fishy: friendy_fishy {
@@ -91,6 +74,59 @@
         , <FRIENDLY_FISHY_39 0 &gpiob 11 0>  /* spi2_rdy or vsync */
         ;
     };
+
+    gpio_keys {
+        compatible = "gpio-keys";
+
+        boot_test_pad: test_0 {
+            label = "boot test pad";
+            gpios = <&gpioh 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+            zephyr,code = <INPUT_KEY_0>;
+        };
+    };
+
+    leds {
+        compatible = "gpio-leds";
+        led0: led_0 {
+            gpios = <&gpioc 13 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+            label = "status led";
+        };
+    };
+
+    vbatt: vbatt {
+        status = "okay";
+        compatible = "voltage-divider";
+        io-channels = <&adc4 8>;
+        output-ohms = <4750000>;
+        full-ohms = <(10000000 + 4750000)>;
+    };
+
+    /*
+     * disable internal pull-up so lower pull-ups can be used externally
+     */
+
+    left_encoder: left_encoder {
+        compatible = "alps,ec11";
+        a-gpios = <&gpiob 8 (GPIO_ACTIVE_HIGH)>;
+        b-gpios = <&gpiob 4 (GPIO_ACTIVE_HIGH)>;
+        steps = <96>;
+        status = "disabled";
+    };
+
+    right_encoder: right_encoder {
+        compatible = "alps,ec11";
+        a-gpios = <&gpiob 9 (GPIO_ACTIVE_HIGH)>;
+        b-gpios = <&gpiob 10 (GPIO_ACTIVE_HIGH)>;
+        steps = <96>;
+        status = "disabled";
+    };
+
+    aliases {
+        sw0 = &boot_test_pad;
+        mcuboot-button0 = &boot_test_pad;
+        mcuboot-led0 = &led0;
+        die-temp0 = &die_temp;
+    };
 };
 
 &clk_lse {
@@ -133,13 +169,9 @@
 &rtc {
     status = "okay";
     clocks = <&rcc STM32_CLOCK(APB7, 21)>,
-             <&rcc STM32_SRC_LSE RTC_SEL(1)>;
+    <&rcc STM32_SRC_LSE RTC_SEL(1)>;
     prescaler = <32768>;
 };
-
-/*
- * SPI interface used with גחלילית to run the LP5868
- */
 
 &spi2 {
     pinctrl-0 = <&spi2_nss_pa10 &spi2_sck_pb13 &spi2_miso_pb14 &spi2_mosi_pc3>;
@@ -164,6 +196,57 @@
      * this would also need tested
      */
     clock-frequency = <I2C_BITRATE_STANDARD>;
+    bq25186: bq25186@6a {
+        compatible = "ti,bq25186-birdsong";
+        reg = <0x6a>;
+        status = "okay";
+        stat-interrupt-gpios = <&gpioa 0 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+        constant-charge-current-max-microamp = <240000>;
+        device-chemistry = "lithium-ion-polymer";
+        constant-charge-voltage-max-microvolt = <4200000>;
+        re-charge-voltage-microvolt = <4000000>;
+        regulator-vsys = <0x7>;
+        input-current-limit = <0x5>;
+        button-long-press-time = <0x0>;
+        battery-discharge-limit = <0x0>;
+    };
+    lp5012:lp5012@14 {
+        compatible = "ti,lp5012";
+        reg = <0x14>;
+        status = "okay";
+        enable-gpios = <&gpiod 5 (GPIO_ACTIVE_HIGH)>;
+        led_0 {
+            label = "LED LP5012 0";
+            index = <0>;
+            color-mapping = <LED_COLOR_ID_RED>,
+            <LED_COLOR_ID_GREEN>,
+            <LED_COLOR_ID_BLUE>;
+        };
+
+        led_1 {
+            label = "LED LP5012 1";
+            index = <1>;
+            color-mapping = <LED_COLOR_ID_RED>,
+            <LED_COLOR_ID_GREEN>,
+            <LED_COLOR_ID_BLUE>;
+        };
+
+        led_2 {
+            label = "LED LP5012 2";
+            index = <2>;
+            color-mapping = <LED_COLOR_ID_RED>,
+            <LED_COLOR_ID_GREEN>,
+            <LED_COLOR_ID_BLUE>;
+        };
+
+        led_3 {
+            label = "LED LP5012 3";
+            index = <3>;
+            color-mapping = <LED_COLOR_ID_RED>,
+            <LED_COLOR_ID_GREEN>,
+            <LED_COLOR_ID_BLUE>;
+        };
+    };
 };
 
 &adc4 {
@@ -193,6 +276,12 @@
     status = "okay";
 };
 
+&lptim1 {
+    clocks = <&rcc STM32_CLOCK(APB7, 11)>,
+    <&rcc STM32_SRC_LSE LPTIM1_SEL(3)>;
+    status = "okay";
+};
+
 stm32_lp_tick_source: &lptim1 {
     clocks = <&rcc STM32_CLOCK(APB7, 11)>,
     <&rcc STM32_SRC_LSE LPTIM1_SEL(3)>;
@@ -212,30 +301,17 @@ stm32_lp_tick_source: &lptim1 {
     status = "okay";
 };
 
-&flash0 {
-    partitions {
-        compatible = "fixed-partitions";
-        #address-cells = <1>;
-        #size-cells = <1>;
-
-        boot_partition: partition@0 {
-            label = "mcuboot";
-            reg = <0x00000000 DT_SIZE_K(64)>;
-        };
-
-        slot0_partition: partition@10000 {
-            label = "image-0";
-            reg = <0x00010000 DT_SIZE_K(960)>;
-        };
-
-        slot1_partition: partition@100000 {
-            label = "image-1";
-            reg = <0x00100000 DT_SIZE_K(968)>;
-        };
-
-        storage_partition: partition@1f2000 {
-            label = "storage";
-            reg = <0x001f2000 DT_SIZE_K(56)>;
-        };
+zephyr_udc0: &usbotg_hs {
+    status = "okay";
+    cdc_acm_console_uart: cdc_acm_console_uart {
+        compatible = "zephyr,cdc-acm-uart";
     };
+};
+
+&otghs_phy {
+    /* Select 32 MHz HSE as OTG HS PHY clock source */
+    clocks = <&rcc STM32_CLOCK(AHB2, 15)>,
+    <&rcc STM32_SRC_HSE OTGHS_SEL(0)>;
+    clock-reference = "SYSCFG_OTG_HS_PHY_CLK_32MHz";
+    status = "okay";
 };

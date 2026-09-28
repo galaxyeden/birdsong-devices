@@ -35,7 +35,6 @@ config COQUETTE_APP_SUPPORT
 	imply CONSOLE
 	imply COQUETTE_PWRMGMT if !MCUBOOT
 	imply FLASH
-	imply INPUT if !MCUBOOT
 	imply LED if !MCUBOOT
 	imply LED_STRIP if !MCUBOOT
 	imply MPU_ALLOW_FLASH_WRITE
@@ -44,12 +43,6 @@ config COQUETTE_APP_SUPPORT
 	imply PM_DEVICE_POWER_DOMAIN if !MCUBOOT
 	imply SENSOR if !MCUBOOT
 	imply UART_LINE_CTRL
-
-config COQUETTE_NUS
-	bool "enable nordic ble"
-	select BT_ZEPHYR_NUS if !MCUBOOT && SHELL
-	select BT_ZEPHYR_NUS_AUTO_START_BLUETOOTH if !MCUBOOT && SHELL
-	default n
 
 config COQUETTE_MARIPOSA
     bool "mariposa board hw"

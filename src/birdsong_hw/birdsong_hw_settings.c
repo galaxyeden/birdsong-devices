@@ -15,7 +15,6 @@
 #include <zephyr/init.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
-#include <zephyr/settings/settings.h>
 #include <zephyr/sys/printk.h>
 #include <zephyr/sys/util.h>
 
@@ -119,7 +118,12 @@ void bird_sketch_save_timer_handler(struct k_timer* dummy) {
 K_TIMER_DEFINE(bird_sketch_save_time, bird_sketch_save_timer_handler, NULL);
 
 static int birds_ind_settings_init() {
-  int ret = 0;
+  int ret;
+  ret = settings_subsys_init();
+  if (ret) {
+    printk("settings subsys initialization: fail (err %d)\n", ret);
+    return ret;
+  }
 #if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
   ret = bird_sketch_load();
 #if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)

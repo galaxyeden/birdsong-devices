@@ -32,6 +32,8 @@ BUILD_ASSERT(IS_ENABLED(CONFIG_BIRDSONG_HW_API), "no birdsong hardware API");
 #include <zephyr/pm/device_runtime.h>
 #include <zephyr/shell/shell.h>
 #include <zephyr/sys/printk.h>
+#include <zephyr/settings/settings.h>
+#include <zephyr/storage/flash_map.h>
 
 #if CONFIG_BOARD_COQUETTE
 #include <coquette/coquette_glow_cmds.h>
@@ -232,6 +234,7 @@ static int print_birdsong_cmd_list(void) {
 
 // init function to switch to birdsong commands
 static int birdsong_hw_shell_init(void) {
+
   printf("\n              %s~~~🦚 welcome to birdsong 🦚~~~%s\n",
          TERM_COLOR(213), TERM_CLR_STYLE);
   printf("       %shardware control shell, run `help` for commands%s\n",

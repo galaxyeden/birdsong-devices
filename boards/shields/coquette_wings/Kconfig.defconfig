@@ -1,6 +1,14 @@
 # Copyright (c) 2026 eden ariel and ember ana
 # SPDX-License-Identifier: EUPL-1.2
 
+if BOARD_COQUETTE
+if BT
+choice BT_STACK_SELECTION
+    default BT_HCI
+endchoice # BT_STACK_SELECTION
+endif #BT
+endif # BOARD_COQUETTE
+
 if SHIELD_COQUETTE_GACHLILIT
 
 configdefault BT_DIS_MANUF_NAME_STR
@@ -24,19 +32,6 @@ configdefault USB_MAX_POWER
   default 200
 configdefault BIRDSONG_NAME
   default "birby"
-
-endif
-
-if SHIELD_COQUETTE_TZIPPORA
-
-configdefault BT_DIS_MANUF_NAME_STR
-  default "skji"
-configdefault BT_DIS_MODEL_NUMBER_STR
-  default "tzippora"
-configdefault USB_MAX_POWER
-  default 250
-configdefault BIRDSONG_NAME
-  default "צפורה"
 
 endif
 

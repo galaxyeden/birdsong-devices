@@ -3,6 +3,25 @@
 
 menu "birdsong extra features"
 
+config BIRDSONG_HW_PWRMGMT
+    bool "birdsong hw power management subsys"
+    depends on !MCUBOOT && BIRDSONG_CONTROLLER && CHARGER && BT && PM
+    select BT_BAS
+    select BT_BAS_BLS
+    select BT_DIS
+    select SENSOR
+    default y
+
+config BIRDSONG_BATTERY_REPORT_INT
+    int "interval to send BAS report and update screen icon"
+    depends on BIRDSONG_HW_PWRMGMT
+    default 240
+
+config BIRDSONG_HW_API
+    bool "enable birdsong hardware control API"
+    depends on BIRDSONG_CONTROLLER
+    default y
+
 config BIRDSONG_SHELL_CLOCK
     bool "control clock in birdsong hw shell"
     depends on BIRDSONG_HW_SHELL
@@ -12,6 +31,6 @@ config BIRDSONG_SHELL_CLOCK
 config BIRDSONG_HW_SETTINGS
     bool "birdsong hardware settings storage"
     depends on SETTINGS && BIRDSONG_HW_API
-    default y
+    default n
 
 endmenu # "birdsong extra features"
