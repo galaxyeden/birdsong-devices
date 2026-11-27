@@ -97,3 +97,8 @@
         triggers-per-rotation = <24>;
     };
 };
+
+/* advertise a boot keyboard interface, required by CONFIG_ZMK_USB_BOOT */
+&zmk_usb_hid {
+    protocol-code = "keyboard";
+};

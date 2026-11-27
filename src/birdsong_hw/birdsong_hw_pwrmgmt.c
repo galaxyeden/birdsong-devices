@@ -51,13 +51,13 @@ LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 #if IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 #include <display/ls0xx_birdsong.h>
 #include <birdbat_widget.h>
-#endif // IS_ENABLED(CONFIG_LS0XX_BIRDSONG)
+#endif // IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 
 // if ZMK is being used as the application firmware, subscribe to ZMK events to determine idle state
-#if IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
+#if IS_ENABLED(CONFIG_BIRDSONG_ZMK)
 #include <zmk/events/activity_state_changed.h>
 #include <zmk/activity.h>
-#endif // IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
+#endif // IS_ENABLED(CONFIG_BIRDSONG_ZMK)
 
 #if DT_HAS_CHOSEN(skji_charger)
 #if DT_NODE_HAS_STATUS_OKAY(DT_CHOSEN(skji_charger))
@@ -109,7 +109,7 @@ struct birdsong_pwr_stats* bird_pwr           = &birdsong_pwr_stats;
 /*
  * ZMK listener
  */
-#if IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
+#if IS_ENABLED(CONFIG_BIRDSONG_ZMK)
 static int birdsong_pwrmgmt_zmk_event_listener(const zmk_event_t *zmkevent) {
 
   const struct zmk_activity_state_changed *event = as_zmk_activity_state_changed(zmkevent);
@@ -128,7 +128,7 @@ static int birdsong_pwrmgmt_zmk_event_listener(const zmk_event_t *zmkevent) {
 ZMK_LISTENER(birdsong_pwrmgmt_zmk, birdsong_pwrmgmt_zmk_event_listener);
 ZMK_SUBSCRIPTION(birdsong_pwrmgmt_zmk, zmk_activity_state_changed);
 
-#endif //IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
+#endif //IS_ENABLED(CONFIG_BIRDSONG_ZMK)
 
 
 /*

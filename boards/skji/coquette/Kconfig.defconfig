@@ -20,12 +20,6 @@ configdefault BOOT_BANNER_STRING
     default "coquette by eden ariel and ember ana, Zephyr" if !MCUBOOT
 configdefault SHELL_PROMPT_UART
 	default "coquette > " if !MCUBOOT && SHELL
-configdefault USB_DEVICE_MANUFACTURER
-    default "skji"
-configdefault USB_DEVICE_VID
-    default 0x25F1
-configdefault USB_DEVICE_PID
-    default 0x137
 configdefault CDC_ACM_SERIAL_VID
     default 0x25F1
 configdefault CDC_ACM_SERIAL_PID
@@ -36,8 +30,16 @@ configdefault BT_DIS_PNP_VID
     default 0x25F1
 configdefault BT_DIS_PNP_PID
     default 0x137
-configdefault USB_MAX_POWER
+if ZMK_USB
+configdefault ZMK_USB_MANUFACTURER
+    default "skji"
+configdefault ZMK_USB_VID
+    default 0x25F1
+configdefault ZMK_USB_PID
+    default 0x137
+configdefault ZMK_USB_MAX_POWER
     default 180
+endif # ZMK_USB
 
 if !MCUBOOT
 choice MCUBOOT_BOOTLOADER_MODE

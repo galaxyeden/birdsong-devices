@@ -43,12 +43,31 @@ struct cq_glow_state* glow_st = &glow_state;
 
 #if DT_NODE_EXISTS(DT_ALIAS(ffglow))
 static const struct device* cqglow = DEVICE_DT_GET(DT_ALIAS(ffglow));
-#elif DT_HAS_COMPAT_STATUS_OKAY(ti_lp5814);
+#elif DT_HAS_COMPAT_STATUS_OKAY(ti_lp5814)
 static const struct device* cqglow =
     DEVICE_DT_GET(DT_COMPAT_GET_ANY_STATUS_OKAY(ti_lp5814));
+#elif DT_HAS_COMPAT_STATUS_OKAY(ti_lp5012)
+// faygele: four RGB modules, which need a color set as well as a brightness
+#define CQ_GLOW_RGB 1
+static const struct device* cqglow =
+    DEVICE_DT_GET(DT_COMPAT_GET_ANY_STATUS_OKAY(ti_lp5012));
+static const uint8_t glow_color[] = {0xFF, 0xCC, 0x00};
 #else
-#error "coquette glow commands require a compatible lp5814 driver"
+#error "coquette glow commands require a compatible lp5814 or lp5012 driver"
 #endif  // DT_NODE_EXISTS(DT_ALIAS(ffglow))
+
+// The RGB controller may not support runtime PM, so its LEDs are explicitly switched off.
+static void cq_glow_lights_out(void) {
+#if defined(CQ_GLOW_RGB)
+  for (int i = 0; i < 4; i++) {
+    int ret = led_off(cqglow, i);
+    if (ret < 0) {
+      LOG_ERR("led off failed, err: %d", ret);
+    };
+  };
+#endif  // defined(CQ_GLOW_RGB)
+  pm_device_runtime_put(cqglow);
+}
 
 int direct_loader_immediate_value(const char* name, size_t len,
                                   settings_read_cb read_cb, void* cb_arg,
@@ -203,13 +222,19 @@ K_TIMER_DEFINE(glow_save_time, cq_glow_save_timer_handler, NULL);
 int cq_glow_set_bri(uint8_t bri) {
   int ret;
   if (bri <= 0x0) {
-    pm_device_runtime_put(cqglow);
+    cq_glow_lights_out();
     return 0;
   } else {
       if (pm_device_runtime_usage(cqglow) < 1) {
         pm_device_runtime_get(cqglow);
       };
     for (int i = 0; i < 4; i++) {
+#if defined(CQ_GLOW_RGB)
+      ret = led_set_color(cqglow, i, ARRAY_SIZE(glow_color), glow_color);
+      if (ret < 0) {
+        LOG_ERR("set color failed, err: %d", ret);
+      };
+#endif  // defined(CQ_GLOW_RGB)
       ret = led_set_brightness(cqglow, i, bri);
       if (ret < 0) {
         LOG_ERR("set brightness failed, err: %d", ret);
@@ -229,7 +254,7 @@ int cq_glow_on() {
 
 int cq_glow_off() {
   glow_st->en = false;
-  pm_device_runtime_put(cqglow);;
+  cq_glow_lights_out();
   k_timer_start(&glow_save_time, K_MSEC(18000), K_NO_WAIT);
   return 0;
 };

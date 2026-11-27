@@ -6,6 +6,6 @@ add_subdirectory(booploader)
 add_subdirectory(birdsong_hw)
 add_subdirectory(birdsong_display)
 
-if(CONFIG_BIRDSONG_HW_ZMK)
+if(CONFIG_BIRDSONG_ZMK)
 add_subdirectory(behaviors)
 endif()

@@ -32,7 +32,7 @@
 #include <zmk/event_manager.h>
 #include <zmk/usb.h>
 
-#include <birdsong_hw_pwrmgmt.h>
+#include <birdsong/hw_pwrmgmt.h>
 #include <coquette/zmk_cq_hw_behavior.h>
 #include <dt-bindings/cq_hw_zmk_cmds.h>
 

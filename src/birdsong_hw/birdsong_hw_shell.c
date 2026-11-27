@@ -16,7 +16,7 @@ BUILD_ASSERT(IS_ENABLED(CONFIG_BIRDSONG_HW_API), "no birdsong hardware API");
 
 #if CONFIG_BOARD_COQUETTE
 #include <coquette/coquette_glow_cmds.h>
-#include <nrfx_clock.h>
+#include <nrfx_clock_hfclk.h>
 #endif // CONFIG_BOARD_COQUETTE
 
 #include <zephyr/bindesc.h>
@@ -92,12 +92,12 @@ static int clock_speed_callback(const struct shell* shell, size_t argc,
 #if IS_ENABLED(CONFIG_BIRDSONG_SHELL_CLOCK)
   int spd = strtol(argv[1], NULL, 10);
   if (spd == 128) {
-    nrfx_clock_divider_set(NRF_CLOCK_DOMAIN_HFCLK, NRF_CLOCK_HFCLK_DIV_1);
+    nrfx_clock_hfclk_divider_set(NRF_CLOCK_HFCLK_DIV_1);
     printf("%shere we go... hang on tight... now 128 MHz!\n%s", TERM_COLOR(165),
            TERM_CLR_STYLE);
     return 0;
   } else if (spd == 64) {
-    nrfx_clock_divider_set(NRF_CLOCK_DOMAIN_HFCLK, NRF_CLOCK_HFCLK_DIV_2);
+    nrfx_clock_hfclk_divider_set(NRF_CLOCK_HFCLK_DIV_2);
     printf("%sslow down and smell the roses, there's no hurry at 64 MHz %s\n",
            TERM_COLOR(197), TERM_CLR_STYLE);
     return 0;

@@ -24,7 +24,7 @@ config BIRDSONG_CONTROLLER
     imply BT_DIS if BT
     imply BT_PERIPHERAL if BT
     imply BT_SETTINGS if BT && SETTINGS
-    imply CDC_ACM_SERIAL_INITIALIZE_AT_BOOT if USB_DEVICE_STACK_NEXT && CONSOLE
+    imply CDC_ACM_SERIAL_INITIALIZE_AT_BOOT if USB_DEVICE_STACK_NEXT && CONSOLE && !BIRDSONG_ZMK
     imply CLOCK_CONTROL
     imply HWINFO
     imply I2C
@@ -42,7 +42,7 @@ config BIRDSONG_CONTROLLER
     imply UART_CONSOLE if CONSOLE
     imply UART_INTERRUPT_DRIVEN if SERIAL
     imply UART_LINE_CTRL if SERIAL
-    imply USB_DEVICE_STACK_NEXT if !BIRDSONG_HW_ZMK
+    imply USB_DEVICE_STACK_NEXT if !BIRDSONG_ZMK
     imply USBD_CDC_ACM_WORKQUEUE if USB_DEVICE_STACK_NEXT
     imply ZMS if FLASH && FLASH_MAP
     depends on !MCUBOOT
@@ -94,7 +94,7 @@ config BIRDSONG_HW_SHELL
     select SHELL_CMDS_SELECT
     imply ADC_SHELL if ADC
     imply BIRDSONG_SHELL
-    imply CDC_ACM_SERIAL_INITIALIZE_AT_BOOT if USB_DEVICE_STACK_NEXT
+    imply CDC_ACM_SERIAL_INITIALIZE_AT_BOOT if USB_DEVICE_STACK_NEXT && !BIRDSONG_ZMK
     imply CHARGER_SHELL if CHARGER
     imply CONSOLE if SERIAL
     imply DEVICE_SHELL
@@ -117,7 +117,7 @@ config BIRDSONG_HW_SHELL
     imply STDOUT_CONSOLE if CONSOLE
     imply SPI_SHELL if SPI
     imply UART_SHELL if SERIAL
-    imply USBD_SHELL if USB_DEVICE_STACK_NEXT
+    imply USBD_SHELL if USB_DEVICE_STACK_NEXT && !BIRDSONG_ZMK
     depends on BIRDSONG_CONTROLLER
     default y
 	help
@@ -132,6 +132,9 @@ config BIRDSONG_BOOPLOADER_MATRIXKEY
     bool "birdsong mcuboot matrix key integration"
     depends on MCUBOOT
     default n
+
+config BIRDSONG_HW_APP_SUPPORT
+    bool
 
 config BIRDSONG_ZMK
     bool "zmk support for birdsong hardware"
