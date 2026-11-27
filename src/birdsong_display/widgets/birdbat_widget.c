@@ -5,7 +5,7 @@
 
 #include <zephyr/logging/log.h>
 
-#include <birdsong_hw_pwrmgmt.h>
+#include <birdsong/hw_pwrmgmt.h>
 #include <birdbat_widget.h>
 
 LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);

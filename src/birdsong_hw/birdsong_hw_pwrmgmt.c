@@ -48,7 +48,7 @@
 LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
 // if display is enabled, add display driver and battery widget
-#if IS_ENABLED(CONFIG_LS0XX_BIRDSONG)
+#if IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 #include <display/ls0xx_birdsong.h>
 #include <birdbat_widget.h>
 #endif // IS_ENABLED(CONFIG_LS0XX_BIRDSONG)

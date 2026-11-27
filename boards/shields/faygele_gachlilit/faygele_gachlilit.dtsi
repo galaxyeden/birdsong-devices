@@ -47,13 +47,14 @@
         stable-poll-period-us=<4000>;
     };
 
-    keeb_leds: keeb-leds {
+/*    keeb_leds: keeb-leds {
         compatible = "gpio-leds";
         led0: led_0 {
             gpios = <&friendly_fishy FRIENDLY_FISHY_24 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
             label = "status led";
         };
     };
+    */
 
     keeb_buttons: keeb-buttons {
         status = "okay";

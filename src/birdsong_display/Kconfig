@@ -14,7 +14,7 @@ config BIRDSONG_DISPLAY
 config BIRDSONG_DISPLAY_BATTERY
   bool "display battery status widget"
   select LV_USE_IMAGE
-  depends on BIRDSONG_PWR_MANAGED && LVGL
+  depends on BIRDSONG_HW_PWRMGMT && LVGL
   default y
 
 config BIRDSONG_LS0XX_DYNAMIC_VCOM

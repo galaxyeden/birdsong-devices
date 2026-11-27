@@ -16,7 +16,6 @@
     chosen {
         zmk,matrix-input = &keeb_matrix;
         zmk,physical-layout = &physical_layout0;
-        zmk,underglow = &led_strip;
     };
     matrix_transform0: keymap_transform_0 {
         compatible = "zmk,matrix-transform";

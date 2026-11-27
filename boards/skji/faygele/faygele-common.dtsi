@@ -176,7 +176,7 @@
 &spi2 {
     pinctrl-0 = <&spi2_nss_pa10 &spi2_sck_pb13 &spi2_miso_pb14 &spi2_mosi_pc3>;
     pinctrl-names = "default";
-    status = "disabled";
+    status = "okay";
     cs-gpios = <&gpioa 10 GPIO_ACTIVE_LOW>;
 };
 
@@ -249,20 +249,18 @@
     };
 };
 
+&adc4_common {
+    st,adc-prescaler = <4>;
+    status = "okay";
+    vref-mv = <1836>;
+};
+
 &adc4 {
     pinctrl-0 = <&adc4_in8_pa1>;
     #address-cells = <1>;
     #size-cells = <0>;
     pinctrl-names = "default";
-    st,adc-clock-source = "ASYNC";
-    st,adc-prescaler = <4>;
     status = "okay";
-    /*
-     * vref is offset from VDD (1800mV) to allow for some drop when reading battery
-     * if you use the ADC on the controller output, you'll need to reconsider this choice
-     * or set vref per-channel
-     */
-    vref-mv = <1836>;
     channel@8 {
         reg = <8>;
         zephyr,gain = "ADC_GAIN_1";
@@ -282,22 +280,26 @@
     status = "okay";
 };
 
-stm32_lp_tick_source: &lptim1 {
-    clocks = <&rcc STM32_CLOCK(APB7, 11)>,
-    <&rcc STM32_SRC_LSE LPTIM1_SEL(3)>;
+&radio {
+    /* Use HASH IRQn as Radio SW IRQ (HASH peripheral must not be enabled!) */
+    interrupts = <66 0>, <61 14>;
+    interrupt-names = "radio", "radio-sw-low";
+
+    bt_hci_wba: bluetooth {
+        status = "okay";
+    };
+
+    ieee802154: ieee802154 {
+        status = "okay";
+    };
+};
+
+&pka {
+    interrupts = <62 7>;
     status = "okay";
 };
 
-&bt_hci_wba {
-    /* Use HASH IRQ to allocate Radio SW Low Process (Warning HASH is not used) */
-    interrupts = <66 0>, <61 14>;
-    interrupt-names = "radio", "radio-sw-low";
-};
-
-&ieee802154 {
-    /* Use HASH IRQ to allocate Radio SW Low Process (Warning HASH is not used) */
-    interrupts = <66 0>, <61 14>;
-    interrupt-names = "radio", "radio-sw-low";
+&aes {
     status = "okay";
 };
 
@@ -312,6 +314,5 @@ zephyr_udc0: &usbotg_hs {
     /* Select 32 MHz HSE as OTG HS PHY clock source */
     clocks = <&rcc STM32_CLOCK(AHB2, 15)>,
     <&rcc STM32_SRC_HSE OTGHS_SEL(0)>;
-    clock-reference = "SYSCFG_OTG_HS_PHY_CLK_32MHz";
     status = "okay";
 };

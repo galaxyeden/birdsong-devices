@@ -5,7 +5,7 @@ menu "birdsong extra features"
 
 config BIRDSONG_HW_PWRMGMT
     bool "birdsong hw power management subsys"
-    depends on !MCUBOOT && BIRDSONG_CONTROLLER && CHARGER && BT && PM
+    depends on !MCUBOOT && BIRDSONG_CONTROLLER && CHARGER && BT
     select BT_BAS
     select BT_BAS_BLS
     select BT_DIS

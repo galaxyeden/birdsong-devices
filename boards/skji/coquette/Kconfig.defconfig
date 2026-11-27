@@ -36,10 +36,14 @@ configdefault BT_DIS_PNP_VID
     default 0x25F1
 configdefault BT_DIS_PNP_PID
     default 0x137
-configdefault UART_INTERRUPT_DRIVEN
-    default y
 configdefault USB_MAX_POWER
     default 180
+
+if !MCUBOOT
+choice MCUBOOT_BOOTLOADER_MODE
+    default MCUBOOT_BOOTLOADER_MODE_SINGLE_APP
+endchoice # MCUBOOT_BOOTLOADER_MODE
+endif # !MCUBOOT
 
 if LVGL
 
@@ -50,9 +54,9 @@ configdefault LV_DPI_DEF
 configdefault LV_Z_BITS_PER_PIXEL
 	default 1
 
-choice LV_COLOR_DEPTH
-	default LV_COLOR_DEPTH_1
-endchoice
+# choice LV_COLOR_DEPTH
+# 	default LV_COLOR_DEPTH_1
+# endchoice
 
 endif # LVGL
 

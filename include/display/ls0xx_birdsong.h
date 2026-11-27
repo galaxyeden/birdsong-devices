@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2020 Rohit Gujarathi
- * Copyright (c) 2025 eden ariel
+ * Copyright (c) 2026 eden ariel
  *
  * ls0xx driver customized for birdsong
  *

@@ -9,40 +9,50 @@ config BOARD_FAYGELE
     select BOARD_LATE_INIT_HOOK
 	select CHARGER if !MCUBOOT
     select CLOCK_CONTROL
+    select GPIO
+ 	select RESET
+	select SOC_FLASH_STM32 if FLASH
     select SOC_STM32WBA65XX
 	select HW_STACK_PROTECTION
- 	select FLASH
- 	select FLASH_MAP
-    select GPIO
-	select I2C if !MCUBOOT
- 	select MPU_ALLOW_FLASH_WRITE
- 	select RESET
-	select SOC_FLASH_STM32
+	select REGULATOR
+  	imply FLASH
+ 	imply FLASH_MAP
+	imply I2C if !MCUBOOT
+  	imply MPU_ALLOW_FLASH_WRITE if ARM_MPU && FLASH
 	imply ADC if !MCUBOOT
-	imply BIRDSONG_HW_SHELL if !MCUBOOT
-	imply BT if !MCUBOOT
+	imply ADC_SHELL if !MCUBOOT
+# 	imply BIRDSONG_HW_SHELL if !MCUBOOT
+ 	imply BT if !MCUBOOT
 	imply BT_STM32WBA if BT && !MCUBOOT
 	imply BT_CTLR_PHY_2M if BT && !MCUBOOT
-	imply BT_SETTINGS if BT && !MCUBOOT
-	imply CDC_ACM_SERIAL_INITIALIZE_AT_BOOT
+	imply BT_SETTINGS if BT && !MCUBOOT && SETTINGS
+	imply BT_SHELL
+	imply CDC_ACM_SERIAL_INITIALIZE_AT_BOOT if USB_DEVICE_STACK_NEXT
+	imply CLOCK_CONTROL
     imply CONSOLE if !MCUBOOT
-    imply FAYGELE_HW_PM if !MCUBOOT
+# 	imply FAYGELE_HW_PM if !MCUBOOT
 	imply INPUT if !MCUBOOT
 	imply LED if !MCUBOOT
 	imply MULTITHREADING
- 	imply PM if !MCUBOOT
-	imply PM_DEVICE if !MCUBOOT
+  	imply PM if !MCUBOOT
+ 	imply PM_DEVICE if !MCUBOOT
 	imply REBOOT
 #     imply RETAINED_MEM
 #     imply RETENTION
 #     imply RETENTION_BOOT_MODE
-	imply SENSOR if !MCUBOOT
+ 	imply SENSOR if !MCUBOOT
 	imply SERIAL
-	imply UART_CONSOLE if !MCUBOOT
-	imply UART_INTERRUPT_DRIVEN
-	imply UART_LINE_CTRL
+	imply SHELL
+	imply SETTINGS_SHELL if SHELL
+	imply SPI
+	imply SPI_SHELL if SHELL
+	imply UART_CONSOLE if CONSOLE
+    imply UART_INTERRUPT_DRIVEN if SERIAL
+    imply UART_LINE_CTRL if SERIAL
 	imply USB_DEVICE_STACK_NEXT
-	imply USBD_SHELL if USB_DEVICE_STACK_NEXT && !MCUBOOT
+# 	imply USBD_SHELL if USB_DEVICE_STACK_NEXT && !MCUBOOT
+	imply ZMS if !MCUBOOT
+
 
 if BOARD_FAYGELE
 
