@@ -13,7 +13,7 @@ config COQUETTE_ZMK
   imply ZMK_HID_INDICATORS
 #   imply USB_DEVICE_STACK
   imply USB_DEVICE_STACK_NEXT
-  depends on BIRDSONG_HW_ZMK && !MCUBOOT
+  depends on BIRDSONG_ZMK && !MCUBOOT
   default y
 
 config COQUETTE_HW_SUPPORT
@@ -31,12 +31,8 @@ config COQUETTE_HW_SUPPORT
   imply STDOUT_CONSOLE
   imply UART_INTERRUPT_DRIVEN
   imply UART_LINE_CTRL
-  imply USB_CDC_ACM
   depends on !MCUBOOT
   default y
-
-config USB_HID_POLL_INTERVAL_MS
-  default 1
 
 if ZMK_RGB_UNDERGLOW
 

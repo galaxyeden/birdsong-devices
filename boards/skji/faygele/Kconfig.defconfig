@@ -33,14 +33,16 @@ configdefault CDC_ACM_SERIAL_MANUFACTURER_STRING
     default "skji"
 configdefault CDC_ACM_SERIAL_MAX_POWER
     default 250
-configdefault USB_DEVICE_MANUFACTURER
+if ZMK_USB
+configdefault ZMK_USB_MANUFACTURER_STRING
     default "skji"
-configdefault USB_DEVICE_VID
+configdefault ZMK_USB_VID
     default 0x25F1
-configdefault USB_DEVICE_PID
+configdefault ZMK_USB_PID
     default 0x137
-configdefault USB_MAX_POWER
+configdefault ZMK_USB_MAX_POWER
     default 250
+endif # ZMK_USB
 configdefault UART_INTERRUPT_DRIVEN
     default y
 configdefault BT_DIS_FW_REV_STR
