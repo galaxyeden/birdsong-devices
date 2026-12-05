@@ -1,0 +1,16 @@
+/* Copyright (c) 2026 eden ariel and ember ana
+ *
+ * SPDX-License-Identifier: EUPL-1.2
+ *
+ * hardware commands for faygele
+ */
+
+/ {
+    behaviors {
+        fgcmd: fgcmd { // less than eight chars for zmk requirement
+            compatible = "zmk,behavior-faygele-hw-cmds";
+            #binding-cells = <2>;
+            display-name = "skji faygele hw commands zmk integration";
+        };
+    };
+};

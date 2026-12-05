@@ -10,6 +10,8 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <behaviors/faygele-hw-zmk.dtsi>
+#include <dt-bindings/cq_hw_zmk_cmds.h>
 // #include <dt-bindings/fireflies_zmk_cmds.h>
 // #include <behaviors/fireflies-zmk.dtsi>
 
@@ -226,7 +228,7 @@
             bindings = <
 &trans  &sys_reset   &bt BT_SEL 0      &bt BT_SEL 1        &bt BT_SEL 2  &bt BT_SEL 3       &bt BT_SEL 4                                                          &trans             &trans            &trans                &trans              &trans           &trans  &trans
 &trans  &bootloader  &out OUT_BLE      &tog 4              &tog 2        &tog 1             &tog 9                              &trans           &trans           &trans             &trans            &trans                &trans              &trans           &trans  &trans
-                     &kp C_RED_BUTTON  &kp C_GREEN_BUTTON  &kp C_YELLOW  &kp C_BLUE_BUTTON  &trans                              &bt BT_CLR       &bt BT_CLR_ALL   &trans             &trans            &trans                &trans              &trans
+                     &kp C_RED_BUTTON  &kp C_GREEN_BUTTON  &kp C_YELLOW  &kp C_BLUE_BUTTON  &trans                              &bt BT_CLR       &bt BT_CLR_ALL   &fgcmd SHIP        &trans            &trans                &trans              &trans
                                                                          &trans             &trans                              &trans           &trans           &trans             &trans
                                                                          &trans             &trans             &trans           &trans           &trans             &trans
             >;

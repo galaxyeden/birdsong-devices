@@ -1,0 +1,6 @@
+# Copyright (c) 2026 eden ariel and ember ana
+# SPDX-License-Identifier: EUPL-1.2
+
+description: faygele hardware commands
+compatible: "zmk,behavior-faygele-hw-cmds"
+include: two_param.yaml
