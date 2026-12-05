@@ -33,16 +33,6 @@ configdefault CDC_ACM_SERIAL_MANUFACTURER_STRING
     default "skji"
 configdefault CDC_ACM_SERIAL_MAX_POWER
     default 250
-if ZMK_USB
-configdefault ZMK_USB_MANUFACTURER_STRING
-    default "skji"
-configdefault ZMK_USB_VID
-    default 0x25F1
-configdefault ZMK_USB_PID
-    default 0x137
-configdefault ZMK_USB_MAX_POWER
-    default 250
-endif # ZMK_USB
 configdefault UART_INTERRUPT_DRIVEN
     default y
 configdefault BT_DIS_FW_REV_STR
@@ -51,6 +41,11 @@ configdefault BT_DIS_HW_REV_STR
     default "skji faygele controller 1.0"
 configdefault BT_DIS_SW_REV_STR
     default "birdsong test application"
+# matches the faygele booploader, which boots either slot in place (direct-xip)
+choice MCUBOOT_BOOTLOADER_MODE
+    default MCUBOOT_BOOTLOADER_MODE_DIRECT_XIP
+endchoice
+
 # configdefault UDC_BUF_POOL_SIZE
 #     default 4096
 # configdefault USBD_CDC_ACM_STACK_SIZE

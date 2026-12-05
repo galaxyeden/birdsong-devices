@@ -1,0 +1,5 @@
+name: faygele-slot1
+boards:
+  /faygele\/.*/:
+    append:
+      EXTRA_DTC_OVERLAY_FILE: faygele_slot1.overlay

@@ -1,0 +1,12 @@
+/*
+ * Copyright (c) 2026 eden ariel and the birdsong team
+ *
+ * SPDX-License-Identifier: EUPL-1.2
+ */
+
+/* link the application for the secondary slot; MCUboot direct-XIP runs it in place */
+/ {
+    chosen {
+        zephyr,code-partition = &slot1_partition;
+    };
+};

@@ -1,3 +1,10 @@
 name: birdsong-booploader
 append:
   EXTRA_CONF_FILE: birdsong_booploader.conf
+boards:
+  /coquette\/.*/:
+    append:
+      EXTRA_CONF_FILE: birdsong_booploader_coquette.conf
+  /faygele\/.*/:
+    append:
+      EXTRA_CONF_FILE: birdsong_booploader_faygele.conf
