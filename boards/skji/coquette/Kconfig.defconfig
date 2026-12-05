@@ -30,16 +30,6 @@ configdefault BT_DIS_PNP_VID
     default 0x25F1
 configdefault BT_DIS_PNP_PID
     default 0x137
-if ZMK_USB
-configdefault ZMK_USB_MANUFACTURER_STRING
-    default "skji"
-configdefault ZMK_USB_VID
-    default 0x25F1
-configdefault ZMK_USB_PID
-    default 0x137
-configdefault ZMK_USB_MAX_POWER
-    default 180
-endif # ZMK_USB
 
 if !MCUBOOT
 choice MCUBOOT_BOOTLOADER_MODE

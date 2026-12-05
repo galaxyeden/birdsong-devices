@@ -15,8 +15,6 @@ configdefault BT_DIS_MANUF_NAME_STR
   default "skji"
 configdefault BT_DIS_MODEL_NUMBER_STR
   default "gachlilit"
-configdefault ZMK_USB_MAX_POWER
-  default 250 if ZMK_USB
 configdefault BIRDSONG_NAME
   default "גחלילית"
 
@@ -28,8 +26,6 @@ configdefault BT_DIS_MANUF_NAME_STR
   default "skji"
 configdefault BT_DIS_MODEL_NUMBER_STR
   default "birby"
-configdefault ZMK_USB_MAX_POWER
-  default 200 if ZMK_USB
 configdefault BIRDSONG_NAME
   default "birby"
 
