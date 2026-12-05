@@ -46,7 +46,7 @@ configdefault SYSTEM_WORKQUEUE_STACK_SIZE
 
 endif # BIRDSONG_HW_APP_SUPPORT
 
-if BIRDSONG_HW_ZMK
+if BIRDSONG_ZMK
 
 config ZMK_IDLE_TIMEOUT
     int
@@ -55,7 +55,7 @@ config ZMK_IDLE_SLEEP_TIMEOUT
     int
     default 1080000
 
-endif # BIRDSONG_HW_ZMK
+endif # BIRDSONG_ZMK
 
 choice SETTINGS_BACKEND
     default SETTINGS_ZMS if ZMS && FLASH

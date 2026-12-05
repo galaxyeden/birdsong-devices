@@ -1,19 +1,18 @@
-# Copyright (c) 2025 eden ariel and ember ana
+# Copyright (c) 2026 eden ariel and ember ana
 # SPDX-License-Identifier: EUPL-1.2
 
 if SHIELD_COQUETTE_WINGS
 config COQUETTE_ZMK
   bool "enable base features for coquette"
   imply ZMK_BLE
-  imply ZMK_USB
-  imply ZMK_USB_BOOT
+  imply ZMK_USB if USB_DEVICE_STACK_NEXT
+  imply ZMK_USB_BOOT if ZMK_USB
   select ZMK_BLE_PASSKEY_ENTRY if ZMK_BLE
   select ZMK_BLE_EXPERIMENTAL_SEC if ZMK_BLE
   imply ZMK_DISPLAY_BLANK_ON_IDLE if ZMK_DISPLAY
   imply ZMK_HID_INDICATORS
-#   imply USB_DEVICE_STACK
   imply USB_DEVICE_STACK_NEXT
-  depends on BIRDSONG_HW_ZMK && !MCUBOOT
+  depends on BIRDSONG_ZMK && !MCUBOOT
   default y
 
 config COQUETTE_HW_SUPPORT
@@ -31,12 +30,8 @@ config COQUETTE_HW_SUPPORT
   imply STDOUT_CONSOLE
   imply UART_INTERRUPT_DRIVEN
   imply UART_LINE_CTRL
-  imply USB_CDC_ACM
   depends on !MCUBOOT
   default y
-
-config USB_HID_POLL_INTERVAL_MS
-  default 1
 
 if ZMK_RGB_UNDERGLOW
 

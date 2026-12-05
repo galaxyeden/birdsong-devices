@@ -20,7 +20,7 @@
 
 #if IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 #include <display/ls0xx_birdsong.h>
-#endif // IS_ENABLED(DISPLAY_LS0XX_BIRDSONG)
+#endif // IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 
 BUILD_ASSERT(IS_ENABLED(CONFIG_BIRDSONG_HW_API), "no birdsong hardware API");
 #include <birdsong/hw_api.h>
