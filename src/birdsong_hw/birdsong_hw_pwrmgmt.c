@@ -11,7 +11,7 @@
 #include <stdlib.h>
 
 #if CONFIG_BOARD_COQUETTE
-#include <nrfx_clock.h>
+#include <nrfx_clock_hfclk.h>
 #endif //CONFIG_BOARD_COQUETTE
 
 #include <zephyr/bluetooth/bluetooth.h>
@@ -109,7 +109,7 @@ struct birdsong_pwr_stats* bird_pwr           = &birdsong_pwr_stats;
 /*
  * ZMK listener
  */
-#if IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
+#if IS_ENABLED(CONFIG_BIRDSONG_ZMK)
 static int birdsong_pwrmgmt_zmk_event_listener(const zmk_event_t *zmkevent) {
 
   const struct zmk_activity_state_changed *event = as_zmk_activity_state_changed(zmkevent);
@@ -128,7 +128,7 @@ static int birdsong_pwrmgmt_zmk_event_listener(const zmk_event_t *zmkevent) {
 ZMK_LISTENER(birdsong_pwrmgmt_zmk, birdsong_pwrmgmt_zmk_event_listener);
 ZMK_SUBSCRIPTION(birdsong_pwrmgmt_zmk, zmk_activity_state_changed);
 
-#endif //IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
+#endif //IS_ENABLED(CONFIG_BIRDSONG_ZMK)
 
 
 /*
