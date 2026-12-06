@@ -30,6 +30,15 @@
         skji,battery = &vbatt;
         skji,birdsong-powerpath = &bq25186;
         skji,charger = &bq25186;
+        zmk,usb-hid-device = &faygele_hid;
+    };
+
+    faygele_hid: faygele_hid {
+        compatible = "zephyr,hid-device";
+        label = "HID0";
+        protocol-code = "keyboard";
+        in-report-size = <64>;
+        in-polling-period-us = <1000>;
     };
 
     friendly_fishy: friendy_fishy {

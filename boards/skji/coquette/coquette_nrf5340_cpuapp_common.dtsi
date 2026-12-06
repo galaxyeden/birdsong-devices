@@ -16,6 +16,15 @@
 		zephyr,shell-uart = &cdc_acm_console_uart;
 		zephyr,bt-hci = &bt_hci_ipc0;
 		zephyr,display = &coquette_display;
+		zmk,usb-hid-device = &coquette_hid;
+	};
+
+	coquette_hid: coquette_hid {
+		compatible = "zephyr,hid-device";
+		label = "HID0";
+		protocol-code = "keyboard";
+		in-report-size = <64>;
+		in-polling-period-us = <1000>;
 	};
 
 	// bt_nus_console_uart: bt_nus_console_uart {

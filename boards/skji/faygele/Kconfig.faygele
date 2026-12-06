@@ -27,7 +27,7 @@ config BOARD_FAYGELE
 	imply BT_STM32WBA if BT && !MCUBOOT
 	imply BT_CTLR_PHY_2M if BT && !MCUBOOT
 	imply BT_SETTINGS if BT && !MCUBOOT && SETTINGS
-	imply BT_SHELL if SHELL
+	imply BT_SHELL if BT && !MCUBOOT
 	imply CLOCK_CONTROL
     imply CONSOLE if !MCUBOOT
 	imply INPUT if !MCUBOOT
