@@ -183,7 +183,7 @@
         nav {
             bindings = <
 &trans  &kp TAB               &kp N1                 &kp N2                &kp N3          &kp N4            &kp N5                                                        &kp N6                 &kp N7                    &kp N8           &kp N9                  &kp N0                &kp EQUAL                   &trans
-&trans  &tm_noidle LSHFT DEL  &kp LS(Y)              &kp AT                &kp LEFT_ARROW  &kp DOWN_ARROW    &kp LEFT_PARENTHESIS  &kp C_RECORD       &kp LA(LC(LS(F18)))  &kp RIGHT_PARENTHESIS  &kp UP_ARROW              &kp RIGHT_ARROW  &kp HASH                &kp Y                 &tm_noidle RSHFT LS(COMMA)  &trans
+&trans  &tm_noidle LSHFT DEL  &kp LS(Y)              &kp AT                &kp LEFT_ARROW  &kp DOWN_ARROW    &kp LEFT_PARENTHESIS  &kp C_RECORD       &kp LA(LC(LS(F18)))  &kp RIGHT_PARENTHESIS  &kp UP_ARROW              &kp RIGHT_ARROW  &kp HASHKEY             &kp Y                 &tm_noidle RSHFT LS(COMMA)  &trans
                               &tm_noidle LALT CARET  &tm_noidle LGUI AMPS  &kp LS(PERIOD)  &kp LEFT_BRACKET  &kp LEFT_BRACE        &kp LC(RG(SPACE))  &kp LS(ENTER)        &kp RIGHT_BRACE        &kp RIGHT_BRACKET         &kp LS(SLASH)    &tm_noidle RCTRL ASTRK  &tm_noidle RGUI EXCL
                                                                                            &trans            &trans                &trans             &kp ENTER            &trans                 &tm_noidle RALT ESCAPE
                                                                                            &trans            &trans                &trans             &trans               &trans                 &trans
@@ -238,11 +238,11 @@
 // 9
         numpad {
             bindings = <
-&trans  &kp TAB                &msc SCRL_UP           &mkp LCLK             &mmv MOVE_UP    &mkp RCLK        &kp NON_US_HASH                                      &kp KP_NUMLOCK         &kp KP_N7        &kp KP_NUMBER_8  &kp KP_NUMBER_9               &kp KP_NUMBER_0       &tl_shortidle 6 BACKSLASH  &trans
-&trans  &tm_noidle LSHFT AMPS  &msc SCRL_DOWN         &mmv MOVE_LEFT        &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp LEFT_PARENTHESIS  &kp INS          &kp K_CALC    &kp RIGHT_PARENTHESIS  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6               &kp SLASH             &tm_noidle RSHFT QUESTION  &trans
-                               &tm_noidle LALT CARET  &tm_noidle LGUI HASH  &kp PERIOD      &kp COMMA        &kp KP_DIVIDE         &kp KP_ASTERISK  &kp KP_MINUS  &kp KP_PLUS            &kp KP_N1        &kp KP_N2        &tm_noidle RCTRL KP_NUMBER_3  &tm_noidle RGUI EXCL
-                                                                                            &trans           &trans                &trans           &trans        &trans                 &trans
-                                                                                            &trans           &trans                &trans           &trans        &trans                 &trans
+&trans  &kp TAB                &msc SCRL_UP           &mkp LCLK                 &mmv MOVE_UP    &mkp RCLK        &kp NON_US_HASH                                      &kp KP_NUMLOCK         &kp KP_N7        &kp KP_NUMBER_8  &kp KP_NUMBER_9               &kp KP_NUMBER_0       &tl_shortidle 6 BACKSLASH  &trans
+&trans  &tm_noidle LSHFT AMPS  &msc SCRL_DOWN         &mmv MOVE_LEFT            &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &kp LEFT_PARENTHESIS  &kp INS          &kp K_CALC    &kp RIGHT_PARENTHESIS  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6               &kp SLASH             &tm_noidle RSHFT QUESTION  &trans
+                               &tm_noidle LALT CARET  &tm_noidle LGUI HASHKEY   &kp PERIOD      &kp COMMA        &kp KP_DIVIDE         &kp KP_ASTERISK  &kp KP_MINUS  &kp KP_PLUS            &kp KP_N1        &kp KP_N2        &tm_noidle RCTRL KP_NUMBER_3  &tm_noidle RGUI EXCL
+                                                                                                &trans           &trans                &trans           &trans        &trans                 &trans
+                                                                                                &trans           &trans                &trans           &trans        &trans                 &trans
             >;
 
             sensor-bindings =
