@@ -30,6 +30,7 @@
         skji,battery = &vbatt;
         skji,birdsong-powerpath = &bq25186;
         skji,charger = &bq25186;
+        zmk,hid-device = &faygele_hid;
     };
 
     friendly_fishy: friendy_fishy {
@@ -91,6 +92,15 @@
             gpios = <&gpioc 13 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
             label = "status led";
         };
+    };
+
+    faygele_hid: faygele_hid {
+        status = "okay";
+        compatible = "zephyr,hid-device";
+        label = "HID0";
+        protocol-code = "keyboard";
+        in-report-size = <64>;
+        in-polling-period-us = <1000>;
     };
 
     vbatt: vbatt {
