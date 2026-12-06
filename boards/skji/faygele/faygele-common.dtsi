@@ -30,7 +30,7 @@
         skji,battery = &vbatt;
         skji,birdsong-powerpath = &bq25186;
         skji,charger = &bq25186;
-        zmk,hid-device = &faygele_hid;
+        zmk,usb-hid-device = &faygele_hid;
     };
 
     friendly_fishy: friendy_fishy {

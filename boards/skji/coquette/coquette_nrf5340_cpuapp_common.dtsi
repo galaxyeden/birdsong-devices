@@ -16,6 +16,7 @@
 		zephyr,shell-uart = &cdc_acm_console_uart;
 		zephyr,bt-hci = &bt_hci_ipc0;
 		zephyr,display = &coquette_display;
+		zmk,usb-hid-device = &coquette_hid;
 	};
 
 	// bt_nus_console_uart: bt_nus_console_uart {
@@ -30,6 +31,15 @@
 		enable-gpios = <&gpio0 23 (GPIO_ACTIVE_HIGH)>;
 		#power-domain-cells = <0>;
 		zephyr,pm-device-runtime-auto;
+	};
+
+	coquette_hid: coquette_hid {
+		status = "okay";
+		compatible = "zephyr,hid-device";
+		label = "HID0";
+		protocol-code = "keyboard";
+		in-report-size = <64>;
+		in-polling-period-us = <1000>;
 	};
 
 	left_encoder: left_encoder {

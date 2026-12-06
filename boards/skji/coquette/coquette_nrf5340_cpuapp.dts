@@ -10,14 +10,6 @@
 / {
 	model = "skji coquette nRF5340 CPUAPP";
 	compatible = "skji,coquette-nrf5340-cpuapp";
-	coquette_hid: coquette_hid {
-		status = "okay";
-		compatible = "zephyr,hid-device";
-		label = "HID0";
-		protocol-code = "keyboard";
-		in-report-size = <64>;
-		in-polling-period-us = <1000>;
-	};
 	chosen {
 		zephyr,sram = &sram0_image;
 		zephyr,flash = &flash0;
@@ -25,7 +17,6 @@
 		zephyr,sram-secure-partition = &sram0_s;
 		zephyr,sram-non-secure-partition = &sram0_ns;
 		zephyr,boot-mode = &boot_mode0;
-		zmk,hid-device = &coquette_hid;
 	};
 };
 
