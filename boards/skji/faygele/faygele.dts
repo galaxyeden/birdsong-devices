@@ -1,8 +1,7 @@
 /*
  * Copyright (c) 2026 eden ariel
- * Copyright (c) 2025 STMicroelectronics
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: EUPL-1.2
  */
 
 /dts-v1/;
@@ -15,10 +14,10 @@
         zephyr,code-partition = &slot0_partition;
     };
 
-    /* Exclude the final 0x20 bytes reserved for the PM_S2RAM marker,
+    /* Exclude the final 0x21 bytes for the PM_S2RAM marker and boot mode,
      */
     sram0: memory@20000000 {
-        reg = <0x20000000 (DT_SIZE_K(448) - 0x20)>;
+        reg = <0x20000000 (DT_SIZE_K(448) - 0x21)>;
     };
 
     /* Reserve a fixed retained RAM window for the S2RAM CPU context so both
@@ -34,25 +33,25 @@
     /* one-byte region for boot mode
      */
 
-    // sram@2006ffdf {
-    //     compatible = "zephyr,memory-region", "mmio-sram";
-    //     reg = <0x2006ffdf 0x1>;
-    //     zephyr,memory-region = "RetainedMem";
-    //     status = "okay";
-    //
-    //     retainedmem {
-    //         compatible = "zephyr,retained-ram";
-    //         status = "okay";
-    //         #address-cells = <1>;
-    //         #size-cells = <1>;
-    //
-    //         retention0: retention@0 {
-    //             compatible = "zephyr,retention";
-    //             status = "okay";
-    //             reg = <0x0 0x1>;
-    //         };
-    //     };
-    // };
+    sram@2006ffdf {
+        compatible = "zephyr,memory-region", "mmio-sram";
+        reg = <0x2006ffdf 0x1>;
+        zephyr,memory-region = "RetainedMem";
+        status = "okay";
+
+        retainedmem {
+            compatible = "zephyr,retained-ram";
+            status = "okay";
+            #address-cells = <1>;
+            #size-cells = <1>;
+
+            retention0: retention@0 {
+                compatible = "zephyr,retention";
+                status = "okay";
+                reg = <0x0 0x1>;
+            };
+        };
+    };
 };
 
 &rng {
@@ -68,45 +67,19 @@
         boot_partition: partition@0 {
             compatible = "zephyr,mapped-partition";
             label = "mcuboot";
-            reg = <0x00000000 DT_SIZE_K(64)>;
+            reg = <0x00000000 DT_SIZE_K(96)>;
         };
 
         slot0_partition: partition@10000 {
             compatible = "zephyr,mapped-partition";
             label = "image-0";
-            reg = <0x00010000 DT_SIZE_K(960)>;
-        };
-
-        slot1_partition: partition@100000 {
-            compatible = "zephyr,mapped-partition";
-            label = "image-1";
-            reg = <0x00100000 DT_SIZE_K(968)>;
+            reg = <0x00018000 DT_SIZE_K(1824)>;
         };
 
         storage_partition: partition@1f2000 {
             compatible = "zephyr,mapped-partition";
             label = "storage";
-            reg = <0x001f2000 DT_SIZE_K(56)>;
+            reg = <0x001f2000 DT_SIZE_K(128)>;
         };
-
-        // slot0_partition: partition@10000 {
-        //     compatible = "zephyr,mapped-partition";
-        //     label = "image-0";
-        //     reg = <0x00010000 DT_SIZE_K(1728)>;
-        // };
-        //
-        // storage_partition: partition@1c0000 {
-        //     compatible = "zephyr,mapped-partition";
-        //     label = "storage";
-        //     reg = <0x001c0000 DT_SIZE_K(256)>;
-        // };
     };
 };
-
-// &mco1 {
-//     status = "okay";
-//     clocks = <&rcc STM32_SRC_LSE MCO1_SEL(MCO_SEL_LSE)>;
-//     prescaler = <MCO1_PRE(MCO_PRE_DIV_2)>;
-//     pinctrl-0 = <&rcc_mco_pa8>;
-//     pinctrl-names = "default";
-// };

@@ -5,7 +5,7 @@
 
 config BOARD_FAYGELE
 	select ARM_MPU
-	imply BIRDSONG_CONTROLLER
+	imply BIRDSONG_CONTROLLER if !MCUBOOT
     select BOARD_LATE_INIT_HOOK
 	select CHARGER if !MCUBOOT
     select CLOCK_CONTROL
@@ -22,17 +22,17 @@ config BOARD_FAYGELE
 	imply ADC if !MCUBOOT
 	imply ADC_SHELL if !MCUBOOT
  	imply BIRDSONG_HW_SHELL if !MCUBOOT
+ 	imply BOOTLOADER_MCUBOOT if !MCUBOOT
  	imply BT if !MCUBOOT
 	imply BT_STM32WBA if BT && !MCUBOOT
 	imply BT_CTLR_PHY_2M if BT && !MCUBOOT
 	imply BT_SETTINGS if BT && !MCUBOOT && SETTINGS
-	imply BT_SHELL
+	imply BT_SHELL if SHELL
 	imply CLOCK_CONTROL
     imply CONSOLE if !MCUBOOT
 	imply INPUT if !MCUBOOT
 	imply LED if !MCUBOOT
 	imply MULTITHREADING
-  	imply PM if !MCUBOOT
  	imply PM_DEVICE if !MCUBOOT
 	imply REBOOT
 	imply RETAINED_MEM
@@ -40,9 +40,9 @@ config BOARD_FAYGELE
 	imply RETENTION_BOOT_MODE
  	imply SENSOR if !MCUBOOT
 	imply SERIAL
-	imply SHELL
+	imply SHELL if !MCUBOOT
 	imply SETTINGS_SHELL if SHELL
-	imply SPI
+	imply SPI if !MCUBOOT
 	imply SPI_SHELL if SHELL
 	imply UART_CONSOLE if CONSOLE
     imply UART_INTERRUPT_DRIVEN if SERIAL

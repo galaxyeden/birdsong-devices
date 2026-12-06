@@ -1,5 +1,5 @@
 /*
-* Copyright (c) 2025 eden ariel and ember ana
+* Copyright (c) 2026 eden ariel and ember ana
 *
 * SPDX-License-Identifier: EUPL-1.2
 */
@@ -7,6 +7,7 @@
 / {
   chosen {
     zephyr,display = &coquette_display;
+    zmk,hid-device = &coquette_hid;
   };
   fireflies_argb: fireflies_argb {
     compatible = "skji,fireflies-led-wrapper";
@@ -22,6 +23,13 @@
     gpio-map-pass-thru = <0 0x3f>;
     gpio-map = <0 0 &coquette_ffc 14 0>,
     <1 0 &coquette_ffc 15 0>;
+  };
+  coquette_hid: coquette_hid {
+    compatible = "zephyr,hid-device";
+    label = "HID0";
+    protocol-code = "keyboard";
+    in-report-size = <64>;
+    in-polling-period-us = <1000>;
   };
   aliases {
     ffglow = &lp5814;

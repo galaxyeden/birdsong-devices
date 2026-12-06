@@ -24,7 +24,7 @@
         zephyr,flash = &flash0;
         zephyr,console = &cdc_acm_console_uart;
         zephyr,shell-uart = &cdc_acm_console_uart;
-        // zephyr,boot-mode = &retention0;
+        zephyr,boot-mode = &retention0;
         zephyr,settings-partition = &storage_partition;
         zephyr,system-timer = &lptim1;
         skji,battery = &vbatt;

@@ -4,3 +4,16 @@
  *
  * SPDX-License-Identifier: EUPL-1.2
  */
+
+/ {
+    chosen {
+        zmk,hid-device = &faygele_hid;
+    };
+    faygele_hid: faygele_hid {
+        compatible = "zephyr,hid-device";
+        label = "HID0";
+        protocol-code = "keyboard";
+        in-report-size = <64>;
+        in-polling-period-us = <1000>;
+    };
+};
