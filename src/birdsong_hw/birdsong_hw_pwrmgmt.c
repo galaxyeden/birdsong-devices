@@ -54,10 +54,10 @@ LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 #endif // IS_ENABLED(CONFIG_LS0XX_BIRDSONG)
 
 // if ZMK is being used as the application firmware, subscribe to ZMK events to determine idle state
-#if IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
+#if IS_ENABLED(CONFIG_BIRDSONG_ZMK)
 #include <zmk/events/activity_state_changed.h>
 #include <zmk/activity.h>
-#endif // IS_ENABLED(CONFIG_BIRDSONG_HW_ZMK)
+#endif // IS_ENABLED(CONFIG_BIRDSONG_ZMK)
 
 #if DT_HAS_CHOSEN(skji_charger)
 #if DT_NODE_HAS_STATUS_OKAY(DT_CHOSEN(skji_charger))
