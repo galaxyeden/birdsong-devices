@@ -47,7 +47,7 @@
         , <FRIENDLY_FISHY_11 0 &gpiod 14 0>  /* gpio0 */
         , <FRIENDLY_FISHY_12 0 &gpiob 1 0>  /* sda */
         , <FRIENDLY_FISHY_13 0 &gpioa 3 0>  /* row_3 */
-        , <FRIENDLY_FISHY_14 0 &gpioa 20 0>  /* row_4 */
+        , <FRIENDLY_FISHY_14 0 &gpioa 2 0>  /* row_4 */
         , <FRIENDLY_FISHY_15 0 &gpioa 4 0>  /* row_2 */
         , <FRIENDLY_FISHY_16 0 &gpioa 15 0>  /* row_5 */
         , <FRIENDLY_FISHY_17 0 &gpioa 5 0>  /* col_g */

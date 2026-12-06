@@ -9,8 +9,6 @@ config BIRDSONG_CONTROLLER
     select BT_SMP_SC_ONLY if BT
     select FPU if CPU_HAS_FPU
     select FPU_SHARING if CPU_HAS_FPU
-    select FLASH
-    select FLASH_MAP
     select GPIO
     select MULTITHREADING
     imply ADC if BIRDSONG_HW_PWRMGMT
@@ -25,6 +23,8 @@ config BIRDSONG_CONTROLLER
     imply BT_PERIPHERAL if BT
     imply BT_SETTINGS if BT && SETTINGS
     imply CLOCK_CONTROL
+    imply FLASH
+    imply FLASH_MAP
     imply HWINFO
     imply I2C
     imply INPUT if !MCUBOOT
@@ -111,6 +111,7 @@ config BIRDSONG_HW_SHELL
     imply SENSOR_SHELL if SENSOR && SHELL
     imply SERIAL if USB_DEVICE_STACK_NEXT
     imply SETTINGS_SHELL if SETTINGS
+    imply SHELL_BACKEND_SERIAL_CHECK_DTR
     imply SHELL_TAB
     imply SHELL_TAB_AUTOCOMPLETION
     imply STDOUT_CONSOLE if CONSOLE
@@ -141,7 +142,6 @@ config BIRDSONG_ZMK
     imply ZMK_USB
     imply ZMK_BLE
     imply ZMK_BLE_PASSKEY_ENTRY
-    imply ZMK_USB_BOOT
     imply ZMK_HID_INDICATORS
     imply ZMK_PM_SOFT_OFF
     imply ZMK_SLEEP

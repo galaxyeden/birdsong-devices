@@ -6,7 +6,6 @@ config COQUETTE_ZMK
   bool "enable base features for coquette"
   imply ZMK_BLE
   imply ZMK_USB
-  imply ZMK_USB_BOOT if ZMK_USB
   select ZMK_BLE_PASSKEY_ENTRY if ZMK_BLE
   select ZMK_BLE_EXPERIMENTAL_SEC if ZMK_BLE
   imply ZMK_DISPLAY_BLANK_ON_IDLE if ZMK_DISPLAY
