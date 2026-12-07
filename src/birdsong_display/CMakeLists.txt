@@ -1,5 +1,5 @@
 # Copyright (c) 2025 eden ariel and ember ana
-# https://codeberg.org/birdsong
+# https://birdsong.club
 # SPDX-License-Identifier: EUPL-1.2
 
 target_sources_ifdef(CONFIG_BIRDSONG_DISPLAY_BATTERY app PRIVATE widgets/birdbat_widget.c)
