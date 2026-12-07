@@ -25,8 +25,8 @@ configdefault BT_MAX_PAIRED
     default 5
 
 choice BT_CTLR_TX_PWR
-    default BT_CTLR_TX_PWR_PLUS_3 if SOC_COMPATIBLE_NRF53X
-    default BT_CTLR_TX_PWR_PLUS_4 if SOC_COMPATIBLE_NRF52X
+    default BT_CTLR_TX_PWR_0 if SOC_COMPATIBLE_NRF53X
+    default BT_CTLR_TX_PWR_0 if SOC_COMPATIBLE_NRF52X
 endchoice # BT_CTLR_TX_PWR
 endif # BT
 
