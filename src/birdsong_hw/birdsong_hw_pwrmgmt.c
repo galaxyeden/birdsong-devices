@@ -342,9 +342,9 @@ void birdsong_update_battery_status_handler(struct k_work* work) {
   bird_pwr->mv          = sensor_value_to_milli(&bird_pwr->bat_voltage);
   bird_pwr->bat_percent = mv_to_lion_percent(bird_pwr->mv);
 
-  if (bird_pwr->bat_percent > 90 && !bird_pwr->pg) {
+  if (bird_pwr->bat_percent > 86 && !bird_pwr->pg) {
     bird_pwr->indicator = BATTERY_4_4;
-  } else if (bird_pwr->bat_percent > 69 && !bird_pwr->pg) {
+  } else if (bird_pwr->bat_percent > 54 && !bird_pwr->pg) {
     bird_pwr->indicator = BATTERY_3_4;
   } else if (bird_pwr->bat_percent > 36 && !bird_pwr->pg) {
     bird_pwr->indicator = BATTERY_2_4;
