@@ -60,15 +60,13 @@ int birdsong_send_display_update(enum birdsong_display_ctrl_cmd command) {
 };
 
 int birdsong_set_display_vcom(int ms) {
-#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
   int vcom = ms > LS0XX_MAX_VCOM_MSEC ? LS0XX_MAX_VCOM_MSEC : ms <= 0 ? 1 : ms;
   int ret;
   ret = ls0xx_set_vcom_interval(vcom);
   birds_disp_set->vcom_interval = vcom;
 #if IS_ENABLED(CONFIG_BIRDSONG_HW_SETTINGS)
   k_timer_start(&bird_sketch_save_time, K_MSEC(36000), K_NO_WAIT);
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_INDEPENDENT_SETTINGS)
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_HW_SETTINGS)
   return 0;
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
   return -ENOTSUP;
 };
