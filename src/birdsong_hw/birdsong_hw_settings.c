@@ -15,6 +15,7 @@
 #include <zephyr/init.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/settings/settings.h>
 #include <zephyr/sys/printk.h>
 #include <zephyr/sys/util.h>
 
@@ -28,10 +29,10 @@ BUILD_ASSERT(IS_ENABLED(CONFIG_BIRDSONG_HW_API), "no birdsong hardware API");
 
 LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
-#if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+#if IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 extern struct birdsong_display_settings  birds_display_set;
 extern struct birdsong_display_settings* birds_disp_set;
-#endif // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+#endif // IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 
 static int direct_value_loader(const char* name, size_t len,
                                settings_read_cb read_cb, void* cb_arg,
@@ -75,7 +76,7 @@ static int load_value(const char* name, void* dest, size_t len) {
   return ret;
 };
 
-#if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+#if IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 static int bird_sketch_save() {
   int ret;
   ret = settings_save_one("birdsong/sketch", &birds_display_set,
@@ -85,9 +86,9 @@ static int bird_sketch_save() {
   };
   return ret;
 };
-#endif // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+#endif // IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 
-#if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+#if IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 static int bird_sketch_load() {
   int ret;
   ret = load_value("birdsong/sketch", &birds_display_set,
@@ -97,16 +98,16 @@ static int bird_sketch_load() {
   };
   return ret;
 };
-#endif // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+#endif // IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 
 void bird_sketch_save_handler(struct k_work* work) {
-#if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+#if IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
   int ret;
   ret = bird_sketch_save();
   if (ret < 0) {
     LOG_ERR("save display settings failed, err: %d", ret);
   };
-#endif // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+#endif // IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 };
 
 K_WORK_DEFINE(bird_sketch_save_work, bird_sketch_save_handler);
@@ -124,16 +125,14 @@ static int birds_ind_settings_init() {
     printk("settings subsys initialization: fail (err %d)\n", ret);
     return ret;
   }
-#if IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+#if IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
   ret = bird_sketch_load();
-#if IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
   int vcom = birds_disp_set->vcom_interval;
   if (vcom > 0) {
     vcom = vcom > LS0XX_MAX_VCOM_MSEC ? LS0XX_MAX_VCOM_MSEC : vcom; 
     ret = ls0xx_set_vcom_interval(vcom);
   }
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_LS0XX_DYNAMIC_VCOM)
-#endif // IS_ENABLED(CONFIG_BIRDSONG_DISPLAY)
+#endif // IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
   return ret;
 };
 
