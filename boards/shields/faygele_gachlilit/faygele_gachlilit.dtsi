@@ -38,6 +38,7 @@
         , <&friendly_fishy FRIENDLY_FISHY_20 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>
         ;
         col-drive-inactive;
+        idle-mode = "interrupt";
         settle-time-us = <36>;
         no-ghostkey-check;
         debounce-down-ms = <1>;
@@ -56,6 +57,8 @@
     };
     */
 
+// disabling due to interrupt conflict, will use only for mcuboot
+/*
     keeb_buttons: keeb-buttons {
         status = "okay";
         compatible = "gpio-keys";
@@ -65,22 +68,23 @@
             zephyr,code = <INPUT_KEY_SLEEP>;
         };
         debounce-interval-ms = <18>;
-    };
+    };*/
 
     aliases {
         led0 = &led0;
         bootloader-led0 = &led0;
         mcuboot-led0 = &led0;
-        sw0 = &button0;
-        mcuboot-button0 = &button0;
+        // sw0 = &button0;
+        // mcuboot-button0 = &button0;
     };
 };
 
+// disable encoders, a solution is needed for a pin conflict
 left_encoder: &left_encoder {
-    status = "okay";
+    status = "disabled";
 };
 right_encoder: &right_encoder {
-    status = "okay";
+    status = "disabled";
 };
 &spi2 {
     status = "okay";

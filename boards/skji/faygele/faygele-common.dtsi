@@ -61,7 +61,7 @@
         , <FRIENDLY_FISHY_25 0 &gpioa 8 0>  /* row_0 */
         , <FRIENDLY_FISHY_26 0 &gpioc 5 0>  /* col_d */
         , <FRIENDLY_FISHY_27 0 &gpioa 9 0>  /* row_1 */
-        , <FRIENDLY_FISHY_28 0 &gpioe 2 0>  /* col_a or sai_sck */
+        , <FRIENDLY_FISHY_28 0 &gpioa 7 0>  /* col_a or sai_sck */
         , <FRIENDLY_FISHY_29 0 &gpiob 13 0>  /* spi2_sck */
         , <FRIENDLY_FISHY_30 0 &gpiob 12 0>  /* col_f or sai_sd */
         , <FRIENDLY_FISHY_31 0 &gpiob 14 0>  /* spi2_miso */
@@ -74,16 +74,6 @@
         , <FRIENDLY_FISHY_38 0 &gpioe 0 0>  /* gpio4 */
         , <FRIENDLY_FISHY_39 0 &gpiob 11 0>  /* spi2_rdy or vsync */
         ;
-    };
-
-    gpio_keys {
-        compatible = "gpio-keys";
-
-        boot_test_pad: test_0 {
-            label = "boot test pad";
-            gpios = <&gpioh 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-            zephyr,code = <INPUT_KEY_0>;
-        };
     };
 
     leds {
@@ -132,8 +122,6 @@
     };
 
     aliases {
-        sw0 = &boot_test_pad;
-        mcuboot-button0 = &boot_test_pad;
         mcuboot-led0 = &led0;
         die-temp0 = &die_temp;
     };
