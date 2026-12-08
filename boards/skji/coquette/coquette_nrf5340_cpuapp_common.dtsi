@@ -19,12 +19,6 @@
 		zmk,usb-hid-device = &coquette_hid;
 	};
 
-	// bt_nus_console_uart: bt_nus_console_uart {
-	// 	compatible = "zephyr,nus-uart";
-	// 	rx-fifo-size = <1024>;
-	// 	tx-fifo-size = <1024>;
-	// };
-
 	argb_power: argb_power {
 		status = "okay";
 		compatible = "power-domain-gpio";
@@ -76,11 +70,7 @@
     compatible = "skji,mcuboot-matrix-drive";
     gpios = <&coquette_ffc 17 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
   };
-	// uart-bridge {
-	// 	status = "okay";
-	// 	compatible = "zephyr,uart-bridge";
-	// 	peers = <&cdc_acm_console_uart &bt_nus_console_uart>;
-	// };
+
 };
 
 &vregmain {
