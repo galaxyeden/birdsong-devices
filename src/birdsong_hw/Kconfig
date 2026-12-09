@@ -19,7 +19,7 @@ config BIRDSONG_BATTERY_REPORT_INT
 
 config BIRDSONG_HW_API
     bool "enable birdsong hardware control API"
-    depends on BIRDSONG_CONTROLLER
+    depends on BIRDSONG_CONTROLLER && (BIRDSONG || BIRDSONG_ZMK)
     default y
 
 config BIRDSONG_SHELL_CLOCK
