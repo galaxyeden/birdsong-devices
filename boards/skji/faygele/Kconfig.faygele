@@ -32,7 +32,6 @@ config BOARD_FAYGELE
 	imply INPUT if !MCUBOOT
 	imply LED if !MCUBOOT
 	imply MULTITHREADING
-	imply PM if !MCUBOOT
  	imply PM_DEVICE if !MCUBOOT
 	imply REBOOT
 	imply RETAINED_MEM
