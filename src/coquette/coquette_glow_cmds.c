@@ -7,7 +7,7 @@
  */
 
 #include <coquette/coquette_glow_cmds.h>
-#include <led/lp5814.h>
+#include <led/lp5814_birdsong.h>
 
 #include <math.h>
 #include <stdio.h>
@@ -28,13 +28,13 @@
 static const struct device* cqglow = DEVICE_DT_GET(DT_ALIAS(ffglow));
 static const struct device* i2cglow =
     DEVICE_DT_GET(DT_PARENT(DT_ALIAS(ffglow)));
-#elif DT_HAS_COMPAT_STATUS_OKAY(ti_lp5814);
+#elif DT_HAS_COMPAT_STATUS_OKAY(ti_lp5814_birdsong);
 static const struct device* cqglow =
     DEVICE_DT_GET(DT_COMPAT_GET_ANY_STATUS_OKAY(ti_lp5814));
 static const struct device* i2cglow =
     DEVICE_DT_GET(DT_PARENT(DT_COMPAT_GET_ANY_STATUS_OKAY(ti_lp5814)));
 #else
-#error "coquette glow commands require a compatible lp5814 driver"
+#error "coquette glow commands require a compatible lp5814 birdsong driver"
 #endif  // DT_NODE_EXISTS(DT_ALIAS(ffglow))
 
 // settings

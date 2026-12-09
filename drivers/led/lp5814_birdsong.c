@@ -8,9 +8,9 @@
  * SPDX-License-Identifier: EUPL-1.2
  */
 
-#define DT_DRV_COMPAT ti_lp5814
+#define DT_DRV_COMPAT ti_lp5814_birdsong
 
-#include <led/lp5814.h>
+#include <led/lp5814_birdsong.h>
 
 #include <math.h>
 #include <stdio.h>

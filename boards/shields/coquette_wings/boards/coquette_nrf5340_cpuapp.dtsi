@@ -30,7 +30,7 @@
 
 &i2c1 {
   lp5814: lp5814@2c {
-    compatible = "ti,lp5814";
+    compatible = "ti,lp5814-birdsong";
     status = "okay";
     reg = <0x2c>;
     log-scale-en;

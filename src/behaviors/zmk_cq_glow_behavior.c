@@ -43,9 +43,9 @@ struct cq_glow_state* glow_st = &glow_state;
 
 #if DT_NODE_EXISTS(DT_ALIAS(ffglow))
 static const struct device* cqglow = DEVICE_DT_GET(DT_ALIAS(ffglow));
-#elif DT_HAS_COMPAT_STATUS_OKAY(ti_lp5814);
+#elif DT_HAS_COMPAT_STATUS_OKAY(ti_lp5814_birdsong);
 static const struct device* cqglow =
-    DEVICE_DT_GET(DT_COMPAT_GET_ANY_STATUS_OKAY(ti_lp5814));
+    DEVICE_DT_GET(DT_COMPAT_GET_ANY_STATUS_OKAY(ti_lp5814_birdsong));
 #else
 #error "coquette glow commands require a compatible lp5814 driver"
 #endif  // DT_NODE_EXISTS(DT_ALIAS(ffglow))

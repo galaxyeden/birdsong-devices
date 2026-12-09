@@ -4,7 +4,7 @@
 description: |
   TI LP5814 device driver for coquette keyboard (limited functionality)
 
-compatible: "ti,lp5814"
+compatible: "ti,lp5814-birdsong"
 
 include: [led-controller.yaml, i2c-device.yaml]
 
