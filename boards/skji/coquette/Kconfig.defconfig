@@ -30,8 +30,8 @@ configdefault BT_DIS_PNP_VID
     default 0x25F1
 configdefault BT_DIS_PNP_PID
     default 0x137
-configdefault USB_MAX_POWER
-    default 180
+configdefault BT_DIS_PNP_VID_SRC
+    default 2
 
 if !MCUBOOT
 choice MCUBOOT_BOOTLOADER_MODE

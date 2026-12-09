@@ -23,6 +23,8 @@ configdefault BT_DIS_PNP_VID
     default 0x25F1
 configdefault BT_DIS_PNP_PID
     default 0x137
+configdefault BT_DIS_PNP_VID_SRC
+    default 2
 configdefault CDC_ACM_SERIAL_VID
     default 0x25F1
 configdefault CDC_ACM_SERIAL_PID
@@ -32,14 +34,6 @@ configdefault CDC_ACM_SERIAL_PRODUCT_STRING
 configdefault CDC_ACM_SERIAL_MANUFACTURER_STRING
     default "skji"
 configdefault CDC_ACM_SERIAL_MAX_POWER
-    default 250
-configdefault USB_DEVICE_MANUFACTURER
-    default "skji"
-configdefault USB_DEVICE_VID
-    default 0x25F1
-configdefault USB_DEVICE_PID
-    default 0x137
-configdefault USB_MAX_POWER
     default 250
 configdefault UART_INTERRUPT_DRIVEN
     default y
