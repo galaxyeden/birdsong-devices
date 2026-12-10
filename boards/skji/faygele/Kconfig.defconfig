@@ -43,20 +43,7 @@ configdefault BT_DIS_HW_REV_STR
     default "skji faygele controller 1.0"
 configdefault BT_DIS_SW_REV_STR
     default "birdsong test application"
-# configdefault UDC_BUF_POOL_SIZE
-#     default 4096
-# configdefault USBD_CDC_ACM_STACK_SIZE
-#     default 2048
-# configdefault SYSTEM_WORKQUEUE_STACK_SIZE
-#     default 4096
-# configdefault MAIN_STACK_SIZE
-#     default 4096
-# configdefault HEAP_MEM_POOL_SIZE
-#     default 1024
-# configdefault STM32WBA_BLE_CTLR_THREAD_STACK_SIZE
-#     default 2048
-# configdefault STM32WBA_FLASH_MNGR_THREAD_STACK_SIZE
-#     default 2048
+
 
 if !MCUBOOT
 choice MCUBOOT_BOOTLOADER_MODE
