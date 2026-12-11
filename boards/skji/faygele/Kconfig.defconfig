@@ -44,7 +44,6 @@ configdefault BT_DIS_HW_REV_STR
 configdefault BT_DIS_SW_REV_STR
     default "birdsong test application"
 
-
 if !MCUBOOT
 choice MCUBOOT_BOOTLOADER_MODE
     default MCUBOOT_BOOTLOADER_MODE_SINGLE_APP

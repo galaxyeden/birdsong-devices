@@ -73,13 +73,13 @@
         slot0_partition: partition@18000 {
             compatible = "zephyr,mapped-partition";
             label = "image-0";
-            reg = <0x00018000 DT_SIZE_K(1824)>;
+            reg = <0x00018000 DT_SIZE_K(1896)>;
         };
 
-        storage_partition: partition@1e0000 {
+        storage_partition: partition@1f2000 {
             compatible = "zephyr,mapped-partition";
+            reg = <0x001f0000 DT_SIZE_K(56)>;
             label = "storage";
-            reg = <0x001e0000 DT_SIZE_K(128)>;
         };
     };
 };
