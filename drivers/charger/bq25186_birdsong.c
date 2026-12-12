@@ -28,6 +28,10 @@ static const struct device* const chgdev = DEVICE_DT_GET(DT_NODELABEL(bq25186));
 static const struct device*       chgi2c =
     DEVICE_DT_GET(DT_PARENT(DT_NODELABEL(bq25186)));
 
+#if IS_ENABLED(CONFIG_BIRDSONG_VBUS_REPORTING)
+extern struct birdsong_pwr_stats* bird_pwr;
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_VBUS_REPORTING)
+
 static void bq25186_interrupt_work_handler(struct k_work* work) {
   int ret;
   ret = i2c_reg_read_byte(chgi2c, BQ25186_I2C_ADDR, BQ25186_STAT1,
@@ -515,7 +519,9 @@ static int bq25186_init(const struct device* dev) {
     chg_stat->pg = true;
   } else
     chg_stat->pg = false;
-
+#if IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
+  bird_pwr->pg = chg_stat->pg;
+#endif // IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
   chg_stat->config_completed = true;
   LOG_INF("bq25186 successfully configured");
   return 0;
