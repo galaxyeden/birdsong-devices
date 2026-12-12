@@ -254,7 +254,7 @@
 &adc4_common {
     st,adc-prescaler = <4>;
     status = "okay";
-    vref-mv = <1836>;
+    vref-mv = <1828>;
 };
 
 &adc4 {

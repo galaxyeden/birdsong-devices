@@ -6,11 +6,17 @@ menu "birdsong extra features"
 config BIRDSONG_HW_PWRMGMT
     bool "birdsong hw power management subsys"
     depends on !MCUBOOT && BIRDSONG_CONTROLLER && CHARGER && BT
+    select ADC
     select BT_BAS
     select BT_BAS_BLS
     select BT_DIS
+    select PM_DEVICE_RUNTIME
     select SENSOR
     default y
+
+config BIRDSONG_PWRMGMT_INIT_PRIO
+    int "init priority for power management"
+    default 90
 
 config BIRDSONG_BATTERY_REPORT_INT
     int "interval to send BAS report and update screen icon"

@@ -14,6 +14,8 @@
 #include <nrfx_clock_hfclk.h>
 #endif //CONFIG_BOARD_COQUETTE
 
+#include <zephyr/drivers/adc.h>
+#include <zephyr/drivers/adc/voltage_divider.h>
 #include <zephyr/bluetooth/bluetooth.h>
 #include <zephyr/bluetooth/services/bas.h>
 #include <zephyr/bluetooth/hci.h>
@@ -79,7 +81,8 @@ static const struct device* const cqbtns = DEVICE_DT_GET(DT_NODELABEL(buttons));
 
 #if DT_HAS_CHOSEN(skji_battery)
 static const struct device* const skji_battery =
-    DEVICE_DT_GET(DT_CHOSEN(skji_battery));
+    DEVICE_DT_GET(DT_CHOSEN(skji_battery));;
+static const struct voltage_divider_dt_spec vdiv = VOLTAGE_DIVIDER_DT_SPEC_GET(DT_CHOSEN(skji_battery));
 #endif  // DT_HAS_CHOSEN(skji_battery)
 
 #if DT_HAS_CHOSEN(skji_fireflies_argb_pwr)
@@ -329,6 +332,14 @@ void birdsong_update_battery_status_handler(struct k_work* work) {
 #endif  // DT_HAS_CHOSEN(skji_charger)
 
 #if DT_HAS_CHOSEN(skji_battery)
+  ret = pm_device_runtime_get(vdiv.port.dev);
+  if (ret < 0 && ret != -EALREADY) {
+    LOG_ERR_PM_DEVICE_RUNTIME_GET(vdiv.port.dev, ret);
+  };
+  k_msleep(20);
+  if (!device_is_ready(skji_battery)) {
+    LOG_ERR("battery voltage divider is not ready");
+  };
   ret = sensor_sample_fetch(skji_battery);
   if (ret < 0) {
     LOG_ERR("failed to sample battery sensor %d", ret);
@@ -338,7 +349,10 @@ void birdsong_update_battery_status_handler(struct k_work* work) {
   if (ret < 0) {
     LOG_ERR("failed to get battery voltage %d", ret);
   };
-
+  pm_device_runtime_put(vdiv.port.dev);
+  if (ret < 0 && ret != -EALREADY) {
+    LOG_ERR_PM_DEVICE_RUNTIME_PUT(vdiv.port.dev, ret);
+  };
   bird_pwr->mv          = sensor_value_to_milli(&bird_pwr->bat_voltage);
   bird_pwr->bat_percent = mv_to_lion_percent(bird_pwr->mv);
 
@@ -414,13 +428,9 @@ static int birdsong_pwrmgmt_init(void) {
 #if CHARGER_IS_BQ25186
   k_work_submit(&birdsong_morning_work);
 #endif  // CHARGER_IS_BQ25186
-#if DT_HAS_CHOSEN(skji_battery)
-  if (!device_is_ready(skji_battery)) {
-    LOG_ERR("battery voltage divider is not ready");
-  };
-#endif  // DT_HAS_CHOSEN(skji_battery)
+
   k_timer_start(&birdbat_checkin, K_MSEC(1100), K_SECONDS(CONFIG_BIRDSONG_BATTERY_REPORT_INT));
   return 0;
 };
 
-SYS_INIT(birdsong_pwrmgmt_init, APPLICATION, CONFIG_APPLICATION_INIT_PRIORITY);
+SYS_INIT(birdsong_pwrmgmt_init, APPLICATION, CONFIG_BIRDSONG_PWRMGMT_INIT_PRIO);

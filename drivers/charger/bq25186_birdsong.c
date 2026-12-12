@@ -10,6 +10,7 @@
 #define DT_DRV_COMPAT ti_bq25186_birdsong
 
 #include <charger/bq25186_birdsong.h>
+#include <birdsong/hw_pwrmgmt.h>
 
 LOG_MODULE_REGISTER(bq25186, CONFIG_CHARGER_LOG_LEVEL);
 
@@ -65,12 +66,12 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
   else {
     chg_stat->pg = true;
   };
-#if IS_ENABLED(BIRDSONG_VBUS_REPORTING)
+#if IS_ENABLED(CONFIG_BIRDSONG_VBUS_REPORTING)
   ret = birdsong_report_vbus(chg_stat->pg);
   if (ret < 0) {
     LOG_ERR("unable to report VBUS status, err: %d", ret);
   };
-#endif // IS_ENABLED(BIRDSONG_VBUS_REPORTING)
+#endif // IS_ENABLED(CONFIG_BIRDSONG_VBUS_REPORTING)
 };
 
 K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_work, bq25186_interrupt_work_handler);
@@ -514,6 +515,7 @@ static int bq25186_init(const struct device* dev) {
     chg_stat->pg = true;
   } else
     chg_stat->pg = false;
+
   chg_stat->config_completed = true;
   LOG_INF("bq25186 successfully configured");
   return 0;

@@ -155,6 +155,7 @@ config BIRDSONG_SHELL_INIT_PRI
 config BIRDSONG_VBUS_REPORTING
     bool "enable VBUS reporting for compatible apps"
     depends on BIRDSONG_CHARGER_PG && BIRDSONG_HW_PWRMGMT
+    default y if BIRDSONG || BIRDSONG_ZMK
     default n
 
 endmenu # "birdsong hardware features"
