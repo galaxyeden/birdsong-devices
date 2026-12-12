@@ -209,6 +209,7 @@
         reg = <0x14>;
         status = "okay";
         enable-gpios = <&gpiod 5 (GPIO_ACTIVE_HIGH)>;
+        zephyr,pm-device-runtime-auto;
         led_0 {
             label = "LED LP5012 0";
             index = <0>;
@@ -243,6 +244,13 @@
     };
 };
 
+&i2c1_scl_pb2 {
+    /delete-property/ bias-pull-up; bias-disable;
+};
+&i2c1_sda_pb1 {
+    /delete-property/ bias-pull-up; bias-disable;
+};
+
 &adc4_common {
     st,adc-prescaler = <4>;
     status = "okay";
@@ -262,6 +270,7 @@
         zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 2)>;
         zephyr,resolution = <12>;
     };
+    zephyr,pm-device-runtime-auto;
 };
 
 &die_temp {

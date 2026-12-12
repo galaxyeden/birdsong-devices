@@ -65,6 +65,12 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
   else {
     chg_stat->pg = true;
   };
+#if IS_ENABLED(BIRDSONG_VBUS_REPORTING)
+  ret = birdsong_report_vbus(chg_stat->pg);
+  if (ret < 0) {
+    LOG_ERR("unable to report VBUS status, err: %d", ret);
+  };
+#endif // IS_ENABLED(BIRDSONG_VBUS_REPORTING)
 };
 
 K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_work, bq25186_interrupt_work_handler);

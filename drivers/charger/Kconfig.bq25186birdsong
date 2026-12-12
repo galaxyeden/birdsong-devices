@@ -3,6 +3,8 @@
 
 config CHARGER_BQ25186_BIRDSONG
 	bool "TI BQ25186 battery charger"
+	select BIRDSONG_CHARGER_PG
+	imply BIRDSONG_VBUS_REPORTING
 	default y
 	depends on DT_HAS_TI_BQ25186_BIRDSONG_ENABLED && CHARGER && I2C && INPUT
 	help

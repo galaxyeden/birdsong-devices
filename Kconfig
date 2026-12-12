@@ -33,6 +33,7 @@ config BIRDSONG_CONTROLLER
     imply NVS if FLASH && FLASH_MAP
     imply PM_DEVICE
     imply PM_DEVICE_RUNTIME if PM_DEVICE
+    imply PM_DEVICE_SYSTEM_MANAGED if PM_DEVICE
     imply POWEROFF if HAS_POWEROFF
     imply REGULATOR
     imply SENSOR
@@ -151,7 +152,15 @@ config BIRDSONG_SHELL_INIT_PRI
     int "init priority for the birdsong shell"
     default 96
 
+config BIRDSONG_VBUS_REPORTING
+    bool "enable VBUS reporting for compatible apps"
+    depends on BIRDSONG_CHARGER_PG && BIRDSONG_HW_PWRMGMT
+    default n
+
 endmenu # "birdsong hardware features"
+
+config BIRDSONG_CHARGER_PG
+    bool
 
 rsource "Kconfig.defconfig"
 rsource "drivers/Kconfig"

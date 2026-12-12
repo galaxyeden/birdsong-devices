@@ -41,5 +41,8 @@ int birdsong_reboop(void);
 int birdsong_booploader(void);
 int birdsong_get_battery_mv(void);
 int birdsong_get_battery_percent(void);
-int birdsong_send_bas_update(void);
+int birdsong_report_vbus(bool vbus);
 int birdsong_pwrmgmt_start_battery_updates(void);
+int birdsong_send_bas_update(void);
+
+
