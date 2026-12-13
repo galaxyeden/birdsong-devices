@@ -139,9 +139,9 @@ config BIRDSONG_ZMK
     select BIRDSONG_HW_API
     select DISPLAY if ZMK_DISPLAY
     select LVGL if ZMK_DISPLAY
-    imply ZMK_USB
-    imply ZMK_BLE
-    imply ZMK_BLE_PASSKEY_ENTRY
+    imply BIRDSONG_USB
+    imply BIRDSONG_BLE
+    imply BIRDSONG_BLE_PASSKEY_ENTRY
     imply ZMK_HID_INDICATORS
     imply ZMK_PM_SOFT_OFF
     imply ZMK_SLEEP

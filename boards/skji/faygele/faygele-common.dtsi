@@ -30,7 +30,7 @@
         skji,battery = &vbatt;
         skji,birdsong-powerpath = &bq25186;
         skji,charger = &bq25186;
-        zmk,usb-hid-device = &faygele_hid;
+        birdsong,usb-hid-device = &faygele_hid;
     };
 
     // pin use comments are recommended for shields to have non-overlapping EXTI channels
