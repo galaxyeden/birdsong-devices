@@ -27,10 +27,10 @@
 #include <zephyr/pm/device_runtime.h>
 #include <zephyr/sys/util.h>
 
-#include <zmk/activity.h>
-#include <zmk/behavior.h>
-#include <zmk/event_manager.h>
-#include <zmk/usb.h>
+#include <birdsong/activity.h>
+#include <birdsong/behavior.h>
+#include <birdsong/event_manager.h>
+#include <birdsong/usb.h>
 
 #include <birdsong/hw_pwrmgmt.h>
 #include <coquette/zmk_cq_hw_behavior.h>
