@@ -39,12 +39,12 @@
         ;
         col-drive-inactive;
         idle-mode = "interrupt";
-        settle-time-us = <36>;
+        settle-time-us = <0>;
         no-ghostkey-check;
-        debounce-down-ms = <1>;
+        debounce-down-ms = <0>;
         debounce-up-ms = <4>;
         wakeup-source;
-        poll-period-us = <1000>;
+        poll-period-us = <125>;
         stable-poll-period-us=<4000>;
     };
 

@@ -82,7 +82,7 @@ static const struct device* const cqbtns = DEVICE_DT_GET(DT_NODELABEL(buttons));
 #if DT_HAS_CHOSEN(skji_battery)
 static const struct device* const skji_battery =
     DEVICE_DT_GET(DT_CHOSEN(skji_battery));;
-static const struct voltage_divider_dt_spec vdiv = VOLTAGE_DIVIDER_DT_SPEC_GET(DT_CHOSEN(skji_battery));
+// static const struct voltage_divider_dt_spec vdiv = VOLTAGE_DIVIDER_DT_SPEC_GET(DT_CHOSEN(skji_battery));
 #endif  // DT_HAS_CHOSEN(skji_battery)
 
 #if DT_HAS_CHOSEN(skji_fireflies_argb_pwr)
@@ -332,11 +332,11 @@ void birdsong_update_battery_status_handler(struct k_work* work) {
 #endif  // DT_HAS_CHOSEN(skji_charger)
 
 #if DT_HAS_CHOSEN(skji_battery)
-  ret = pm_device_runtime_get(vdiv.port.dev);
-  if (ret < 0 && ret != -EALREADY) {
-    LOG_ERR_PM_DEVICE_RUNTIME_GET(vdiv.port.dev, ret);
-  };
-  k_msleep(20);
+  // ret = pm_device_runtime_get(vdiv.port.dev);
+  // if (ret < 0 && ret != -EALREADY) {
+  //   LOG_ERR_PM_DEVICE_RUNTIME_GET(vdiv.port.dev, ret);
+  // };
+  k_msleep(30);
   if (!device_is_ready(skji_battery)) {
     LOG_ERR("battery voltage divider is not ready");
   };
@@ -349,10 +349,10 @@ void birdsong_update_battery_status_handler(struct k_work* work) {
   if (ret < 0) {
     LOG_ERR("failed to get battery voltage %d", ret);
   };
-  pm_device_runtime_put(vdiv.port.dev);
-  if (ret < 0 && ret != -EALREADY) {
-    LOG_ERR_PM_DEVICE_RUNTIME_PUT(vdiv.port.dev, ret);
-  };
+  // pm_device_runtime_put(vdiv.port.dev);
+  // if (ret < 0 && ret != -EALREADY) {
+  //   LOG_ERR_PM_DEVICE_RUNTIME_PUT(vdiv.port.dev, ret);
+  // };
   bird_pwr->mv          = sensor_value_to_milli(&bird_pwr->bat_voltage);
   bird_pwr->bat_percent = mv_to_lion_percent(bird_pwr->mv);
 
@@ -423,7 +423,11 @@ INPUT_CALLBACK_DEFINE(cqbtns, bird_pwr_callback, NULL);
 
 static int birdsong_pwrmgmt_init(void) {
 #if DT_HAS_CHOSEN(skji_fireflies_argb_pwr)
-  pm_device_runtime_put(argb_pwr);
+  int ret;
+  ret = pm_device_runtime_put(argb_pwr);
+  if (ret < 0 && ret != -EALREADY) {
+    LOG_ERR_PM_DEVICE_RUNTIME_PUT(argb_pwr, ret);
+  };
 #endif  // DT_HAS_CHOSEN(skji_fireflies_argb_pwr)
 #if CHARGER_IS_BQ25186
   k_work_submit(&birdsong_morning_work);
