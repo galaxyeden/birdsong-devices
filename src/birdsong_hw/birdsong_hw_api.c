@@ -26,7 +26,7 @@
 #include <display/ls0xx_birdsong.h>
 #endif // IS_ENABLED(CONFIG_DISPLAY_LS0XX_BIRDSONG)
 
-LOG_MODULE_REGISTER(skji, CONFIG_LOG_DEFAULT_LEVEL);
+LOG_MODULE_DECLARE(skji, CONFIG_LOG_DEFAULT_LEVEL);
 
 #if IS_ENABLED(CONFIG_BIRDSONG_HW_SETTINGS)
 extern struct k_timer bird_sketch_save_time;

@@ -16,7 +16,7 @@
 		zephyr,shell-uart = &cdc_acm_console_uart;
 		zephyr,bt-hci = &bt_hci_ipc0;
 		zephyr,display = &coquette_display;
-		birdsong,usb-hid-device = &coquette_hid;
+		skji,usb-hid-device = &coquette_hid;
 	};
 
 	argb_power: argb_power {

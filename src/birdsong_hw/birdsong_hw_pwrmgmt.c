@@ -117,11 +117,11 @@ static int birdsong_pwrmgmt_zmk_event_listener(const zmk_event_t *zmkevent) {
 
   const struct birdsong_activity_state_changed *event = as_birdsong_activity_state_changed(zmkevent);
   switch (event->state) {
-    case ZMK_ACTIVITY_ACTIVE:
+    case BIRDSONG_ACTIVITY_ACTIVE:
       bird_pwr->sys_idle=false;
       break;
-    case ZMK_ACTIVITY_SLEEP:
-    case ZMK_ACTIVITY_IDLE:
+    case BIRDSONG_ACTIVITY_SLEEP:
+    case BIRDSONG_ACTIVITY_IDLE:
       bird_pwr->sys_idle=true;
       break;
     };

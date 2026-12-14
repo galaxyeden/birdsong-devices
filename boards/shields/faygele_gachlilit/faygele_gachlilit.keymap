@@ -108,7 +108,7 @@
     };
 
     keymap {
-        compatible = "zmk,keymap";
+        compatible = "skji,birdsong-keymap";
 // 0
         coquette_softmap {
             bindings = <

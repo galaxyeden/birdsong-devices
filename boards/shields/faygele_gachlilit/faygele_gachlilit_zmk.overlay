@@ -15,7 +15,7 @@
 /{
     chosen {
         zmk,matrix-input = &keeb_matrix;
-        zmk,physical-layout = &physical_layout0;
+        skji,birdsong-physical-layout = &physical_layout0;
     };
     matrix_transform0: keymap_transform_0 {
         compatible = "zmk,matrix-transform";
@@ -30,7 +30,7 @@
         >;
     };
     physical_layout0: physical_layout_0 {
-        compatible = "zmk,physical-layout";
+        compatible = "skji,birdsong-physical-layout";
         display-name = "coquette_wings";
         input = <&keeb_matrix>;
         transform = <&matrix_transform0>;
