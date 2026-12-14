@@ -435,6 +435,21 @@ int booploader_callback(const struct shell* shell, size_t argc, char** argv) {
   return 0;
 };
 
+int pm_lock_callback(const struct shell* shell, size_t argc, char** argv) {
+  static bool lock_state = false;
+  if (lock_state == false) {
+    pm_policy_state_all_lock_get();
+    shell_fprintf(shell, SHELL_NORMAL, "pm policy state locked");
+    lock_state = true;
+    return 0;
+  } else {
+    pm_policy_state_all_lock_put();
+    shell_fprintf(shell, SHELL_NORMAL, "pm policy state unlocked");
+    lock_state = false;
+    return 0;
+  };
+};
+
 SHELL_STATIC_SUBCMD_SET_CREATE(
     birdsDev, SHELL_CMD(about, NULL, "about birdsong", rickroll),
     SHELL_CMD(status, NULL, "device status", birdsong_status_callback),
@@ -450,6 +465,7 @@ SHELL_STATIC_SUBCMD_SET_CREATE(
     SHELL_CMD(reboop, NULL, "reboop", reboop_callback),
     SHELL_CMD(booploader, NULL, "booploader", booploader_callback),
     SHELL_CMD(zephyr, NULL, "return to Zephyr shell", zephyr_shell_callback),
+    SHELL_CMD(pm_lock, NULL, "lock/unlock PM states", pm_lock_callback),
     SHELL_CMD(home, NULL, "return to Zephyr shell",
               birdsong_app_shell_callback),
     SHELL_SUBCMD_SET_END);
