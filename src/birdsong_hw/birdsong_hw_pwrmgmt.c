@@ -113,7 +113,7 @@ struct birdsong_pwr_stats* bird_pwr           = &birdsong_pwr_stats;
  * ZMK listener
  */
 #if IS_ENABLED(CONFIG_BIRDSONG_ZMK)
-static int birdsong_pwrmgmt_zmk_event_listener(const zmk_event_t *zmkevent) {
+static int birdsong_pwrmgmt_birdsong_event_listener(const birdsong_event_t *zmkevent) {
 
   const struct birdsong_activity_state_changed *event = as_birdsong_activity_state_changed(zmkevent);
   switch (event->state) {
@@ -128,7 +128,7 @@ static int birdsong_pwrmgmt_zmk_event_listener(const zmk_event_t *zmkevent) {
     return 0;
 };
 
-BIRDSONG_LISTENER(birdsong_pwrmgmt_zmk, birdsong_pwrmgmt_zmk_event_listener);
+BIRDSONG_LISTENER(birdsong_pwrmgmt_zmk, birdsong_pwrmgmt_birdsong_event_listener);
 BIRDSONG_SUBSCRIPTION(birdsong_pwrmgmt_zmk, birdsong_activity_state_changed);
 
 #endif //IS_ENABLED(CONFIG_BIRDSONG_ZMK)
