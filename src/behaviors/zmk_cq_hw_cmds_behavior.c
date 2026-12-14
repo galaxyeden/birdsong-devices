@@ -30,7 +30,7 @@
 #include <birdsong/activity.h>
 #include <birdsong/behavior.h>
 #include <birdsong/event_manager.h>
-#include <birdsong/usb.h>
+#include <birdsong/usb/usb.h>
 
 #include <birdsong/hw_pwrmgmt.h>
 #include <coquette/zmk_cq_hw_behavior.h>

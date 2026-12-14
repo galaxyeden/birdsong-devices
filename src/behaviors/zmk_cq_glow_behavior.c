@@ -24,7 +24,7 @@
 #include <birdsong/event_manager.h>
 #include <birdsong/events/activity_state_changed.h>
 #include <birdsong/events/usb_conn_state_changed.h>
-#include <birdsong/usb.h>
+#include <birdsong/usb/usb.h>
 #include <birdsong/workqueue.h>
 
 #include <dt-bindings/cq_glow_zmk_cmds.h>
