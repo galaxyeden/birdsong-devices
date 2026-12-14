@@ -19,6 +19,8 @@ BUILD_ASSERT(IS_ENABLED(CONFIG_BIRDSONG_HW_API), "no birdsong hardware API");
 #include <nrfx_clock_hfclk.h>
 #endif // CONFIG_BOARD_COQUETTE
 
+#include <cmsis_core.h>
+
 #include <zephyr/bindesc.h>
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>
@@ -27,9 +29,11 @@ BUILD_ASSERT(IS_ENABLED(CONFIG_BIRDSONG_HW_API), "no birdsong hardware API");
 #include <zephyr/drivers/i2c.h>
 #include <zephyr/drivers/sensor.h>
 #include <zephyr/init.h>
+#include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/pm/device.h>
 #include <zephyr/pm/device_runtime.h>
+#include <zephyr/pm/policy.h>
 #include <zephyr/shell/shell.h>
 #include <zephyr/sys/printk.h>
 #include <zephyr/settings/settings.h>
@@ -140,6 +144,41 @@ int clktest_callback(const struct shell* shell, size_t argc, char** argv) {
   } else {
     k_timer_start(&blinkclk, K_TICKS(ticks), K_TICKS(ticks));
   };
+  return 0;
+};
+
+#elif IS_ENABLED(CONFIG_BOARD_FAYGELE)
+
+int clktest_callback(const struct shell* shell, size_t argc, char** argv) {
+  int seconds = strtol(argv[1], NULL, 10);
+  unsigned int key;
+  uint32_t lse0, hse0, lse1, hse1;
+
+  pm_policy_state_all_lock_get();
+
+  CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+  DWT->CYCCNT = 0;
+  DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+
+  key = irq_lock();
+  lse0 = k_cycle_get_32();
+  hse0 = DWT->CYCCNT;
+  irq_unlock(key);
+  shell_fprintf(shell, SHELL_NORMAL, "\nRunning LSE vs HSE clock test for %d seconds\n", seconds);
+  k_sleep(K_SECONDS(seconds));
+
+  key = irq_lock();
+  lse1 = k_cycle_get_32();
+  hse1 = DWT->CYCCNT;
+  irq_unlock(key);
+
+  pm_policy_state_all_lock_put();
+
+  int64_t d_lse = (uint32_t)(lse1 - lse0);
+  int64_t d_hse = (uint32_t)(hse1 - hse0);
+  int64_t ppm = (d_lse - d_hse) * 1000000 / d_hse;
+
+  shell_fprintf(shell, SHELL_NORMAL, "\nLSE offset from HSE: %lld ppm\n", ppm);
   return 0;
 };
 #else
@@ -401,7 +440,7 @@ SHELL_STATIC_SUBCMD_SET_CREATE(
     SHELL_CMD(status, NULL, "device status", birdsong_status_callback),
     SHELL_CMD_ARG(vcom, NULL, "set vcom interval", vcom_callback, 2, 0),
     SHELL_CMD_ARG(clkspd, NULL, "set hfclk speed", clock_speed_callback, 2, 0),
-    SHELL_CMD_ARG(clktest, NULL, "toggle pin at tick interval, 0 to stop",
+    SHELL_CMD_ARG(clktest, NULL, "clock test",
                   clktest_callback, 2, 0),
     SHELL_CMD_ARG(glow, NULL, "glow at brightness setting", glow_callback, 2,
                   0),
