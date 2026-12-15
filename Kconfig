@@ -67,7 +67,7 @@ menu "birdsong hardware features"
 config RUNNING_APP_NAME
     string "name of the app"
     default "birdsong" if BIRDSONG
-    default "zmk" if BIRDSONG_ZMK
+    default "birdsong-keeb" if BIRDSONG_KEEB
     default "mcuboot" if MCUBOOT
     default "birdsong-net" if BIRDSONG_NET
     default "birdsong-hw-test" if BIRDSONG_HW_TEST
@@ -93,7 +93,7 @@ config BIRDSONG_HW_SHELL
     imply ADC_SHELL if ADC
     imply BIRDSONG_SHELL
     imply BT_SHELL if BT
-    imply CDC_ACM_SERIAL_INITIALIZE_AT_BOOT if !BIRDSONG && !BIRDSONG_ZMK
+    imply CDC_ACM_SERIAL_INITIALIZE_AT_BOOT if !BIRDSONG && !BIRDSONG_KEEB
     imply CHARGER_SHELL if CHARGER
     imply CONSOLE if SERIAL
     imply DEVICE_SHELL
@@ -133,7 +133,7 @@ config BIRDSONG_BOOPLOADER_MATRIXKEY
     depends on MCUBOOT
     default n
 
-config BIRDSONG_ZMK
+config BIRDSONG_HW_DEVICE
     bool "zmk support for birdsong hardware"
     select BIRDSONG_HW_APP_SUPPORT
     select BIRDSONG_HW_API
@@ -146,7 +146,7 @@ config BIRDSONG_ZMK
     imply ZMK_PM_SOFT_OFF
     imply ZMK_SLEEP
     depends on !MCUBOOT
-    default n
+    default y
 
 config BIRDSONG_SHELL_INIT_PRI
     int "init priority for the birdsong shell"
@@ -155,7 +155,7 @@ config BIRDSONG_SHELL_INIT_PRI
 config BIRDSONG_VBUS_REPORTING
     bool "enable VBUS reporting for compatible apps"
     depends on BIRDSONG_CHARGER_PG && BIRDSONG_HW_PWRMGMT
-    default y if BIRDSONG || BIRDSONG_ZMK
+    default y if BIRDSONG || BIRDSONG_KEEB
     default n
 
 endmenu # "birdsong hardware features"

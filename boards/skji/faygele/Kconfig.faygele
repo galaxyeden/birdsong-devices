@@ -6,7 +6,6 @@
 config BOARD_FAYGELE
 	select ARM_MPU
 	imply BIRDSONG_CONTROLLER if !MCUBOOT
-    select BOARD_LATE_INIT_HOOK
 	select CHARGER if !MCUBOOT
     select CLOCK_CONTROL
     select GPIO
