@@ -6,7 +6,7 @@
  * SPDX-License-Identifier: EUPL-1.2
  */
 
-#define DT_DRV_COMPAT zmk_behavior_cq_glow
+#define DT_DRV_COMPAT skji_birdsong_behavior_cq_glow
 
 #include <drivers/behavior.h>
 
@@ -30,7 +30,7 @@
 #include <dt-bindings/cq_glow_zmk_cmds.h>
 #include <coquette/zmk_cq_glow_behavior.h>
 
-LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
+LOG_MODULE_DECLARE(skji, CONFIG_BIRDSONG_LOG_LEVEL);
 
 #if DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT)
 
