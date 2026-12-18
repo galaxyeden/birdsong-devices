@@ -51,23 +51,23 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
     if (ret < 0) {
       LOG_ERR("unable to send coffee report, err: %d", ret);
     } else {
-      input_sync(dev);
+      input_sync(chgdev);
     };
   } else if ((chg_stat->last_int_stat1 & 0x02) >> 1) {
     LOG_INF("wake1 time reached");
     ret = input_report_key(chgdev, INPUT_KEY_SLEEP, 1);
     if (ret < 0) {
       LOG_ERR("unable to send sleep report, err: %d", ret);
-    }; else {
-      input_sync(dev);
+    } else {
+      input_sync(chgdev);
     };
   } else {
     LOG_INF("other interrupt");
     ret = input_report_key(chgdev, INPUT_KEY_SYSRQ, 1);
     if (ret < 0) {
       LOG_ERR("unable to send sysrq report, err: %d", ret);
-    }; else {
-      input_sync(dev);
+    } else {
+      input_sync(chgdev);
     };
   };
   if ((chg_stat->last_int_stat0 & BQ25186_STAT0_VIN_PGOOD_STAT) == 0x00) {
