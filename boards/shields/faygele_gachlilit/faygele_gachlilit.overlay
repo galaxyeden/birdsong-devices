@@ -91,9 +91,9 @@
         , <&key_physical_attrs  80  70 1120  550  (-800)   850     0>
         ;
     };
-    sensors: sensors {
-        compatible = "zmk,keymap-sensors";
-        sensors = <&left_encoder &right_encoder>;
-        triggers-per-rotation = <24>;
-    };
+    // sensors: sensors {
+    //     compatible = "zmk,keymap-sensors";
+    //     sensors = <&left_encoder &right_encoder>;
+    //     triggers-per-rotation = <24>;
+    // };
 };

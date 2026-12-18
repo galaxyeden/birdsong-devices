@@ -48,15 +48,6 @@
         stable-poll-period-us=<2000>;
     };
 
-/*    keeb_leds: keeb-leds {
-        compatible = "gpio-leds";
-        led0: led_0 {
-            gpios = <&friendly_fishy FRIENDLY_FISHY_24 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-            label = "status led";
-        };
-    };
-    */
-
 // disabling due to interrupt conflict, will use only for mcuboot
 /*
     keeb_buttons: keeb-buttons {
@@ -71,11 +62,6 @@
     };*/
 
     aliases {
-        led0 = &led0;
-        bootloader-led0 = &led0;
-        mcuboot-led0 = &led0;
-        // sw0 = &button0;
-        // mcuboot-button0 = &button0;
     };
 };
 

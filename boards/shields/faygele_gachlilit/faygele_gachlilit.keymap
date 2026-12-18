@@ -5,19 +5,18 @@
  * SPDX-License-Identifier: EUPL-1.2
  */
 
-#include <behaviors.dtsi>
-#include <dt-bindings/zmk/bt.h>
+#include <birdsong/behaviors.dtsi>
+#include <dt-bindings/birdsong/bt.h>
 #include <dt-bindings/birdsong/keys.h>
-#include <dt-bindings/zmk/outputs.h>
-#include <dt-bindings/zmk/pointing.h>
-#include <behaviors/cq-hw-zmk.dtsi>
-#include <dt-bindings/cq_hw_zmk_cmds.h>
+#include <dt-bindings/birdsong/outputs.h>
+#include <dt-bindings/birdsong/pointing.h>
+#include <dt-bindings/birdsong/pwr_ctrl.h>
 
 / {
 
     behaviors {
         tm_shortidle: tm_shortidle {
-            compatible = "zmk,behavior-hold-tap";
+            compatible = "skji,birdsong-behavior-hold-tap";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -28,7 +27,7 @@
         };
 
         tl: tl {
-            compatible = "zmk,behavior-hold-tap";
+            compatible = "skji,birdsong-behavior-hold-tap";
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
@@ -39,7 +38,7 @@
         };
 
         tl_noidle: tl_noidle {
-            compatible = "zmk,behavior-hold-tap";
+            compatible = "skji,birdsong-behavior-hold-tap";
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
@@ -48,7 +47,7 @@
         };
 
         tm_noidle: tm_noidle {
-            compatible = "zmk,behavior-hold-tap";
+            compatible = "skji,birdsong-behavior-hold-tap";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -59,7 +58,7 @@
         };
 
         tm_longidle: tm_longidle {
-            compatible = "zmk,behavior-hold-tap";
+            compatible = "skji,birdsong-behavior-hold-tap";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -70,7 +69,7 @@
         };
 
         tl_shortidle: tl_shortidle {
-            compatible = "zmk,behavior-hold-tap";
+            compatible = "skji,birdsong-behavior-hold-tap";
             bindings = <&mo>, <&kp>;
 
             #binding-cells = <2>;
@@ -81,7 +80,7 @@
         };
 
         tm_holdpref: tm_holdpref {
-            compatible = "zmk,behavior-hold-tap";
+            compatible = "skji,birdsong-behavior-hold-tap";
             bindings = <&kp>, <&kp>;
 
             #binding-cells = <2>;
@@ -90,7 +89,7 @@
     };
 
     combos {
-        compatible = "zmk,combos";
+        compatible = "skji,birdsong-combos";
 
         zoom_in {
             bindings = <&kp LC(PLUS)>;
@@ -113,7 +112,7 @@
         coquette_softmap {
             bindings = <
 &out OUT_TOG  &tm_longidle LSHFT V  &kp Q                     &kp W                 &kp E  &kp R                     &kp T                                                     &kp H                         &kp U                  &kp I      &kp O                       &kp P                         &tl 8 B                             &tog 2
-&bootloader   &tl_shortidle 7 ESC   &kp A                     &kp S                 &kp D  &kp F                     &kp G               &kp C_PLAY_PAUSE      &kp C_MUTE      &kp N                         &kp J                  &kp K      &kp L                       &kp SEMI                      &tl_shortidle 7 K_APPLICATION       &tog 4
+&booploader   &tl_shortidle 7 ESC   &kp A                     &kp S                 &kp D  &kp F                     &kp G               &kp C_PLAY_PAUSE      &kp C_MUTE      &kp N                         &kp J                  &kp K      &kp L                       &kp SEMI                      &tl_shortidle 7 K_APPLICATION       &tog 4
                                     &tm_shortidle LALT GRAVE  &tm_shortidle LCMD Z  &kp X  &kp C                     &kp LS(LG(F16))     &kp LC(LS(LG(F18)))   &kp ENTER       &kp RG(SPACE)                 &kp M                  &kp COMMA  &tm_shortidle RCTRL PERIOD  &tm_shortidle RGUI BACKSLASH
                                                                                            &tm_shortidle LCTRL APOS  &tl_noidle 5 MINUS  &kp SPACE             &kp BACKSPACE   &tm_holdpref RSHFT SLASH      &tm_holdpref RALT PIPE
                                                                                            &kp C_BRIGHTNESS_DEC      &kp C_PLAY_PAUSE    &kp C_BRIGHTNESS_INC  &kp C_VOL_DN    &kp C_PLAY_PAUSE              &kp C_VOL_UP
@@ -226,7 +225,7 @@
             bindings = <
 &trans  &out OUT_BLE &bt BT_SEL 0      &bt BT_SEL 1        &bt BT_SEL 2  &bt BT_SEL 3       &bt BT_SEL 4                                                          &trans             &trans            &trans                &trans              &trans           &trans  &trans
 &trans  &bootloader  &out OUT_USB      &tog 4              &tog 2        &tog 1             &tog 9                              &trans           &trans           &trans             &trans            &trans                &trans              &trans           &trans  &trans
-                     &kp C_RED_BUTTON  &kp C_GREEN_BUTTON  &kp C_YELLOW  &kp C_BLUE_BUTTON  &trans                              &bt BT_CLR       &bt BT_CLR_ALL   &cqcmd SHIP        &trans            &trans                &trans              &trans
+                     &kp C_RED_BUTTON  &kp C_GREEN_BUTTON  &kp C_YELLOW  &kp C_BLUE_BUTTON  &trans                              &bt BT_CLR       &bt BT_CLR_ALL   &ship              &poweroff         &hw_reboop            &reboop             &trans
                                                                          &trans             &trans                              &trans           &trans           &trans             &trans
                                                                          &trans             &trans             &trans           &trans           &trans             &trans
             >;
@@ -253,7 +252,7 @@
     };
 
     conditional_layers {
-        compatible = "zmk,conditional-layers";
+        compatible = "skji,birdsong-conditional-layers";
 
         hw_nav {
             if-layers = <1 5>;
