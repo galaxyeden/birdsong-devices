@@ -123,11 +123,6 @@ config BIRDSONG_HW_SHELL
 	help
 	  enable dev shell
 
-config BIRDSONG_SHELL_COLOR
-    bool "colorize the birdsong shell"
-    depends on BIRDSONG_SHELL || BIRDSONG_HW_SHELL
-    default n
-
 config BIRDSONG_BOOPLOADER_MATRIXKEY
     bool "birdsong mcuboot matrix key integration"
     depends on MCUBOOT
