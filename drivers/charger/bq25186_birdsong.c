@@ -28,9 +28,9 @@ static const struct device* const chgdev = DEVICE_DT_GET(DT_NODELABEL(bq25186));
 static const struct device*       chgi2c =
     DEVICE_DT_GET(DT_PARENT(DT_NODELABEL(bq25186)));
 
-#if IS_ENABLED(CONFIG_BIRDSONG_VBUS_REPORTING)
+#if IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
 extern struct birdsong_pwr_stats* bird_pwr;
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_VBUS_REPORTING)
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
 
 static void bq25186_interrupt_work_handler(struct k_work* work) {
   int ret;
@@ -52,6 +52,8 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
       LOG_ERR("unable to send coffee report, err: %d", ret);
     } else {
       input_sync(chgdev);
+      input_report_key(chgdev, INPUT_KEY_COFFEE, 0);
+      input_sync(chgdev);
     };
   } else if ((chg_stat->last_int_stat1 & 0x02) >> 1) {
     LOG_INF("wake1 time reached");
@@ -59,6 +61,8 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
     if (ret < 0) {
       LOG_ERR("unable to send sleep report, err: %d", ret);
     } else {
+      input_sync(chgdev);
+      input_report_key(chgdev, INPUT_KEY_SLEEP, 0);
       input_sync(chgdev);
     };
   } else {
@@ -68,6 +72,8 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
       LOG_ERR("unable to send sysrq report, err: %d", ret);
     } else {
       input_sync(chgdev);
+      input_report_key(chgdev, INPUT_KEY_SYSRQ, 0);
+      input_sync(chgdev);
     };
   };
   if ((chg_stat->last_int_stat0 & BQ25186_STAT0_VIN_PGOOD_STAT) == 0x00) {
@@ -76,12 +82,12 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
   else {
     chg_stat->pg = true;
   };
-#if IS_ENABLED(CONFIG_BIRDSONG_VBUS_REPORTING)
+#if IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
   ret = birdsong_report_vbus(chg_stat->pg);
   if (ret < 0) {
     LOG_ERR("unable to report VBUS status, err: %d", ret);
   };
-#endif // IS_ENABLED(CONFIG_BIRDSONG_VBUS_REPORTING)
+#endif // IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
 };
 
 K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_work, bq25186_interrupt_work_handler);
@@ -525,9 +531,9 @@ static int bq25186_init(const struct device* dev) {
     chg_stat->pg = true;
   } else
     chg_stat->pg = false;
-#if IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
+#if IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
   bird_pwr->pg = chg_stat->pg;
-#endif // IS_ENABLED(CONFIG_BIRDSONG_HW_PWRMGMT)
+#endif // IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
   chg_stat->config_completed = true;
   LOG_INF("bq25186 successfully configured");
   return 0;

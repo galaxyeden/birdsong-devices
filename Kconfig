@@ -142,9 +142,6 @@ config BIRDSONG_HW_DEVICE
     imply BIRDSONG_USB
     imply BIRDSONG_BLE
     imply BIRDSONG_BLE_PASSKEY_ENTRY
-    imply ZMK_HID_INDICATORS
-    imply ZMK_PM_SOFT_OFF
-    imply ZMK_SLEEP
     depends on !MCUBOOT
     default y
 
@@ -154,7 +151,7 @@ config BIRDSONG_SHELL_INIT_PRI
 
 config BIRDSONG_VBUS_REPORTING
     bool "enable VBUS reporting for compatible apps"
-    depends on BIRDSONG_CHARGER_PG && BIRDSONG_HW_PWRMGMT
+    depends on BIRDSONG_CHARGER_PG && BIRDSONG_PWRMGMT && BIRDSONG_USB
     default y if BIRDSONG || BIRDSONG_KEEB
     default n
 
