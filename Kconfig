@@ -59,9 +59,6 @@ config BIRDSONG_BOOPLOADER
     imply MCUBOOT_STORAGE_MINIMAL_SCRAMBLE
     imply USB_DEVICE_STACK_NEXT
 
-config BIRDSONG_PWR_MANAGED
-    def_bool BIRDSONG_HW_PWRMGMT || BIRDSONG_PM
-
 menu "birdsong hardware features"
 
 config RUNNING_APP_NAME

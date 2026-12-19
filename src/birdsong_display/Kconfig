@@ -1,4 +1,4 @@
-# Copyright (c) 2025 eden ariel and ember ana
+# Copyright (c) 2026 eden ariel and ember ana
 # SPDX-License-Identifier: EUPL-1.2
 
 config BIRDSONG_DISPLAY
@@ -42,7 +42,7 @@ config BIRDSONG_DISPLAY_CONNECTIVITY
 
 config BIRDSONG_DISPLAY_SCREENSAVER
   bool "display screensaver instead of sleeping"
-  depends on BIRDSONG_PWR_MANAGED
+  depends on BIRDSONG_PWRMGMT
   default y
 
 config BIRDSONG_SKETCH_QUEUE_STACK_SIZE

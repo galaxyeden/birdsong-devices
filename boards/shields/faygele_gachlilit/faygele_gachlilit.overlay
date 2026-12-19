@@ -92,7 +92,7 @@
         ;
     };
     // sensors: sensors {
-    //     compatible = "zmk,keymap-sensors";
+    //     compatible = "skji,birdsong-keymap-sensors";
     //     sensors = <&left_encoder &right_encoder>;
     //     triggers-per-rotation = <24>;
     // };
