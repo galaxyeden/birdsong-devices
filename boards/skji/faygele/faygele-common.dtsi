@@ -102,26 +102,6 @@
         full-ohms = <(10000000 + 4750000)>;
     };
 
-    /*
-     * disable internal pull-up so lower pull-ups can be used externally
-     */
-
-    left_encoder: left_encoder {
-        compatible = "alps,ec11";
-        a-gpios = <&gpiob 8 (GPIO_ACTIVE_HIGH)>;
-        b-gpios = <&gpiob 4 (GPIO_ACTIVE_HIGH)>;
-        steps = <96>;
-        status = "disabled";
-    };
-
-    right_encoder: right_encoder {
-        compatible = "alps,ec11";
-        a-gpios = <&gpiob 9 (GPIO_ACTIVE_HIGH)>;
-        b-gpios = <&gpiob 10 (GPIO_ACTIVE_HIGH)>;
-        steps = <96>;
-        status = "disabled";
-    };
-
     aliases {
         mcuboot-led0 = &led0;
         die-temp0 = &die_temp;
@@ -203,6 +183,7 @@
         input-current-limit = <0x5>;
         button-long-press-time = <0x0>;
         battery-discharge-limit = <0x0>;
+        wakeup-source;
     };
     lp5012:lp5012@14 {
         compatible = "ti,lp5012";

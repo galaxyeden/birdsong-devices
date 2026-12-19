@@ -41,7 +41,7 @@
         idle-mode = "interrupt";
         settle-time-us = <0>;
         no-ghostkey-check;
-        debounce-down-ms = <0>;
+        debounce-down-ms = <1>;
         debounce-up-ms = <4>;
         wakeup-source;
         poll-period-us = <1000>;
@@ -61,17 +61,31 @@
         debounce-interval-ms = <18>;
     };*/
 
+    // encoders disabled due to pin conflict
+    left_encoder: left_encoder {
+        compatible = "gpio-qdec";
+        gpios = <&gpiob 8 (GPIO_ACTIVE_HIGH)>, <&gpiob 4 (GPIO_ACTIVE_HIGH)>;
+        steps-per-period = <4>;
+        status = "disabled";
+        zephyr,axis = <INPUT_REL_X>;
+        sample-time-us = <2000>;
+        idle-timeout-ms = <200>;
+    };
+
+    right_encoder: right_encoder {
+        compatible = "gpio-qdec";
+        gpios = <&gpiob 9 (GPIO_ACTIVE_HIGH)>,  <&gpiob 10 (GPIO_ACTIVE_HIGH)>;
+        steps-per-period = <4>;
+        status = "disabled";
+        zephyr,axis = <INPUT_REL_Y>;
+        sample-time-us = <2000>;
+        idle-timeout-ms = <200>;
+    };
+
     aliases {
     };
 };
 
-// disable encoders, a solution is needed for a pin conflict
-left_encoder: &left_encoder {
-    status = "disabled";
-};
-right_encoder: &right_encoder {
-    status = "disabled";
-};
 &spi2 {
     status = "okay";
 };
