@@ -119,14 +119,14 @@ config BIRDSONG_HW_SHELL
     imply UART_SHELL if SERIAL
     imply USBD_SHELL if USB_DEVICE_STACK_NEXT
     depends on BIRDSONG_CONTROLLER
-    default y
+    default n
 	help
 	  enable dev shell
 
 config BIRDSONG_SHELL_COLOR
     bool "colorize the birdsong shell"
     depends on BIRDSONG_SHELL || BIRDSONG_HW_SHELL
-    default y
+    default n
 
 config BIRDSONG_BOOPLOADER_MATRIXKEY
     bool "birdsong mcuboot matrix key integration"

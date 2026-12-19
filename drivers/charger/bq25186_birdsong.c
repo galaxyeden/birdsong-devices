@@ -10,7 +10,7 @@
 #define DT_DRV_COMPAT ti_bq25186_birdsong
 
 #include <charger/bq25186_birdsong.h>
-#include <birdsong/hw_pwrmgmt.h>
+#include <birdsong/pwrmgmt/pm.h>
 
 LOG_MODULE_REGISTER(bq25186, CONFIG_CHARGER_LOG_LEVEL);
 
