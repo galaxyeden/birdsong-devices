@@ -28,6 +28,10 @@ static const struct device* const chgdev = DEVICE_DT_GET(DT_NODELABEL(bq25186));
 static const struct device*       chgi2c =
     DEVICE_DT_GET(DT_PARENT(DT_NODELABEL(bq25186)));
 
+#if IS_ENABLED(CONFIG_BIRDSONG_KEEB)
+extern struct k_work_q *birdsong_workqueue_lowpri_work_q;
+#endif // IS_ENABLED(CONFIG_BIRDSONG_KEEB)
+
 #if IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
 extern struct birdsong_pwr_stats* bird_pwr;
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
@@ -82,6 +86,24 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
   else {
     chg_stat->pg = true;
   };
+};
+
+K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_work, bq25186_interrupt_work_handler);
+
+static void bq25186_interrupt_pg_update_work_handler(struct k_work* work) {
+  int ret;
+  chg_stat->last_int_time = k_uptime_get();
+  ret = i2c_reg_read_byte(chgi2c, BQ25186_I2C_ADDR, BQ25186_STAT0,
+                          &bq25186_stat.last_int_stat0);
+  if (ret < 0) {
+    LOG_ERR("unable to read stat0, err: %d", ret);
+  };
+  if ((chg_stat->last_int_stat0 & BQ25186_STAT0_VIN_PGOOD_STAT) == 0x00) {
+    chg_stat->pg = false;
+  }
+  else {
+    chg_stat->pg = true;
+  };
 #if IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
   ret = birdsong_report_vbus(chg_stat->pg);
   if (ret < 0) {
@@ -90,12 +112,17 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
 #endif // IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
 };
 
-K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_work, bq25186_interrupt_work_handler);
+K_WORK_DEFINE(bq25186_interrupt_pg_update_work, bq25186_interrupt_pg_update_work_handler);
 
 void bq25186_interrupt_handler(const struct device*  dev,
                                struct gpio_callback* cb, uint32_t pins) {
-  chg_stat->last_int_time = k_uptime_get();
+#if IS_ENABLED(CONFIG_BIRDSONG_KEEB)
+  k_work_submit_to_queue(birdsong_workqueue_lowpri_work_q, &bq25186_interrupt_pg_update_work);
+  k_work_schedule_for_queue(birdsong_workqueue_lowpri_work_q, &bq25186_interrupt_work, K_MSEC(2200));
+#else
+  k_work_submit(&bq25186_interrupt_pg_update_work);
   k_work_schedule(&bq25186_interrupt_work, K_MSEC(2200));
+#endif // IS_ENABLED(CONFIG_BIRDSONG_KEEB)
 }
 
 /*
