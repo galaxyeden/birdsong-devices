@@ -28,9 +28,9 @@ static const struct device* const chgdev = DEVICE_DT_GET(DT_NODELABEL(bq25186));
 static const struct device*       chgi2c =
     DEVICE_DT_GET(DT_PARENT(DT_NODELABEL(bq25186)));
 
-#if IS_ENABLED(CONFIG_BIRDSONG_KEEB)
-extern struct k_work_q *birdsong_workqueue_lowpri_work_q;
-#endif // IS_ENABLED(CONFIG_BIRDSONG_KEEB)
+// #if IS_ENABLED(CONFIG_BIRDSONG_KEEB)
+// extern struct k_work_q *birdsong_workqueue_lowpri_work_q;
+// #endif // IS_ENABLED(CONFIG_BIRDSONG_KEEB)
 
 #if IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
 extern struct birdsong_pwr_stats* bird_pwr;
@@ -118,17 +118,17 @@ static void bq25186_interrupt_pg_update_work_handler(struct k_work* work) {
 #endif // IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
 };
 
-K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_pg_update_work, bq25186_interrupt_pg_update_work_handler);
+K_WORK_DEFINE(bq25186_interrupt_pg_update_work, bq25186_interrupt_pg_update_work_handler);
 
 void bq25186_interrupt_handler(const struct device*  dev,
                                struct gpio_callback* cb, uint32_t pins) {
-#if IS_ENABLED(CONFIG_BIRDSONG_KEEB)
-  k_work_schedule_for_queue(birdsong_workqueue_lowpri_work_q, &bq25186_interrupt_pg_update_work, K_MSEC(22));
-  k_work_schedule_for_queue(birdsong_workqueue_lowpri_work_q, &bq25186_interrupt_work, K_MSEC(2200));
-#else
-  k_work_schedule(&bq25186_interrupt_pg_update_work, K_MSEC(22));
+// #if IS_ENABLED(CONFIG_BIRDSONG_KEEB)
+//   k_work_submit_to_queue(birdsong_workqueue_lowpri_work_q, &bq25186_interrupt_pg_update_work);
+//   k_work_schedule_for_queue(birdsong_workqueue_lowpri_work_q, &bq25186_interrupt_work, K_MSEC(2200));
+// #else
+  k_work_submit(&bq25186_interrupt_pg_update_work);
   k_work_schedule(&bq25186_interrupt_work, K_MSEC(2200));
-#endif // IS_ENABLED(CONFIG_BIRDSONG_KEEB)
+// #endif // IS_ENABLED(CONFIG_BIRDSONG_KEEB)
 }
 
 /*

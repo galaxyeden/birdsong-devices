@@ -175,7 +175,7 @@
         reg = <0x6a>;
         status = "okay";
         stat-interrupt-gpios = <&gpioa 0 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
-        constant-charge-current-max-microamp = <240000>;
+        constant-charge-current-max-microamp = <120000>;
         device-chemistry = "lithium-ion-polymer";
         constant-charge-voltage-max-microvolt = <4200000>;
         re-charge-voltage-microvolt = <4000000>;
