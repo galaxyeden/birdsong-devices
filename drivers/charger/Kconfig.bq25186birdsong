@@ -12,3 +12,7 @@ config BQ25186_BIRDSONG_WAKE_ON_INTERRUPT
 	bool "wake system on BQ25186 interrupt"
 	default y
 	depends on CHARGER_BQ25186_BIRDSONG
+config BQ25186_BIRDSONG_INIT_PRIO
+	int "init priority for birdsong TI BQ25186 driver"
+	default 95 # right before BIRDSONG_PWRMGMT
+	depends on CHARGER_BQ25186_BIRDSONG

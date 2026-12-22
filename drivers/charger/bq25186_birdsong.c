@@ -586,7 +586,7 @@ static int bq25186_init(const struct device* dev) {
                                                                               \
   DEVICE_DT_INST_DEFINE(inst, bq25186_init, NULL, NULL,                       \
                         &bq25186_config_##inst, POST_KERNEL,                  \
-                        CONFIG_CHARGER_INIT_PRIORITY, &bq25186_api);
+                        CONFIG_BQ25186_BIRDSONG_INIT_PRIO, &bq25186_api);
 
 DT_INST_FOREACH_STATUS_OKAY(CHARGER_BQ25186_INIT)
 
