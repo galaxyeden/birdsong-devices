@@ -121,7 +121,7 @@ K_WORK_DEFINE(bq25186_interrupt_pg_update_work, bq25186_interrupt_pg_update_work
 void bq25186_interrupt_handler(const struct device*  dev,
                                struct gpio_callback* cb, uint32_t pins) {
   k_work_submit(&bq25186_interrupt_pg_update_work);
-  k_work_schedule(&bq25186_interrupt_work, K_MSEC(2400));
+  k_work_schedule(&bq25186_interrupt_work, K_MSEC(2200));
 }
 
 /*
