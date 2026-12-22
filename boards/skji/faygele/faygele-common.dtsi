@@ -103,6 +103,7 @@
     };
 
     aliases {
+        led0 = &led0;
         mcuboot-led0 = &led0;
         die-temp0 = &die_temp;
     };

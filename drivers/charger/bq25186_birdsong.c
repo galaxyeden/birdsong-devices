@@ -14,6 +14,9 @@
 
 LOG_MODULE_REGISTER(bq25186, CONFIG_CHARGER_LOG_LEVEL);
 
+#define LED0_NODE DT_ALIAS(led0)
+static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
+
 static struct gpio_callback bq25186_int_cb_data;
 
 struct bq25186_device_status bq25186_stat = {
@@ -107,6 +110,10 @@ static void bq25186_interrupt_pg_update_work_handler(struct k_work* work) {
   else {
     chg_stat->pg = true;
   };
+  gpio_pin_set_dt(&led, true);
+  k_msleep(42);
+  gpio_pin_set_dt(&led, false);
+  
 #if IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
   ret = birdsong_report_vbus(chg_stat->pg);
   if (ret < 0) {
@@ -372,6 +379,15 @@ static int bq25186_init(const struct device* dev) {
   uint8_t                      val;
   int                          ret;
 
+  if (!gpio_is_ready_dt(&led)) {
+		LOG_WRN("led gpio not ready");
+	}
+
+	ret = gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE);
+	if (ret < 0) {
+		LOG_WRN("led gpio not configured");
+	}
+
   ret = i2c_reg_read_byte_dt(&cfg->i2c, BQ25186_MASK_ID, &val);
   if (ret < 0) {
     return ret;
@@ -560,6 +576,9 @@ static int bq25186_init(const struct device* dev) {
 #if IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
   bird_pwr->pg = chg_stat->pg;
 #endif // IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
+  gpio_pin_set_dt(&led, true);
+  k_msleep(420);
+  gpio_pin_set_dt(&led, false);
   chg_stat->config_completed = true;
   LOG_INF("bq25186 successfully configured");
   return 0;
