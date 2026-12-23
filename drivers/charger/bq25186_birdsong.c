@@ -9,13 +9,14 @@
 
 #define DT_DRV_COMPAT ti_bq25186_birdsong
 
-#include <charger/bq25186_birdsong.h>
 #include <birdsong/pwrmgmt/pm.h>
+#include <charger/bq25186_birdsong.h>
 
 LOG_MODULE_REGISTER(bq25186, CONFIG_CHARGER_LOG_LEVEL);
 
-#define LED0_NODE DT_ALIAS(led0)
-static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
+#if IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
+extern struct birdsong_pwr_stats* bird_pwr;
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
 
 static struct gpio_callback bq25186_int_cb_data;
 
@@ -80,18 +81,28 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
     };
   };
   if ((chg_stat->last_int_stat0 & BQ25186_STAT0_VIN_PGOOD_STAT) == 0x00) {
-    chg_stat->pg = false;
-  }
-  else {
-    chg_stat->pg = true;
-  };
+    if (chg_stat->pg) {
+      chg_stat->pg = false;
 #if IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
-  ret = birdsong_report_vbus(chg_stat->pg);
-  if (ret < 0) {
-    LOG_ERR("unable to report VBUS status, err: %d", ret);
+      ret = birdsong_report_vbus(false);
+      if (ret < 0) {
+        LOG_ERR("unable to report VBUS status, err: %d", ret);
+      };
+      LOG_INF("reported vbus to birdsong at %d", chg_stat->pg);
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
+    };
+  } else {
+    if (!chg_stat->pg) {
+      chg_stat->pg = true;
+#if IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
+      ret = birdsong_report_vbus(true);
+      if (ret < 0) {
+        LOG_ERR("unable to report VBUS status, err: %d", ret);
+      };
+      LOG_INF("reported vbus to birdsong at %d", chg_stat->pg);
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
+    };
   };
-  LOG_INF("reported vbus to birdsong at %d", chg_stat->pg);
-#endif // IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
 };
 
 K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_work, bq25186_interrupt_work_handler);
@@ -106,28 +117,27 @@ static void bq25186_interrupt_pg_update_work_handler(struct k_work* work) {
   };
   if ((chg_stat->last_int_stat0 & BQ25186_STAT0_VIN_PGOOD_STAT) == 0x00) {
     chg_stat->pg = false;
-  }
-  else {
+  } else {
     chg_stat->pg = true;
   };
-  gpio_pin_set_dt(&led, true);
-  k_msleep(42);
-  gpio_pin_set_dt(&led, false);
-  
+#if IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
+  bird_pwr->pg = chg_stat->pg;
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
 #if IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
   ret = birdsong_report_vbus(chg_stat->pg);
   if (ret < 0) {
     LOG_ERR("unable to report VBUS status, err: %d", ret);
   };
   LOG_INF("reported vbus to birdsong at %d", chg_stat->pg);
-#endif // IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
 };
 
-K_WORK_DEFINE(bq25186_interrupt_pg_update_work, bq25186_interrupt_pg_update_work_handler);
+K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_pg_update_work,
+                        bq25186_interrupt_pg_update_work_handler);
 
 void bq25186_interrupt_handler(const struct device*  dev,
                                struct gpio_callback* cb, uint32_t pins) {
-  k_work_submit(&bq25186_interrupt_pg_update_work);
+  k_work_schedule(&bq25186_interrupt_pg_update_work, K_MSEC(36));
   k_work_schedule(&bq25186_interrupt_work, K_MSEC(2200));
 }
 
@@ -379,15 +389,6 @@ static int bq25186_init(const struct device* dev) {
   uint8_t                      val;
   int                          ret;
 
-  if (!gpio_is_ready_dt(&led)) {
-		LOG_WRN("led gpio not ready");
-	}
-
-	ret = gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE);
-	if (ret < 0) {
-		LOG_WRN("led gpio not configured");
-	}
-
   ret = i2c_reg_read_byte_dt(&cfg->i2c, BQ25186_MASK_ID, &val);
   if (ret < 0) {
     return ret;
@@ -575,19 +576,16 @@ static int bq25186_init(const struct device* dev) {
     chg_stat->pg = false;
 #if IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
   bird_pwr->pg = chg_stat->pg;
-#endif // IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
-  gpio_pin_set_dt(&led, true);
-  k_msleep(420);
-  gpio_pin_set_dt(&led, false);
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
   chg_stat->config_completed = true;
   LOG_INF("bq25186 successfully configured");
   return 0;
 }
 
 #define CHARGER_BQ25186_INIT(inst)                                            \
-  static const struct bq25186_config bq25186_config_##inst = {                         \
-      .i2c             = I2C_DT_SPEC_INST_GET(inst),                                   \
-      .interrupt_gpio  = GPIO_DT_SPEC_INST_GET(inst, stat_interrupt_gpios),   \
+  static const struct bq25186_config bq25186_config_##inst = {                \
+      .i2c            = I2C_DT_SPEC_INST_GET(inst),                           \
+      .interrupt_gpio = GPIO_DT_SPEC_INST_GET(inst, stat_interrupt_gpios),    \
       .initial_current_microamp =                                             \
           DT_INST_PROP(inst, constant_charge_current_max_microamp),           \
       .max_voltage_microvolt =                                                \
@@ -601,7 +599,7 @@ static int bq25186_init(const struct device* dev) {
           DT_INST_PROP_OR(inst, battery_undervoltage_lockout, 0x2),           \
       .input_current_limit     = DT_INST_PROP(inst, input_current_limit),     \
       .battery_discharge_limit = DT_INST_PROP(inst, battery_discharge_limit), \
-      .button_long_press_time  = DT_INST_PROP(inst, button_long_press_time)};  \
+      .button_long_press_time  = DT_INST_PROP(inst, button_long_press_time)}; \
                                                                               \
   DEVICE_DT_INST_DEFINE(inst, bq25186_init, NULL, NULL,                       \
                         &bq25186_config_##inst, POST_KERNEL,                  \
@@ -609,4 +607,5 @@ static int bq25186_init(const struct device* dev) {
 
 DT_INST_FOREACH_STATUS_OKAY(CHARGER_BQ25186_INIT)
 
-//       .power_good_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, power_good_gpios, NULL),
+//       .power_good_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, power_good_gpios,
+//       NULL),
