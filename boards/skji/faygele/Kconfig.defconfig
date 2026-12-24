@@ -18,7 +18,7 @@ configdefault BOOT_BANNER_STRING
 configdefault SHELL_PROMPT_UART
     default "faygele > " if !MCUBOOT && SHELL
 configdefault BT_DEVICE_APPEARANCE
-    default 964
+    default 969
 configdefault BT_DIS_PNP_VID
     default 0x25F1
 configdefault BT_DIS_PNP_PID
