@@ -36,22 +36,6 @@
 		in-polling-period-us = <1000>;
 	};
 
-	left_encoder: left_encoder {
-		compatible = "alps,ec11";
-		a-gpios = <&gpio0 28 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-		b-gpios = <&gpio1 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-		steps = <96>;
-		status = "disabled";
-	};
-
-	right_encoder: right_encoder {
-		compatible = "alps,ec11";
-		a-gpios = <&gpio0 26 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-		b-gpios = <&gpio0 25 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-		steps = <96>;
-		status = "disabled";
-	};
-
 	aliases {
 		led-strip = &led_strip;
 		watchdog0 = &wdt0;

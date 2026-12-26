@@ -9,8 +9,12 @@
 
 #define DT_DRV_COMPAT ti_bq25186_birdsong
 
-#include <birdsong/pwrmgmt/pm.h>
 #include <charger/bq25186_birdsong.h>
+
+#if IS_ENABLED(CONFIG_BIRDSONG_KEEB)
+#include <birdsong/pwrmgmt/battery.h>
+#include <birdsong/pwrmgmt/pm.h>
+#endif // IS_ENABLED(CONFIG_BIRDSONG_KEEB)
 
 LOG_MODULE_REGISTER(bq25186, CONFIG_CHARGER_LOG_LEVEL);
 
@@ -103,6 +107,9 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_CHARGER_PG)
     };
   };
+#if IS_ENABLED(CONFIG_BIRDSONG_BATTERY)
+  birdsong_battery_checkin();
+#endif // IS_ENABLED(CONFIG_BIRDSONG_BATTERY)
 };
 
 K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_work, bq25186_interrupt_work_handler);

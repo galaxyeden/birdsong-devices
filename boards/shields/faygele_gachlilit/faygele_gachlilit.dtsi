@@ -68,8 +68,9 @@
         steps-per-period = <4>;
         status = "disabled";
         zephyr,axis = <INPUT_REL_X>;
-        sample-time-us = <2000>;
+        sample-time-us = <500>;
         idle-timeout-ms = <200>;
+        idle-poll-time-us = <2000>;
     };
 
     right_encoder: right_encoder {
@@ -78,8 +79,9 @@
         steps-per-period = <4>;
         status = "disabled";
         zephyr,axis = <INPUT_REL_Y>;
-        sample-time-us = <2000>;
+        sample-time-us = <500>;
         idle-timeout-ms = <200>;
+        idle-poll-time-us = <2000>;
     };
 
     aliases {

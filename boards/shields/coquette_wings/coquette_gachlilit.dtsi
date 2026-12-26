@@ -1,9 +1,9 @@
 /*
- * Copyright (c) 2026 eden ariel and ember ana
- * coquette גחלילית common devicetree config
- *
- * SPDX-License-Identifier: EUPL-1.2
- */
+* Copyright (c) 2026 eden ariel and ember ana
+* coquette גחלילית common devicetree config
+*
+* SPDX-License-Identifier: EUPL-1.2
+*/
 
 / {
   chosen {
@@ -53,14 +53,28 @@
     stable-poll-period-us=<4000>;
   };
 
+  left_encoder: left_encoder {
+    compatible = "gpio-qdec";
+    gpios = <&gpio0 28 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>, <&gpio1 10 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+    steps-per-period = <4>;
+    status = "okay";
+    zephyr,axis = <INPUT_REL_X>;
+    sample-time-us = <500>;
+    idle-timeout-ms = <200>;
+  };
+
+  right_encoder: right_encoder {
+    compatible = "gpio-qdec";
+    gpios = <&gpio0 26 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>, <&gpio0 25 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+    steps-per-period = <4>;
+    status = "okay";
+    zephyr,axis = <INPUT_REL_Y>;
+    sample-time-us = <500>;
+    idle-timeout-ms = <200>;
+  };
+
 };
 
-left_encoder: &left_encoder {
-  status = "okay";
-};
-right_encoder: &right_encoder {
-  status = "okay";
-};
 &coquette_spi {
   status = "okay";
 };
