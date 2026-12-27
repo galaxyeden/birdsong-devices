@@ -161,16 +161,7 @@
     scl-gpios = <&gpiob 2 GPIO_ACTIVE_HIGH>;
     sda-gpios = <&gpiob 1 GPIO_ACTIVE_HIGH>;
     status = "okay";
-    /*
-     * on-board pull-ups are 10k to possibly save power (needs testing as higher speed
-     * also reduces time pulled down), which supports I2C_BITRATE_STANDARD, plan to
-     * test I2C_BITRATE_FAST if possible, or add external pull-ups to use faster I2C on
-     * control surface board
-     *
-     * note that the built-in pull-ups _might_ add sufficient pull to support fast mode,
-     * this would also need tested
-     */
-    clock-frequency = <I2C_BITRATE_STANDARD>;
+    clock-frequency = <I2C_BITRATE_FAST>;
     bq25186: bq25186@6a {
         compatible = "ti,bq25186-birdsong";
         reg = <0x6a>;
@@ -226,17 +217,21 @@
     };
 };
 
-&i2c1_scl_pb2 {
-    /delete-property/ bias-pull-up; bias-disable;
-};
-&i2c1_sda_pb1 {
-    /delete-property/ bias-pull-up; bias-disable;
-};
+// the following lines can be uncommented to disable the internal 40k(+/-20%)
+// pull-ups combined with the 10k pull-ups this produces 8k total pull-up resistance
+// which is barely within spec for fast mode
+
+// &i2c1_scl_pb2 {
+//     /delete-property/ bias-pull-up; bias-disable;
+// };
+// &i2c1_sda_pb1 {
+//     /delete-property/ bias-pull-up; bias-disable;
+// };
 
 &adc4_common {
     st,adc-prescaler = <4>;
     status = "okay";
-    vref-mv = <1819>;
+    vref-mv = <1824>;
 };
 
 &adc4 {

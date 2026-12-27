@@ -1,9 +1,10 @@
-# Copyright (c) 2025 eden ariel and ember ana
+# Copyright (c) 2026 eden ariel and ember ana
 # SPDX-License-Identifier: EUPL-1.2
 
 config CHARGER_BQ25186_BIRDSONG
 	bool "TI BQ25186 battery charger"
 	select BIRDSONG_CHARGER_PG if !MCUBOOT
+	select BIRDSONG_CHARGER_SHIP if !MCUBOOT
 	default y
 	depends on DT_HAS_TI_BQ25186_BIRDSONG_ENABLED && CHARGER && I2C && INPUT
 	help

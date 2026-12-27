@@ -14,13 +14,9 @@
 #if IS_ENABLED(CONFIG_BIRDSONG_KEEB)
 #include <birdsong/pwrmgmt/battery.h>
 #include <birdsong/pwrmgmt/pm.h>
-#endif // IS_ENABLED(CONFIG_BIRDSONG_KEEB)
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_KEEB)
 
 LOG_MODULE_REGISTER(bq25186, CONFIG_CHARGER_LOG_LEVEL);
-
-#if IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
-extern struct birdsong_pwr_stats* bird_pwr;
-#endif  // IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
 
 static struct gpio_callback bq25186_int_cb_data;
 
@@ -38,6 +34,18 @@ static const struct device*       chgi2c =
 
 #if IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
 extern struct birdsong_pwr_stats* bird_pwr;
+extern struct k_work_q *birdsong_main_work_q;
+
+int birdsong_charger_ship(bool set) {
+  int ret;
+  ret = i2c_reg_update_byte(chgi2c, BQ25186_I2C_ADDR, BQ25186_SHIP_RST,
+                            BQ25186_SHIP_RST_EN_RST_SHIP_MSK,
+                            set << BQ25186_SHIP_RST_EN_RST_SHIP_BTNPOS);
+  if (ret < 0) {
+    LOG_WRN("failed to set ship mode, err %d", ret);
+  };
+  return ret;
+};
 #endif  // IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
 
 static void bq25186_interrupt_work_handler(struct k_work* work) {
@@ -60,6 +68,7 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
       LOG_ERR("unable to send coffee report, err: %d", ret);
     } else {
       input_sync(chgdev);
+      k_msleep(2);
       input_report_key(chgdev, INPUT_KEY_COFFEE, 0);
       input_sync(chgdev);
     };
@@ -70,6 +79,7 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
       LOG_ERR("unable to send sleep report, err: %d", ret);
     } else {
       input_sync(chgdev);
+      k_msleep(2);
       input_report_key(chgdev, INPUT_KEY_SLEEP, 0);
       input_sync(chgdev);
     };
@@ -80,6 +90,7 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
       LOG_ERR("unable to send sysrq report, err: %d", ret);
     } else {
       input_sync(chgdev);
+      k_msleep(2);
       input_report_key(chgdev, INPUT_KEY_SYSRQ, 0);
       input_sync(chgdev);
     };
@@ -109,7 +120,7 @@ static void bq25186_interrupt_work_handler(struct k_work* work) {
   };
 #if IS_ENABLED(CONFIG_BIRDSONG_BATTERY)
   birdsong_battery_checkin();
-#endif // IS_ENABLED(CONFIG_BIRDSONG_BATTERY)
+#endif  // IS_ENABLED(CONFIG_BIRDSONG_BATTERY)
 };
 
 K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_work, bq25186_interrupt_work_handler);
@@ -144,8 +155,13 @@ K_WORK_DELAYABLE_DEFINE(bq25186_interrupt_pg_update_work,
 
 void bq25186_interrupt_handler(const struct device*  dev,
                                struct gpio_callback* cb, uint32_t pins) {
+#if IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
+  k_work_schedule_for_queue(birdsong_main_work_q, &bq25186_interrupt_pg_update_work, K_MSEC(36));
+  k_work_schedule_for_queue(birdsong_main_work_q, &bq25186_interrupt_work, K_MSEC(2200));
+#else
   k_work_schedule(&bq25186_interrupt_pg_update_work, K_MSEC(36));
   k_work_schedule(&bq25186_interrupt_work, K_MSEC(2200));
+#endif // IS_ENABLED(CONFIG_BIRDSONG_PWRMGMT)
 }
 
 /*
